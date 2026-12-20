@@ -1,0 +1,59 @@
+---
+// Standalone video page, served at /hello-from-todd.
+// Self-contained: delete this whole folder to remove it.
+import video from './_hello-from-todd.mp4';
+import poster from './_poster.jpg';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<meta name="robots" content="noindex" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<title>Hello from Todd</title>
+	</head>
+	<body>
+		<main>
+			<video controls playsinline preload="metadata" poster={poster.src}>
+				<source src={video} type="video/mp4" />
+				Your browser can't play this video. <a href={video}>Download it instead</a>.
+			</video>
+		</main>
+	</body>
+</html>
+
+<style>
+	html,
+	body {
+		margin: 0;
+		height: 100%;
+		background: #000;
+		color: #fff;
+		font-family: system-ui, sans-serif;
+	}
+
+	main {
+		display: grid;
+		place-items: center;
+		height: 100dvh;
+		padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+			env(safe-area-inset-left);
+		box-sizing: border-box;
+	}
+
+	video {
+		display: block;
+		max-width: 100%;
+		max-height: 100%;
+		width: auto;
+		height: auto;
+		aspect-ratio: 720 / 1280;
+		background: #000;
+	}
+
+	a {
+		color: inherit;
+	}
+</style>
