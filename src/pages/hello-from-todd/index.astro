@@ -29,14 +29,21 @@ import poster from './_poster.jpg';
 	body {
 		margin: 0;
 		height: 100%;
+		overflow: hidden;
 		background: #000;
 		color: #fff;
 		font-family: system-ui, sans-serif;
 	}
 
 	main {
-		display: grid;
-		place-items: center;
+		/* Usable viewport, minus notches/home indicator. dvh tracks mobile browser toolbars. */
+		--avail-w: calc(100dvw - env(safe-area-inset-left) - env(safe-area-inset-right));
+		--avail-h: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		height: 100vh;
 		height: 100dvh;
 		padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
 			env(safe-area-inset-left);
@@ -45,9 +52,8 @@ import poster from './_poster.jpg';
 
 	video {
 		display: block;
-		max-width: 100%;
-		max-height: 100%;
-		width: auto;
+		/* As large as possible while fitting both dimensions of the viewport (video is 720×1280). */
+		width: min(var(--avail-w), var(--avail-h) * 720 / 1280);
 		height: auto;
 		aspect-ratio: 720 / 1280;
 		background: #000;
