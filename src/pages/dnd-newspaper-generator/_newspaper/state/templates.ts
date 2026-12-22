@@ -186,6 +186,12 @@ export const BLOCKS: Template[] = [
 	},
 	{
 		type: 'article',
+		kicker: 'Taverns',
+		title: 'Trollskull Manor to Reopen',
+		body: 'The long-derelict tavern in Trollskull Alley will open its doors again under new management, promising affordable ale and cured meats. The owner of nearby Frewn’s Brews reluctantly agreed that competition is good for the customers. “I wish them all the luck they deserve,” he added, before closing his shutters rather firmly',
+	},
+	{
+		type: 'article',
 		kicker: 'Pets',
 		title: 'Missing Cat Found, Has Too Many Legs',
 		body: 'Little Tibbles, lost for a week, has returned home to the Pemberton family. The family reports that Tibbles now has six legs, flickers when looked at directly, and appears to be in two places at once. “We love him all the same,” said young Agatha Pemberton.',
@@ -269,8 +275,13 @@ export const BLOCKS: Template[] = [
 	},
 	{
 		type: 'notice',
+		title: 'Erratum',
+		body: 'Yesterday’s horoscope was meant for today’s edition. The astrologer responsible not see it coming. We regret the error.',
+	},
+	{
+		type: 'notice',
 		title: 'Personal',
-		body: 'To the stranger in the green cloak at the Rusty Anchor: you dropped something. I kept it. Meet me where the river forks. — M.',
+		body: 'To the stranger in the green cloak at the Rusty Anchor: you dropped something. I kept it. Meet me where the river forks.',
 	},
 	{
 		type: 'notice',
@@ -281,6 +292,11 @@ export const BLOCKS: Template[] = [
 		type: 'notice',
 		title: 'Reward Offered',
 		body: 'For information about the person or persons painting eyes on the city walls. They are getting closer to the Temple each night.',
+	},
+	{
+		type: 'notice',
+		title: 'Missed Connection',
+		body: 'You, dark and handsome, were dragged away by the guards at the market square. Me, tall and beautiful with a floppy hat, screamed at them. Leave a message for JB.',
 	},
 	{
 		type: 'notice',
@@ -326,6 +342,12 @@ export const BLOCKS: Template[] = [
 	},
 	{
 		type: 'ad',
+		title: 'Kombucha — the healthy new drink!',
+		body: 'Fresh from the exotic lands of Chult, brewed by the finest druid in [TOWN]. All the cool kids drink it.',
+		footer: 'Chultskull Manor, ask for Ech.',
+	},
+	{
+		type: 'ad',
 		title: 'Learn Magic By Correspondence!',
 		body: 'Become a wizard in 12 easy lessons. Eyebrows not guaranteed. Lesson 1 free!',
 		footer: 'Write to: The Arcane Academy, Box 7',
@@ -354,6 +376,7 @@ export const BLOCKS: Template[] = [
 		body: 'Calm your nerves after a long day of dungeon crawling. Try our new blend: “Not Haunted.”',
 		footer: 'Market Square, stall 14',
 	},
+
 
 	// ── Horoscopes ──────────────────────────────────────────────
 	{
