@@ -34,7 +34,7 @@
 	cursor: grabbing;
 }
 .drag-preview .block:hover {
-	box-shadow: none;
+	--ring: none;
 }
 
 @media print {
@@ -53,6 +53,7 @@
 	}
 	:is(.is-selected, .block:hover, .unfilled) {
 		box-shadow: none !important;
+		--ring: none !important;
 	}
 	.unfilled {
 		background: none !important;
@@ -63,6 +64,7 @@
 }
 .is-exporting :is(.is-selected, .unfilled) {
 	box-shadow: none !important;
+	--ring: none !important;
 }
 .is-exporting .unfilled {
 	background: none !important;

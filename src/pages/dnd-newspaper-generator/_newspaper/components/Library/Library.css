@@ -29,7 +29,6 @@
 	background: var(--ui-parchment) linear-gradient(170deg, rgba(255, 255, 255, 0.35), transparent 40%, rgba(120, 85, 30, 0.1));
 	color: var(--ui-ink);
 	border: 1px solid #c9b994;
-	border-left: 4px solid #5b6b8f;
 	border-radius: 2px;
 	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
 	transition:
@@ -44,12 +43,6 @@
 	border-color: #b9a77d;
 	translate: 0 -1px;
 	box-shadow: 0 5px 12px rgba(0, 0, 0, 0.45);
-}
-.ui :is(.card--ad, .card--wanted) {
-	border-left-color: #2f6b5e;
-}
-.ui :is(.card--horoscope, .card--forecast) {
-	border-left-color: #6a4f9e;
 }
 .ui .card.is-dragging,
 .ui .blank.is-dragging {

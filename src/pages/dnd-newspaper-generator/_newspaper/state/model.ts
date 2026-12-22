@@ -65,6 +65,13 @@ export const VARIANTS: Variant[] = ['plain', 'boxed', 'shaded'];
 export const VARIANT_LABELS: Record<Variant, string> = { plain: 'Plain', boxed: 'Boxed', shaded: 'Shaded' };
 export const TONES: ImageTone[] = ['colour', 'greyscale', 'sepia', 'bw'];
 export const TONE_LABELS: Record<ImageTone, string> = { colour: 'Colour', greyscale: 'Greyscale', sepia: 'Sepia', bw: 'Black & white' };
+/** Heights (px on the sheet) offered for an empty space. */
+export const SPACE_SIZES: [number, string][] = [
+	[120, 'S'],
+	[200, 'M'],
+	[320, 'L'],
+	[480, 'XL'],
+];
 
 /** Sheet sizes in mm. Sheets are laid out at SHEET_WIDTH px and scaled to the printable area. */
 export const PAGES: Record<PageSize, { css: string; label: string; w: number; h: number }> = {
@@ -123,6 +130,7 @@ export const FIELDS: Record<BlockType, FieldDef[]> = {
 		{ key: 'title', label: 'Caption', multiline: true },
 		{ key: 'footer', label: 'Credit (e.g. “Engraving by …”)' },
 	],
+	space: [{ key: 'title', label: 'Label (optional, e.g. “Notes” or “Glue the map here”)' }],
 };
 
 /** Block types made of lines (label + text), and what the two parts are called. */
@@ -181,6 +189,7 @@ export function materialize(tpl: Template): Block {
 	if (tpl.items) block.items = tpl.items.map((i) => ({ ...i }));
 	if (tpl.image) block.image = { ...tpl.image };
 	if (tpl.tone) block.tone = tpl.tone;
+	if (tpl.height) block.height = tpl.height;
 	return block;
 }
 
@@ -190,7 +199,7 @@ function estimateHeight(b: Block): number {
 		.filter(Boolean)
 		.join(' ');
 	const picture = b.type === 'image' ? (b.image ? (260 * b.image.h) / b.image.w : 180) : 0;
-	return 80 + text.length + picture;
+	return 80 + text.length + picture + (b.height ?? 0);
 }
 
 export function shortestColumn(paper: Paper): number {
@@ -201,8 +210,8 @@ export function shortestColumn(paper: Paper): number {
 export function randomPaper(base: Paper): Paper {
 	const counts: Record<BlockType, number> =
 		base.columnCount === 3
-			? { article: 3, notice: 2, ad: 2, horoscope: 1, forecast: 1, wanted: 1, image: 0 }
-			: { article: 3, notice: 1, ad: 2, horoscope: 1, forecast: 1, wanted: 1, image: 0 };
+			? { article: 3, notice: 2, ad: 2, horoscope: 1, forecast: 1, wanted: 1, image: 0, space: 0 }
+			: { article: 3, notice: 1, ad: 2, horoscope: 1, forecast: 1, wanted: 1, image: 0, space: 0 };
 	const chosen = BLOCK_TYPES.flatMap((type) =>
 		shuffle(BLOCKS.filter((b) => b.type === type)).slice(0, counts[type]),
 	).map(materialize);
@@ -252,6 +261,7 @@ export function normalizeBlock(raw: any, keepId = false): Block | null {
 	const image = normalizeImage(raw.image);
 	if (image) block.image = image;
 	if (TONES.includes(raw.tone)) block.tone = raw.tone;
+	if (typeof raw.height === 'number') block.height = Math.min(900, Math.max(40, raw.height));
 	return block;
 }
 

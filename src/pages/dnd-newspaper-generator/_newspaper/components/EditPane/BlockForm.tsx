@@ -1,5 +1,5 @@
 import { useEditor, usePaper } from '../../state/EditorContext';
-import { BLOCKS, FIELDS, ITEM_LABELS, TYPE_LABELS, TYPE_NOUNS, VARIANTS, VARIANT_LABELS, findBlock, uid, type Block } from '../../state/model';
+import { BLOCKS, FIELDS, ITEM_LABELS, SPACE_SIZES, TYPE_LABELS, TYPE_NOUNS, VARIANTS, VARIANT_LABELS, findBlock, uid, type Block } from '../../state/model';
 import { pickOther } from '../../state/random';
 import { useBlockActions } from '../../state/useBlockActions';
 import { ImagePicker } from '../ImagePicker/ImagePicker';
@@ -53,7 +53,7 @@ export function BlockForm({ block, onInsertName }: { block: Block; onInsertName:
 				<ReplaceActions
 					what={TYPE_LABELS[block.type]}
 					pickerTitle={`Choose ${TYPE_NOUNS[block.type]}`}
-					pickerHint="Replaces the text of the selected block. It keeps its place on the page and its frame."
+					pickerHint="Replaces the text of the selected block. It keeps its place on the page and its frame, and you can still edit every word afterwards."
 					items={() => blockItems(paper.theme, block.type, block.title)}
 					onReplace={replaceContent}
 				/>
@@ -78,6 +78,14 @@ export function BlockForm({ block, onInsertName }: { block: Block; onInsertName:
 			</div>
 
 			{block.type === 'image' && <ImagePicker block={block} />}
+			{block.type === 'space' && (
+				<Segmented
+					label="Size"
+					value={block.height ?? 200}
+					options={SPACE_SIZES}
+					onChange={(height) => dispatch({ type: 'setHeight', id: block.id, height })}
+				/>
+			)}
 			<NameChips onInsert={onInsertName} />
 			{FIELDS[block.type].map((f) => (
 				<Field key={f.key} blockId={block.id} path={f.key} label={f.label} value={block[f.key] ?? ''} multiline={f.multiline} />

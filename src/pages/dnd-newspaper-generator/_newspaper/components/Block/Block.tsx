@@ -19,7 +19,8 @@ export function BlockView({ block, className = '', ref, children, ...rest }: Vie
 		.filter(({ item }) => item.label.trim() || item.text.trim());
 	const has = (key: FieldKey) => !!block[key]?.trim();
 	const isImage = block.type === 'image';
-	const isEmpty = !isImage && !(['kicker', 'title', 'body', 'footer'] as const).some(has) && items.length === 0;
+	const isSpace = block.type === 'space';
+	const isEmpty = !isImage && !isSpace && !(['kicker', 'title', 'body', 'footer'] as const).some(has) && items.length === 0;
 	const field = (key: FieldKey, as: 'p' | 'h3') =>
 		has(key) && <NamedText as={as} className={key} field={key} text={block[key]!} dropCap={key === 'body' && block.type === 'article'} />;
 
@@ -44,7 +45,13 @@ export function BlockView({ block, className = '', ref, children, ...rest }: Vie
 						Drop an image here, paste it ({pasteShortcut}) or upload it in the edit pane
 					</div>
 				))}
-			{field('title', isImage ? 'p' : 'h3')}
+			{field('title', isImage || isSpace ? 'p' : 'h3')}
+			{isSpace && (
+				// Left blank on purpose. The hint only shows in the editor, never in print or image export.
+				<div className="space" style={{ height: block.height }}>
+					<span className="space-hint editor-only">Empty space: stays blank when printed</span>
+				</div>
+			)}
 			{field('body', 'p')}
 			{items.length > 0 && (
 				<dl className="items">

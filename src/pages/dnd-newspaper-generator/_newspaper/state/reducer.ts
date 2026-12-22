@@ -58,6 +58,8 @@ export type Action =
 	| { type: 'replaceContent'; id: string; template: Template }
 	/** Image blocks: set or remove (null) the picture, or change how it's printed. */
 	| { type: 'setImage'; id: string; image?: BlockImage | null; tone?: ImageTone }
+	/** Empty space: change its height. */
+	| { type: 'setHeight'; id: string; height: number }
 	| { type: 'addItem'; id: string }
 	| { type: 'removeItem'; id: string; index: number }
 	| { type: 'moveItem'; id: string; index: number; dir: -1 | 1 }
@@ -67,7 +69,6 @@ export type Action =
 
 const MAX_HISTORY = 100;
 
-/** Applies `mutate` to a deep copy of the paper. The state is small, so copying is cheap and simple. */
 /**
  * Makes a changed copy of the paper: `mutate` changes a draft (Immer), and only the parts it touches
  * are copied. Everything else (other blocks, images) stays the very same object, which keeps undo
@@ -146,6 +147,12 @@ export function reducer(h: History, action: Action): History {
 				if (action.image === null) delete block.image;
 				else if (action.image) block.image = action.image;
 				if (action.tone) block.tone = action.tone;
+			});
+
+		case 'setHeight':
+			return edit(h, (p) => {
+				const block = findBlock(p, action.id)?.block;
+				if (block) block.height = action.height;
 			});
 
 		case 'undo': {

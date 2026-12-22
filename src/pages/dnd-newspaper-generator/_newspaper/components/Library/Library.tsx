@@ -75,7 +75,7 @@ export function Library() {
 			<div className="library-cards">
 				{BLOCKS.map((tpl, i) =>
 					filter === 'all' || filter === tpl.type ? (
-						<DraggableTemplate key={i} id={`tpl:${i}`} template={tpl} onAdd={add} className={`card card--${tpl.type}`} title="Drag onto the page, or click to add">
+						<DraggableTemplate key={i} id={`tpl:${i}`} template={tpl} onAdd={add} className="card" title="Drag onto the page, or click to add">
 							<span className="card-type">{TYPE_LABELS[tpl.type]}</span>
 							<strong>{tpl.title}</strong>
 							<span className="card-snippet">{snippet(tpl.body ?? tpl.items?.map((it) => it.label).join(' · '))}</span>

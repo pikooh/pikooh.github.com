@@ -2,7 +2,7 @@
 // Placeholders in [BRACKETS] are meant to be overwritten by the DM.
 // Any [NAME] from the Names list (e.g. [TOWN]) is filled in when the paper is shown.
 
-export type BlockType = 'article' | 'notice' | 'ad' | 'horoscope' | 'forecast' | 'wanted' | 'image';
+export type BlockType = 'article' | 'notice' | 'ad' | 'horoscope' | 'forecast' | 'wanted' | 'image' | 'space';
 export type Variant = 'plain' | 'boxed' | 'shaded';
 
 export interface Item {
@@ -28,6 +28,8 @@ export interface BlockContent {
 	items?: Item[];
 	image?: BlockImage;
 	tone?: ImageTone;
+	/** Empty space: how tall it is, in px on the sheet (see SPACE_SIZES). */
+	height?: number;
 }
 
 export interface Template extends BlockContent {
@@ -51,6 +53,7 @@ export const TYPE_LABELS: Record<BlockType, string> = {
 	forecast: 'Forecast',
 	wanted: 'Wanted',
 	image: 'Image',
+	space: 'Empty space',
 };
 
 export const TYPE_PLURALS: Record<BlockType, string> = {
@@ -61,6 +64,7 @@ export const TYPE_PLURALS: Record<BlockType, string> = {
 	forecast: 'Forecasts',
 	wanted: 'Wanted posters',
 	image: 'Images',
+	space: 'Empty spaces',
 };
 
 /** "a notice", "an advert": for sentences like "Choose an advert". */
@@ -72,6 +76,7 @@ export const TYPE_NOUNS: Record<BlockType, string> = {
 	forecast: 'a forecast',
 	wanted: 'a wanted poster',
 	image: 'an image',
+	space: 'an empty space',
 };
 
 export const BLOCK_TYPES = Object.keys(TYPE_LABELS) as BlockType[];
@@ -100,6 +105,8 @@ export const BLANKS: Record<BlockType, Template> = {
 	},
 	wanted: { type: 'wanted', kicker: 'WANTED', title: '', body: '', footer: 'Reward: ' },
 	image: { type: 'image', title: '', footer: '', tone: 'greyscale' },
+	// Left blank for the DM: handwriting, invisible ink, a glued-in map…
+	space: { type: 'space', title: '', height: 200 },
 };
 
 export const MASTHEAD_DEFAULT = {

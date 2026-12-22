@@ -28,15 +28,31 @@
 	border-top: 0;
 }
 
+/* The ring around a hovered / selected block. Set as --ring, then drawn as a box-shadow. */
 .block:hover {
-	box-shadow: 0 0 0 2px rgba(208, 115, 28, 0.35);
+	--ring: 0 0 0 2px rgba(208, 115, 28, 0.35);
 }
 .block:focus-visible {
 	outline: none;
-	box-shadow: 0 0 0 3px var(--ui-accent);
+	--ring: 0 0 0 3px var(--ui-accent);
 }
 .block.is-selected {
-	box-shadow: 0 0 0 3px var(--select);
+	--ring: 0 0 0 3px var(--select);
+}
+.block {
+	box-shadow: var(--ring, none);
+}
+/* Plain blocks have no padding on the sides, so their ring is drawn a bit wider than the text
+   (into the column's padding) instead of touching it. */
+.block.variant--plain {
+	box-shadow: none;
+}
+.block.variant--plain::after {
+	content: '';
+	position: absolute;
+	inset: 0 -8px;
+	pointer-events: none;
+	box-shadow: var(--ring, none);
 }
 /* ✕ in the top right corner: shown on hover (and on the selected block, for touch screens). */
 .block-remove {
@@ -293,5 +309,32 @@
 }
 /* An image file is being dragged over this block. */
 .block.is-file-over {
-	box-shadow: 0 0 0 3px var(--select);
+	--ring: 0 0 0 3px var(--select);
+}
+
+/* Empty space: left blank for the DM to write, draw or glue something in. */
+.block--space .title {
+	font-size: 11px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.18em;
+	color: var(--np-ink-soft);
+	margin: 0 0 4px;
+}
+.space {
+	position: relative;
+}
+/* Editor only (hidden in print and image export, see App.css): says what the space is, and outlines
+   it with a dashed line when it has no frame (it would be invisible otherwise). */
+.space-hint {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	font-size: 12px;
+	font-style: italic;
+	color: color-mix(in srgb, var(--np-ink) 45%, transparent);
+}
+.block--space.variant--plain .space-hint {
+	border: 1px dashed color-mix(in srgb, var(--np-ink) 30%, transparent);
 }
