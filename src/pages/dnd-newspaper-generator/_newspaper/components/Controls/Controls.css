@@ -1,0 +1,34 @@
+/* Fit status and actions, in a row in the Topbar. */
+
+.controls {
+	display: flex;
+	align-items: center;
+	gap: 18px;
+	flex-wrap: wrap;
+	flex: 1;
+	min-width: 0;
+}
+
+.fit-status {
+	flex: 1;
+	min-width: 160px;
+	max-width: 420px;
+	margin: 0;
+	font-style: italic;
+	font-size: 13px;
+	line-height: 1.4;
+	color: var(--ui-ok);
+}
+.fit-status.is-warn {
+	color: var(--ui-warn);
+}
+
+.controls-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-left: auto;
+}
+.controls-buttons .primary {
+	padding: 6px 14px;
+}

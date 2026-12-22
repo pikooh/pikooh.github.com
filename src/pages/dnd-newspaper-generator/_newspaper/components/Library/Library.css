@@ -1,0 +1,76 @@
+.library-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 5px;
+	align-items: center;
+}
+.library-chips-label {
+	font-size: 13px;
+	font-style: italic;
+	color: var(--ui-muted);
+	margin-right: 2px;
+}
+.ui .blank {
+	border-style: dashed;
+	background: transparent;
+}
+
+.library-cards {
+	display: flex;
+	flex-direction: column;
+	gap: 7px;
+}
+.ui .card {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	text-align: left;
+	padding: 9px 11px 10px;
+	background: var(--ui-parchment) linear-gradient(170deg, rgba(255, 255, 255, 0.35), transparent 40%, rgba(120, 85, 30, 0.1));
+	color: var(--ui-ink);
+	border: 1px solid #c9b994;
+	border-radius: 2px;
+	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+	transition:
+		translate 0.12s,
+		box-shadow 0.12s;
+	cursor: grab;
+	user-select: none;
+	-webkit-touch-callout: none;
+}
+.ui .card:hover:not(:disabled) {
+	background-color: #f7efd9;
+	border-color: #b9a77d;
+	translate: 0 -1px;
+	box-shadow: 0 5px 12px rgba(0, 0, 0, 0.45);
+}
+.ui .card.is-dragging,
+.ui .blank.is-dragging {
+	opacity: 0.5;
+}
+.card strong {
+	font-family: var(--font-headline), Georgia, serif;
+	font-size: 15.5px;
+	line-height: 1.2;
+}
+.card-type {
+	font-family: var(--ui-font-display);
+	font-size: 10.5px;
+	text-transform: uppercase;
+	letter-spacing: 0.12em;
+	color: #6d5f4b;
+	font-weight: 700;
+}
+.card-snippet {
+	font-family: var(--font-body), Georgia, serif;
+	font-size: 12.5px;
+	color: #4f4536;
+	line-height: 1.35;
+}
+
+@media (max-width: 760px) {
+	.library-cards {
+		max-height: 50vh;
+		overflow-y: auto;
+	}
+}

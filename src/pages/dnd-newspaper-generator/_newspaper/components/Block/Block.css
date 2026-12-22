@@ -1,0 +1,340 @@
+/* One block on the paper (article, notice, advert, horoscope, forecast, wanted poster, image). */
+
+.block {
+	position: relative;
+	padding: 12px 0;
+	break-inside: avoid;
+	scroll-margin-top: calc(var(--topbar-h, 0px) + 16px); /* don't scroll a selected block under the Topbar */
+	cursor: pointer;
+	user-select: none;
+	-webkit-touch-callout: none;
+}
+.block + .block {
+	border-top: 1px solid var(--np-rule);
+}
+.block.variant--boxed {
+	border: 3px double var(--np-rule);
+	padding: 10px 12px;
+	margin: 10px 0;
+}
+.block.variant--shaded {
+	background: var(--np-shade);
+	border: 1px solid var(--np-rule);
+	padding: 10px 12px;
+	margin: 10px 0;
+}
+/* No extra rule line directly under a framed block. */
+.block:not(.variant--plain) + .block.variant--plain {
+	border-top: 0;
+}
+
+/* The ring around a hovered / selected block. Set as --ring, then drawn as a box-shadow. */
+.block:hover {
+	--ring: 0 0 0 2px rgba(208, 115, 28, 0.35);
+}
+.block:focus-visible {
+	outline: none;
+	--ring: 0 0 0 3px var(--ui-accent);
+}
+.block.is-selected {
+	--ring: 0 0 0 3px var(--select);
+}
+.block {
+	box-shadow: var(--ring, none);
+}
+/* Plain blocks have no padding on the sides, so their ring is drawn a bit wider than the text
+   (into the column's padding) instead of touching it. */
+.block.variant--plain {
+	box-shadow: none;
+}
+.block.variant--plain::after {
+	content: '';
+	position: absolute;
+	inset: 0 -8px;
+	pointer-events: none;
+	box-shadow: var(--ring, none);
+}
+/* ✕ in the top right corner: shown on hover (and on the selected block, for touch screens). */
+.block-remove {
+	position: absolute;
+	top: 4px;
+	right: 4px;
+	z-index: 2;
+	width: 24px;
+	height: 24px;
+	display: grid;
+	place-items: center;
+	padding: 0;
+	border: 1px solid rgba(239, 229, 204, 0.4);
+	border-radius: 2px;
+	background: var(--np-ink);
+	color: #efe5cc;
+	font: 700 12px/1 system-ui, sans-serif;
+	cursor: pointer;
+	opacity: 0;
+	transition:
+		opacity 0.12s,
+		background-color 0.12s;
+}
+.block:hover > .block-remove,
+.block.is-selected > .block-remove,
+.block-remove:focus-visible {
+	opacity: 1;
+}
+.block-remove:hover {
+	background: var(--select);
+}
+.block.is-drag-source > .block-remove {
+	display: none;
+}
+
+.block.is-drag-source {
+	opacity: 0.3;
+}
+
+.block [data-field] {
+	white-space: pre-wrap;
+}
+
+.block .kicker {
+	font-size: 11px;
+	text-transform: uppercase;
+	letter-spacing: 0.18em;
+	font-weight: 700;
+	color: var(--np-ink-soft);
+	text-align: center;
+	margin: 0 0 3px;
+}
+.block .title {
+	font-family: var(--np-font-head);
+	font-weight: 800;
+	font-size: 20px;
+	line-height: 1.12;
+	text-align: center;
+	margin: 0 0 7px;
+}
+.block .body {
+	text-align: justify;
+	hyphens: auto;
+	margin: 0;
+}
+.block .footer {
+	text-align: center;
+	margin: 7px 0 0;
+	font-size: 12.5px;
+	font-style: italic;
+}
+.block .empty-hint {
+	text-align: center;
+	padding: 14px 0;
+	margin: 0;
+	font-style: italic;
+	opacity: 0.4;
+}
+
+/* Article */
+
+.block--article .body .drop-cap {
+	font-size: 3em;
+	padding: 3px 4px 0 0;
+}
+
+/* Notice */
+
+.block--notice .title {
+	font-size: 14px;
+	text-transform: uppercase;
+	letter-spacing: 0.12em;
+	margin-bottom: 3px;
+}
+.block--notice .body {
+	font-size: 13.5px;
+}
+
+/* Advert */
+
+.block--ad {
+	text-align: center;
+}
+.block--ad .title {
+	font-size: 22px;
+	font-weight: 900;
+	font-variant: small-caps;
+	letter-spacing: 0.02em;
+}
+.block--ad .body {
+	text-align: center;
+	font-family: var(--np-font-head);
+	font-style: italic;
+	font-size: 15px;
+}
+.block--ad .footer {
+	font-style: normal;
+	text-transform: uppercase;
+	letter-spacing: 0.1em;
+	font-size: 11px;
+	border-top: 1px solid var(--np-rule);
+	padding-top: 5px;
+}
+
+/* Wanted poster */
+
+.block--wanted {
+	container-type: inline-size;
+}
+.block--wanted .kicker {
+	font-family: var(--np-font-head);
+	/* Scale the poster heading with the column so long words don't break. */
+	font-size: clamp(16px, 10cqi, 30px);
+	font-weight: 900;
+	letter-spacing: 0.08em;
+	overflow-wrap: normal;
+	color: var(--np-ink);
+	line-height: 1;
+	margin-bottom: 6px;
+}
+.block--wanted .title {
+	font-size: 19px;
+	font-style: italic;
+}
+.block--wanted .body {
+	text-align: center;
+	font-size: 13.5px;
+}
+.block--wanted .footer {
+	font-family: var(--np-font-head);
+	font-weight: 900;
+	font-style: normal;
+	text-transform: uppercase;
+	font-size: 15px;
+	letter-spacing: 0.05em;
+}
+
+/* Horoscope + forecast lines */
+
+.block .items {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+	font-size: 13.5px;
+	margin: 0;
+}
+.block .items dd {
+	margin: 0;
+}
+.block--horoscope .item dt {
+	font-variant: small-caps;
+	font-weight: 700;
+	display: inline;
+}
+.block--horoscope .item dt:not(:empty)::after {
+	content: ' — ';
+	font-weight: 400;
+}
+.block--horoscope .item dd {
+	display: inline;
+}
+.block--horoscope .title {
+	font-style: italic;
+}
+.block--forecast .item {
+	display: grid;
+	grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+	gap: 8px;
+	border-bottom: 1px dotted var(--np-rule);
+	padding-bottom: 4px;
+}
+.block--forecast .item:last-child {
+	border-bottom: 0;
+}
+.block--forecast .item dt {
+	font-weight: 700;
+	font-variant: small-caps;
+}
+
+@media print {
+	.block {
+		opacity: 1;
+	}
+}
+/* Hints, ✕ buttons and the selection outline disappear in print and image export: see App.css. */
+
+/* ── Image ── */
+
+.block--image .photo {
+	display: block;
+	width: 100%;
+	height: auto;
+	mix-blend-mode: multiply; /* white areas take on the paper colour */
+}
+.tone--greyscale {
+	filter: grayscale(1) contrast(1.05);
+}
+.tone--sepia {
+	filter: sepia(0.85) contrast(1.05) brightness(0.97);
+}
+.tone--bw {
+	filter: grayscale(1) contrast(2.4) brightness(1.1);
+}
+.block--image .photo-placeholder {
+	display: grid;
+	place-items: center;
+	gap: 6px;
+	aspect-ratio: 4 / 3;
+	padding: 16px;
+	border: 2px dashed var(--np-rule);
+	text-align: center;
+	font-style: italic;
+	font-size: 13px;
+	opacity: 0.5;
+}
+.block--image .photo-placeholder span {
+	font-size: 30px;
+	font-style: normal;
+}
+.block--image .title {
+	margin: 6px 0 0;
+	font-style: italic;
+	font-size: 13.5px;
+	line-height: 1.35;
+	text-align: center;
+}
+.block--image .footer {
+	margin: 3px 0 0;
+	font-size: 10.5px;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	text-align: right;
+	opacity: 0.75;
+}
+/* An image file is being dragged over this block. */
+.block.is-file-over {
+	--ring: 0 0 0 3px var(--select);
+}
+
+/* Empty space: left blank for the DM to write, draw or glue something in. */
+.block--space .title {
+	font-size: 11px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.18em;
+	color: var(--np-ink-soft);
+	margin: 0 0 4px;
+}
+.space {
+	position: relative;
+}
+/* Editor only (hidden in print and image export, see App.css): says what the space is, and outlines
+   it with a dashed line when it has no frame (it would be invisible otherwise). */
+.space-hint {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	font-size: 12px;
+	font-style: italic;
+	color: color-mix(in srgb, var(--np-ink) 45%, transparent);
+}
+.block--space.variant--plain .space-hint {
+	border: 1px dashed color-mix(in srgb, var(--np-ink) 30%, transparent);
+}

@@ -1,0 +1,36 @@
+.names {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+.name-row {
+	display: flex;
+	align-items: center;
+	gap: 3px;
+}
+.ui .name-row input {
+	padding: 5px 7px;
+}
+.ui .name-key {
+	width: 92px;
+	flex: none;
+	text-transform: uppercase;
+	font-family: var(--ui-font-display);
+	font-weight: 600;
+	font-size: 12.5px;
+	letter-spacing: 0.04em;
+}
+.ui .name-value {
+	flex: 1;
+	margin-left: 4px;
+}
+.bracket {
+	color: var(--ui-muted);
+	font-family: var(--ui-font-display);
+}
+.ui .name-remove {
+	width: 26px;
+	height: 26px;
+	background: transparent;
+	border-color: transparent;
+}

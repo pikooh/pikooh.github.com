@@ -1,0 +1,47 @@
+---
+// Fantasy newspaper generator, served at /dnd-newspaper-generator.
+// The editor is a React app in ./_newspaper (see App/App.tsx), rendered only in the browser.
+// Self-contained: delete this folder (plus the `fonts` entry in astro.config.mjs) to remove it.
+import { Font } from 'astro:assets';
+import App from './_newspaper/App/App';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<!-- Tab icon: a 🗞️ emoji drawn in an inline SVG (only on this page; the rest of the site keeps /favicon.svg). -->
+		<link
+			rel="icon"
+			href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗞️</text></svg>"
+		/>
+		<title>Fantasy Newspaper Generator</title>
+		<meta name="description" content="Build an in-world newspaper for your tabletop RPG campaign." />
+		<Font cssVariable="--font-blackletter" preload />
+		<Font cssVariable="--font-headline" preload />
+		<Font cssVariable="--font-body" preload />
+		<Font cssVariable="--font-ui-display" preload />
+		<Font cssVariable="--font-ui" preload />
+		<!-- The other newspaper styles: loaded only when used. -->
+		<Font cssVariable="--font-elven-masthead" />
+		<Font cssVariable="--font-elven" />
+		<Font cssVariable="--font-rough-masthead" />
+		<Font cssVariable="--font-rough-head" />
+		<Font cssVariable="--font-rough-body" />
+		<style is:global>
+			/* Matches the editor background (styles/theme.css), so there's no white flash before the app loads. */
+			@media screen {
+				html,
+				body {
+					margin: 0;
+					background: #0e1220;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<App client:only="react" />
+		<noscript>This newspaper generator needs JavaScript.</noscript>
+	</body>
+</html>

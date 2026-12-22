@@ -1,0 +1,195 @@
+/* Shared form controls for the editor chrome (sidebar + edit pane): the "midnight spellbook" look.
+   Scoped to `.ui` so nothing leaks onto the newspaper itself. Colours live in theme.css. */
+
+.ui {
+	color: var(--ui-text);
+	font-family: var(--ui-font);
+	font-size: 15px;
+	scrollbar-width: thin;
+	scrollbar-color: var(--ui-border) transparent;
+}
+
+/* Headings and labels: carved-in-stone capitals. */
+.ui :is(h1, h2, h3) {
+	font-family: var(--ui-font-display);
+	font-weight: 600;
+	letter-spacing: 0.04em;
+}
+
+.ui button,
+.ui input,
+.ui textarea {
+	font: inherit;
+	color: inherit;
+	border-radius: var(--ui-radius);
+	border: 1px solid var(--ui-border);
+	background: var(--ui-button);
+	padding: 6px 10px;
+}
+.ui input,
+.ui textarea {
+	min-width: 0;
+	width: 100%;
+	background: var(--ui-field);
+	border-color: var(--ui-border-faint);
+	box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+.ui input::placeholder,
+.ui textarea::placeholder {
+	color: var(--ui-muted);
+	font-style: italic;
+	opacity: 0.7;
+}
+.ui textarea {
+	resize: vertical;
+	line-height: 1.45;
+	min-height: 38px;
+	overflow: hidden;
+}
+.ui button {
+	cursor: pointer;
+	font-weight: 500;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+	transition:
+		background-color 0.12s,
+		border-color 0.12s;
+}
+.ui button:hover:not(:disabled) {
+	background: var(--ui-button-hover);
+	border-color: #4a5880;
+}
+.ui button:disabled {
+	opacity: 0.35;
+	cursor: default;
+}
+.ui :is(button, input, textarea):focus-visible {
+	outline: 1px solid var(--ui-accent);
+	outline-offset: 2px;
+}
+.ui :is(input, textarea):focus {
+	border-color: #4a5880;
+}
+
+/* The main action: a wax seal. */
+.ui button.primary {
+	font-family: var(--ui-font-display);
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	color: #f6e9e0;
+	background: radial-gradient(ellipse at 50% 30%, var(--ui-seal-hover), var(--ui-seal) 70%);
+	border-color: #5e1420;
+	box-shadow:
+		inset 0 1px 0 rgba(255, 220, 210, 0.25),
+		inset 0 -2px 0 rgba(0, 0, 0, 0.25),
+		0 2px 6px rgba(0, 0, 0, 0.35);
+	text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+}
+.ui button.primary:hover:not(:disabled) {
+	background: radial-gradient(ellipse at 50% 30%, #b8384a, var(--ui-seal-hover) 70%);
+	border-color: #5e1420;
+}
+.ui button.add {
+	border-style: dashed;
+	background: transparent;
+	color: var(--ui-muted);
+}
+.ui button.add:hover:not(:disabled) {
+	color: var(--ui-text);
+}
+.ui button.danger:hover:not(:disabled) {
+	background: var(--ui-danger);
+	border-color: var(--ui-danger);
+}
+.ui button.icon {
+	width: 30px;
+	height: 30px;
+	padding: 0;
+	display: grid;
+	place-items: center;
+	flex: none;
+}
+.ui button.chip {
+	padding: 2px 8px;
+	font-size: 13px;
+	background: transparent;
+}
+
+/* Chosen options look like inked parchment. */
+.ui button[aria-pressed='true'],
+.ui button[aria-pressed='true']:hover:not(:disabled) {
+	background: var(--ui-parchment);
+	color: var(--ui-ink);
+	border-color: var(--ui-parchment);
+	box-shadow: none;
+}
+
+.ui .segmented {
+	display: flex;
+}
+.ui .segmented button {
+	border-radius: 0;
+	min-width: 40px;
+	padding: 4px 10px;
+	font-size: 14px;
+}
+.ui .segmented button + button {
+	border-left: 0;
+}
+.ui .segmented button:first-child {
+	border-radius: var(--ui-radius) 0 0 var(--ui-radius);
+}
+.ui .segmented button:last-child {
+	border-radius: 0 var(--ui-radius) var(--ui-radius) 0;
+}
+
+/* Panels: a page of the spellbook, with a double rule and a centred, ornamented heading. */
+.ui .panel {
+	position: relative;
+	background: var(--ui-panel);
+	border: 1px solid var(--ui-border);
+	border-radius: var(--ui-radius);
+	box-shadow:
+		inset 0 0 0 3px var(--ui-panel),
+		inset 0 0 0 4px var(--ui-border-faint),
+		0 4px 14px rgba(0, 0, 0, 0.3);
+	padding: 14px 14px 16px;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+.ui .panel h2 {
+	margin: 0;
+	font-size: 14px;
+	text-transform: uppercase;
+	letter-spacing: 0.16em;
+	color: var(--ui-text);
+}
+.ui .ornament {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	text-align: center;
+}
+.ui .ornament::before,
+.ui .ornament::after {
+	content: '';
+	flex: 1;
+	height: 1px;
+	background: linear-gradient(90deg, transparent, var(--ui-border));
+}
+.ui .ornament::after {
+	background: linear-gradient(90deg, var(--ui-border), transparent);
+}
+
+.ui .muted {
+	margin: 0;
+	color: var(--ui-muted);
+	font-size: 13.5px;
+	line-height: 1.4;
+}
+
+.ui code {
+	background: var(--ui-field);
+	padding: 0 4px;
+	border-radius: var(--ui-radius);
+}

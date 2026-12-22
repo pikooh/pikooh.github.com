@@ -1,0 +1,86 @@
+/* ════════════════════════════════════════════════════════════
+   NEWSPAPER STYLES ("classic" is the default)
+   The paper's colours, fonts and initials come from these variables.
+   The other styles live in themes/: each sets its own values for them
+   in a `.paper[data-theme='…']` block, then adds its own decoration
+   (ornaments, rules, sizes, crooked headlines) with plain CSS rules.
+   Styles are listed in THEMES in state/model.ts; fonts are in
+   astro.config.mjs and index.astro.
+   ════════════════════════════════════════════════════════════ */
+
+.paper[data-theme='classic'] {
+	--np-bg: #f3ead3;
+	--np-bg-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+	--np-vignette: radial-gradient(ellipse at center, transparent 55%, rgba(120, 85, 30, 0.18) 100%);
+	--np-ink: #1c1814;
+	--np-ink-soft: #4b4237;
+	--np-rule: #1c1814;
+	--np-shade: rgba(90, 60, 20, 0.09);
+	--np-font-masthead: var(--font-blackletter), 'UnifrakturMaguntia', serif;
+	--np-font-head: var(--font-headline), 'Playfair Display', Georgia, serif;
+	--np-font-body: var(--font-body), 'Old Standard TT', Georgia, serif;
+	--np-dropcap-font: var(--np-font-head);
+	--np-dropcap-weight: 900;
+	--np-dropcap-color: inherit;
+}
+
+/* ════════════════════════════════════════════════════════════
+   EDITOR UI ("midnight spellbook": sidebar, pane, toast, desk)
+   ════════════════════════════════════════════════════════════ */
+
+:root {
+	/* Night-ink panels, moon-silver text, wax-seal crimson. */
+	--ui-bg: #121726;
+	--ui-panel: #181f33;
+	--ui-field: #0c101b;
+	--ui-button: #1f2840;
+	--ui-button-hover: #2a3555;
+	--ui-text: #e9e2d0;
+	--ui-muted: #98a1b8;
+	--ui-accent: #b7a9ec; /* arcane violet: focus rings, kickers, highlights */
+	--ui-border: #34405f;
+	--ui-border-faint: #242d45;
+	--ui-seal: #8f2433; /* primary buttons */
+	--ui-seal-hover: #a52c3d;
+	--ui-parchment: #efe5cc;
+	--ui-ink: #1f1a14;
+	--ui-danger: #a52c3d;
+	--ui-ok: #8fc6a8;
+	--ui-warn: #e8b36a;
+	--ui-radius: 3px;
+	--ui-font: var(--font-ui), 'Alegreya Sans', system-ui, sans-serif;
+	--ui-font-display: var(--font-ui-display), 'Cinzel', Georgia, serif;
+	--select: #a3263a; /* selected block on the paper */
+	color-scheme: dark;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	font-family: var(--ui-font);
+	/* A night desk: a faint candle glow behind the paper, a few stars, darkness at the edges. */
+	background:
+		radial-gradient(ellipse 60% 45% at 50% 30%, rgba(255, 196, 120, 0.07), transparent 70%),
+		radial-gradient(1px 1px at 12% 18%, rgba(233, 226, 208, 0.35), transparent),
+		radial-gradient(1px 1px at 78% 9%, rgba(233, 226, 208, 0.3), transparent),
+		radial-gradient(1px 1px at 63% 71%, rgba(233, 226, 208, 0.25), transparent),
+		radial-gradient(1.5px 1.5px at 33% 84%, rgba(183, 169, 236, 0.35), transparent),
+		radial-gradient(1px 1px at 91% 52%, rgba(233, 226, 208, 0.25), transparent),
+		radial-gradient(ellipse at center, #161c2e 0%, #0e1220 75%) fixed;
+	background-color: #0e1220;
+	background-attachment: fixed;
+}
+
+@media print {
+	:root {
+		color-scheme: light; /* the editor UI is dark; the printed page margins must not be */
+	}
+	html,
+	body {
+		background: #fff;
+	}
+}

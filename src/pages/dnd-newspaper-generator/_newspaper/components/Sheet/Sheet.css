@@ -1,0 +1,103 @@
+/* A page-sized sheet with its columns. Sheet height is set by Paper via --sheet-h. */
+
+.sheet {
+	--sheet-w: 900px; /* = SHEET_WIDTH in model.ts */
+	--sheet-pad-x: 44px; /* left and right margin; styles may change it */
+	position: relative;
+	width: var(--sheet-w);
+	height: var(--sheet-h, 1270px);
+	overflow: hidden;
+	padding: 34px var(--sheet-pad-x) 36px;
+	display: flex;
+	flex-direction: column;
+	background-color: var(--np-bg);
+	background-image: var(--np-vignette), var(--np-bg-texture);
+	color: var(--np-ink);
+	font-family: var(--np-font-body);
+	font-size: 14.5px;
+	line-height: 1.4;
+	box-shadow:
+		0 1px 2px rgba(0, 0, 0, 0.3),
+		0 18px 50px rgba(0, 0, 0, 0.45);
+	color-scheme: light;
+}
+.sheet-inner {
+	flex: 1;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+}
+/* "Shrink to fit": the content keeps its natural height so it can be measured, and is laid out
+   wider as it's scaled down (by --shrink, see pagination.ts) so it still fills the page width. */
+.paper.is-shrink .sheet-inner,
+.paper.is-shrink .columns {
+	flex: none;
+}
+.paper.is-shrink .sheet-inner {
+	zoom: var(--shrink, 1);
+	width: calc((var(--sheet-w) - 2 * var(--sheet-pad-x)) / var(--shrink, 1));
+}
+
+.columns {
+	flex: 1;
+	min-height: 0;
+	display: grid;
+	grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+}
+.column {
+	padding: 0 16px;
+	min-height: 140px;
+	display: flex;
+	flex-direction: column;
+}
+.column > * {
+	flex: none;
+}
+.column:first-child {
+	padding-left: 0;
+}
+.column:last-child {
+	padding-right: 0;
+}
+.column + .column {
+	border-left: 1px solid var(--np-rule);
+}
+.sheet[data-page='1'] .column:empty::after {
+	content: 'Drop blocks here';
+	flex: 1;
+	display: grid;
+	place-items: center;
+	border: 2px dashed rgba(28, 24, 20, 0.2);
+	border-radius: 4px;
+	font-style: italic;
+	opacity: 0.5;
+	margin-top: 8px;
+	max-height: 300px;
+}
+
+.drop-placeholder {
+	border: 2px dashed var(--select);
+	background: rgba(208, 115, 28, 0.1);
+	border-radius: 4px;
+	margin: 8px 0;
+}
+
+@media print {
+	.sheet {
+		zoom: var(--print-zoom, 0.78);
+		box-shadow: none;
+		background: none;
+		break-after: page;
+	}
+	.sheet:last-child {
+		break-after: auto;
+	}
+	.sheet[data-page='1'] .column:empty::after {
+		display: none;
+	}
+}
+
+/* Image export (App/exportImage.ts): same clean-up as print. */
+.is-exporting .sheet[data-page='1'] .column:empty::after {
+	display: none;
+}

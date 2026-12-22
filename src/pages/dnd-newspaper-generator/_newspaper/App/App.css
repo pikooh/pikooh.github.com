@@ -1,0 +1,71 @@
+/* Editor layout: library | paper | edit pane. */
+
+.app {
+	display: grid;
+	grid-template-columns: 300px minmax(0, 1fr) 340px;
+	min-height: 100vh;
+}
+
+/* Smaller screens: the sidebar becomes a drawer (Sidebar.css); paper and edit pane stay side by side. */
+@media (max-width: 1100px) {
+	.app {
+		grid-template-columns: minmax(0, 1fr) 320px;
+	}
+}
+@media (max-width: 760px) {
+	.app {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* The block following the pointer while dragging. */
+.drag-preview {
+	background: var(--np-bg);
+	color: var(--np-ink);
+	font-family: var(--np-font-body);
+	font-size: 14.5px;
+	line-height: 1.4;
+	padding: 0 10px;
+	box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4);
+	opacity: 0.94;
+	max-height: 320px;
+	overflow: hidden;
+	rotate: 1.5deg;
+	cursor: grabbing;
+}
+.drag-preview .block:hover {
+	--ring: none;
+}
+
+@media print {
+	.app {
+		display: block;
+	}
+}
+
+/* ── Print and image export ──
+   Both should show only the newspaper. Anything that exists only for editing (hints, ✕ buttons,
+   placeholders) has the class `editor-only`; highlights are switched off here.
+   Image export works by adding `is-exporting` to <html> (see exportImage.ts), so keep both lists the same. */
+@media print {
+	.editor-only {
+		display: none !important;
+	}
+	:is(.is-selected, .block:hover, .unfilled) {
+		box-shadow: none !important;
+		--ring: none !important;
+	}
+	.unfilled {
+		background: none !important;
+	}
+}
+.is-exporting .editor-only {
+	display: none !important;
+}
+.is-exporting :is(.is-selected, .unfilled) {
+	box-shadow: none !important;
+	--ring: none !important;
+}
+.is-exporting .unfilled {
+	background: none !important;
+}

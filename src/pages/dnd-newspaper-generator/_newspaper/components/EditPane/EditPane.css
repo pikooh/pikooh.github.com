@@ -1,0 +1,179 @@
+.edit-pane {
+	position: sticky;
+	top: var(--topbar-h, 0px);
+	height: calc(100vh - var(--topbar-h, 0px));
+	overflow-y: auto;
+	background: linear-gradient(180deg, var(--ui-bg), #0f1322);
+	border-left: 1px solid var(--ui-border-faint);
+	box-shadow: inset 3px 0 0 #0b0e18;
+	padding: 22px 18px 40px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.pane-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 8px;
+}
+.pane-header h2 {
+	margin: 0;
+	font-size: 22px;
+	font-weight: 700;
+}
+.pane-kicker {
+	font-family: var(--ui-font-display);
+	font-size: 11.5px;
+	text-transform: uppercase;
+	letter-spacing: 0.3em;
+	color: var(--ui-accent);
+}
+/* Section headings (Layout, Masthead): the lines on both sides come from .ornament in ui.css. */
+.edit-pane h3 {
+	margin: 10px 0 0;
+	font-size: 13px;
+	text-transform: uppercase;
+	letter-spacing: 0.16em;
+	color: var(--ui-text);
+}
+.edit-pane .muted.small {
+	font-size: 12px;
+	margin-top: 6px;
+}
+
+.pane-actions {
+	display: flex;
+	gap: 6px;
+}
+.pane-actions button {
+	flex: 1;
+}
+.pane-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+.pane-field {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+/* A field with a small button (e.g. 🎲) inside it, on the right. */
+.pane-field-control {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+}
+.pane-field-control.has-action > input {
+	padding-right: 38px;
+}
+.edit-pane button.field-action {
+	position: absolute;
+	right: 3px;
+	top: 50%;
+	translate: 0 -50%;
+	width: 28px;
+	height: 26px;
+	border: 0;
+	background: transparent;
+	font-size: 15px;
+}
+.edit-pane button.field-action:hover {
+	background: rgba(255, 255, 255, 0.1);
+}
+.edit-pane button.field-action:active {
+	rotate: 20deg;
+}
+
+/* Paper settings: label on the left, choices on the right. */
+.settings {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+.setting-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.pane-field label,
+.pane-label,
+.pane-items-label {
+	font-size: 13.5px;
+	font-weight: 500;
+	color: var(--ui-muted);
+}
+.edit-pane textarea.tall {
+	min-height: 140px;
+}
+
+.name-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 5px;
+	align-items: center;
+}
+.name-chips-label {
+	font-size: 13px;
+	font-style: italic;
+	color: var(--ui-muted);
+	margin-right: 2px;
+}
+.ui .name-chips .chip {
+	font-family: var(--ui-font-display);
+	font-weight: 600;
+	font-size: 12px;
+	letter-spacing: 0.04em;
+}
+
+.pane-items {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+.pane-item {
+	display: flex;
+	gap: 6px;
+	padding: 8px;
+	border: 1px solid var(--ui-border-faint);
+	border-radius: var(--ui-radius);
+	background: var(--ui-panel);
+}
+.pane-item-fields {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+.pane-item-tools {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+.ui .pane-item-tools .icon {
+	width: 26px;
+	height: 26px;
+}
+
+/* Phones: below the paper. */
+@media (max-width: 760px) {
+	.edit-pane {
+		grid-column: 1 / -1;
+		position: static;
+		height: auto;
+		border-left: 0;
+		border-top: 1px solid var(--ui-border);
+	}
+}
+
+@media print {
+	.edit-pane {
+		display: none;
+	}
+}
