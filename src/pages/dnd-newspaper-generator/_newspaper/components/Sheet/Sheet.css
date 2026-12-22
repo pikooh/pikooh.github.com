@@ -89,3 +89,8 @@
 		display: none;
 	}
 }
+
+/* Image export (App/exportImage.ts): same clean-up as print. */
+.is-exporting .sheet[data-page='1'] .column:empty::after {
+	display: none;
+}

@@ -1,9 +1,9 @@
 // Shared editor state: the paper (with undo), the selected block, and what the paper layout reports back.
 
-import { createContext, useCallback, useContext, useMemo, useReducer, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react';
-import { defaultPaper, findBlock, randomPaper, type Paper } from './model';
+import { createContext, useCallback, useContext, useMemo, useReducer, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react';
+import { defaultPaper, findBlock, randomPaper, uid, type Paper } from './model';
 import { canUndo, reducer, type Action } from './reducer';
-import { loadPaper } from './storage';
+import { loadCurrentEdition, loadEdition, saveEdition, setCurrentEdition } from './storage';
 
 /** Selection id of the lead story (block ids are UUIDs, so this can't clash). */
 export const LEAD = 'lead';
@@ -31,6 +31,12 @@ export interface DropTarget {
 interface Editor {
 	paper: Paper;
 	dispatch: (action: Action) => void;
+	/** Which edition (saved paper) is open. See storage.ts. */
+	editionId: string;
+	/** Saves the open edition, then opens another one. */
+	openEdition: (id: string) => void;
+	/** Saves the open edition, then starts a new one with `paper`. Returns its id. */
+	startEdition: (paper: Paper) => string;
 	canUndo: boolean;
 	/** What's open in the edit pane: a block id, LEAD for the lead story, or null for the paper itself. */
 	selectedId: string | null;
@@ -54,9 +60,10 @@ const EditorContext = createContext<Editor | null>(null);
 
 export function EditorProvider({ children }: { children: ReactNode }) {
 	const [initial] = useState(() => {
-		const saved = loadPaper();
-		return { paper: saved ?? randomPaper(defaultPaper()), firstVisit: !saved };
+		const saved = loadCurrentEdition();
+		return saved ? { ...saved, firstVisit: false } : { id: uid(), paper: randomPaper(defaultPaper()), firstVisit: true };
 	});
+	const [editionId, setEditionId] = useState(initial.id);
 	const [history, dispatch] = useReducer(reducer, { present: initial.paper, past: [], typingFrom: null });
 	const [selected, setSelected] = useState<string | null>(null);
 	const [focusRequest, setFocusRequest] = useState<Editor['focusRequest']>(null);
@@ -75,10 +82,43 @@ export function EditorProvider({ children }: { children: ReactNode }) {
 		if (focusPath) setFocusRequest((r) => ({ path: focusPath, n: (r?.n ?? 0) + 1 }));
 	}, []);
 
+	// Stable functions that always see the current edition.
+	const latest = useRef({ editionId, paper });
+	latest.current = { editionId, paper };
+
+	const switchTo = useCallback((id: string, next: Paper) => {
+		const { editionId: currentId, paper: currentPaper } = latest.current;
+		saveEdition(currentId, currentPaper); // don't lose the last few keystrokes (autosave is debounced)
+		saveEdition(id, next);
+		setCurrentEdition(id);
+		setEditionId(id);
+		setSelected(null);
+		setLayout(null);
+		dispatch({ type: 'load', paper: next });
+	}, []);
+	const openEdition = useCallback(
+		(id: string) => {
+			const next = id !== latest.current.editionId && loadEdition(id);
+			if (next) switchTo(id, next);
+		},
+		[switchTo],
+	);
+	const startEdition = useCallback(
+		(next: Paper) => {
+			const id = uid();
+			switchTo(id, next);
+			return id;
+		},
+		[switchTo],
+	);
+
 	const value = useMemo<Editor>(
 		() => ({
 			paper,
 			dispatch,
+			editionId,
+			openEdition,
+			startEdition,
 			canUndo: canUndo(history),
 			selectedId,
 			select,
@@ -94,7 +134,7 @@ export function EditorProvider({ children }: { children: ReactNode }) {
 			draggingId,
 			setDraggingId,
 		}),
-		[paper, canUndo(history), selectedId, select, focusRequest, layout, trimPending, stageZoom, dropTarget, draggingId],
+		[paper, editionId, openEdition, startEdition, canUndo(history), selectedId, select, focusRequest, layout, trimPending, stageZoom, dropTarget, draggingId],
 	);
 
 	return <EditorContext.Provider value={value}>{children}</EditorContext.Provider>;

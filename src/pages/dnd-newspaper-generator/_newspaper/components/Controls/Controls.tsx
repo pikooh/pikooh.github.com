@@ -1,16 +1,18 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
+import { exportPages } from '../../App/exportImage';
 import { useEditor } from '../../state/EditorContext';
 import { PAGES, randomPaper } from '../../state/model';
 import { findUnfilled } from '../../state/names';
-import { downloadPaper, readPaperFile } from '../../state/storage';
+import { downloadPaper, fileBaseName, readPaperFile } from '../../state/storage';
 import { useToast } from '../Toast/Toast';
 import './Controls.css';
 
 /** Fit status and the main actions, as a row in the Topbar. (Page settings are in the edit pane.) */
 export function Controls() {
-	const { paper, dispatch, canUndo, layout, select, setTrimPending } = useEditor();
+	const { paper, dispatch, canUndo, layout, select, setTrimPending, startEdition } = useEditor();
 	const toast = useToast();
 	const fileInput = useRef<HTMLInputElement>(null);
+	const [exporting, setExporting] = useState(false);
 
 	const label = PAGES[paper.pageSize].label;
 	const unfilled = findUnfilled(paper);
@@ -34,9 +36,8 @@ export function Controls() {
 	const openFile = async (file: File | undefined) => {
 		if (!file) return;
 		try {
-			dispatch({ type: 'replace', paper: await readPaperFile(file) });
-			select(null);
-			toast(`Loaded “${file.name}”.`, { undo: true });
+			startEdition(await readPaperFile(file));
+			toast(`Opened “${file.name}” as a new edition. The previous one is under “Editions”.`);
 		} catch {
 			toast('Couldn’t read that file. Is it a newspaper export (.json)?');
 		}
@@ -56,10 +57,11 @@ export function Controls() {
 						dispatch({ type: 'replace', paper: randomPaper(paper) });
 						setTrimPending(true);
 						select(null);
-						toast('Fresh edition printed!', { undo: true });
+						toast('Everything replaced with random stories.', { undo: true });
 					}}
+					title="Replace everything on this edition with random stories (you can undo it)"
 				>
-					🎲 Random edition
+					🎲 Randomize
 				</button>
 				<button type="button" disabled={!canUndo} onClick={() => dispatch({ type: 'undo' })}>
 					↶ Undo
@@ -76,6 +78,24 @@ export function Controls() {
 				</button>
 				<button type="button" onClick={() => window.print()}>
 					Print / PDF
+				</button>
+				<button
+					type="button"
+					disabled={exporting}
+					title="Download the paper as images (JPEG, one per page), e.g. for a virtual tabletop or chat"
+					onClick={async () => {
+						setExporting(true);
+						try {
+							const pages = await exportPages(fileBaseName(paper));
+							toast(pages === 1 ? 'Image downloaded.' : `${pages} images downloaded, one per page.`);
+						} catch {
+							toast('Sorry, the image couldn’t be made. Try Print / PDF instead.');
+						} finally {
+							setExporting(false);
+						}
+					}}
+				>
+					{exporting ? 'Rendering…' : 'Export image'}
 				</button>
 				<button type="button" onClick={() => downloadPaper(paper)}>
 					Save file

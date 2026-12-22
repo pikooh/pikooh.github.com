@@ -52,7 +52,7 @@ export const MASTHEAD_SUGGESTIONS: { name: string; tagline: string }[] = [
 // ── Dates ──
 
 const WEEKDAYS = ['Moonday', 'Tideday', 'Windsday', 'Thornsday', 'Fireday', 'Starday', 'Sunsday'];
-const MONTHS = [
+export const MONTHS = [
 	'Deepwinter', 'Thawmoon', 'Seedtime', 'Rainmoon', 'Blossomtide', 'Highsun',
 	'Midsummer', 'Goldenreap', 'Harvestmoon', 'Leaffall', 'Frostfall', 'Longnight',
 ];

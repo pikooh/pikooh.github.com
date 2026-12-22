@@ -19,7 +19,7 @@ import { Topbar } from '../components/Topbar/Topbar';
 import { ToastProvider, useToast } from '../components/Toast/Toast';
 import { EditorProvider, useEditor } from '../state/EditorContext';
 import { PAGES, PAGE_MARGIN_MM, TYPE_LABELS, findBlock, materialize, type Block } from '../state/model';
-import { savePaper } from '../state/storage';
+import { saveEdition, setCurrentEdition } from '../state/storage';
 import { collisionDetection, dropTargetFor, sameTarget, type DragData, type SegmentData } from './dnd';
 import { useImageInput } from './imageInput';
 import '../styles/theme.css';
@@ -60,9 +60,12 @@ function Editor() {
 		useSensor(TouchSensor, { activationConstraint: { delay: 200, tolerance: 6 } }), // swipes still scroll
 	);
 	const [preview, setPreview] = useState<{ block: Block; width: number } | null>(null);
+	// On smaller screens the sidebar is a drawer (see Sidebar.css).
+	const [libraryOpen, setLibraryOpen] = useState(false);
 	const [previewHeight, setPreviewHeight] = useState(90);
 
 	const onDragStart = ({ active }: DragStartEvent) => {
+		setLibraryOpen(false); // the drawer would cover part of the paper
 		const data = active.data.current as DragData;
 		const rect = active.rect.current.initial;
 		if (data.kind === 'block') {
@@ -120,8 +123,8 @@ function Editor() {
 		>
 			<style>{`@page { size: ${PAGES[paper.pageSize].css}; margin: ${PAGE_MARGIN_MM}mm; }`}</style>
 			<div className="app">
-				<Topbar />
-				<Sidebar />
+				<Topbar libraryOpen={libraryOpen} onToggleLibrary={() => setLibraryOpen((open) => !open)} />
+				<Sidebar open={libraryOpen} onClose={() => setLibraryOpen(false)} />
 				<Paper />
 				<EditPane />
 			</div>
@@ -138,19 +141,22 @@ function Editor() {
 
 /** Saves to the browser shortly after every change, and says so (once) when the browser is full. */
 function useAutosave() {
-	const { paper } = useEditor();
+	const { paper, editionId } = useEditor();
 	const toast = useToast();
 	const warned = useRef(false);
 	useEffect(() => {
 		const timer = setTimeout(() => {
-			if (savePaper(paper)) warned.current = false;
+			if (saveEdition(editionId, paper)) {
+				setCurrentEdition(editionId);
+				warned.current = false;
+			}
 			else if (!warned.current) {
 				warned.current = true;
 				toast('Browser storage is full (big images?), so changes aren’t kept here. Use “Save file”.');
 			}
 		}, 250);
 		return () => clearTimeout(timer);
-	}, [paper, toast]);
+	}, [paper, editionId, toast]);
 }
 
 /** Esc: back to the paper settings. Del: remove the selected block. Cmd/Ctrl+Z: undo (outside text fields). */

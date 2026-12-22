@@ -30,8 +30,10 @@ export interface History {
 }
 
 export type Action =
-	/** Replace the whole paper (random edition, opened file). */
+	/** Replace the whole paper (random edition). */
 	| { type: 'replace'; paper: Paper; history?: boolean }
+	/** Switch to another paper (another edition): starts a fresh undo history. */
+	| { type: 'load'; paper: Paper }
 	/** Change one text value. `blockId` null means a front-page path like "lead.headline". No history entry
 	 *  of its own: typing is grouped per focus session (see `typingFrom` and useEditSession). */
 	| { type: 'setText'; blockId: string | null; path: string; value: string }
@@ -95,6 +97,9 @@ function setPath(root: any, path: string, value: string) {
 
 export function reducer(h: History, action: Action): History {
 	switch (action.type) {
+		case 'load':
+			return { present: action.paper, past: [], typingFrom: null };
+
 		case 'replace':
 			return action.history === false ? { ...h, present: action.paper } : record(h, action.paper);
 

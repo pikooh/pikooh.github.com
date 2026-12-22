@@ -10,3 +10,9 @@
 		box-shadow: none;
 	}
 }
+
+/* Image export (App/exportImage.ts): same clean-up as print. */
+.is-exporting .unfilled {
+	background: none;
+	box-shadow: none;
+}

@@ -21,7 +21,7 @@ export function BlockView({ block, className = '', ref, children, ...rest }: Vie
 	const isImage = block.type === 'image';
 	const isEmpty = !isImage && !(['kicker', 'title', 'body', 'footer'] as const).some(has) && items.length === 0;
 	const field = (key: FieldKey, as: 'p' | 'h3') =>
-		has(key) && <NamedText as={as} className={key} field={key} text={block[key]!} />;
+		has(key) && <NamedText as={as} className={key} field={key} text={block[key]!} dropCap={key === 'body' && block.type === 'article'} />;
 
 	return (
 		<article ref={ref} className={`block block--${block.type} variant--${block.variant} ${className}`} {...rest}>

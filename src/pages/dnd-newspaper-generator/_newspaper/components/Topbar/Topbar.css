@@ -52,13 +52,46 @@
 	background: linear-gradient(180deg, transparent, var(--ui-border), transparent);
 }
 
+/* The drawer toggle: only when the sidebar is a drawer (see Sidebar.css). */
+.ui .topbar-library {
+	display: none;
+	flex: none;
+}
+.ui .topbar-library[aria-expanded='true'] {
+	background: var(--ui-parchment);
+	color: var(--ui-ink);
+	border-color: var(--ui-parchment);
+}
+
+@media (max-width: 1100px) {
+	.topbar {
+		gap: 14px;
+		padding: 8px 14px;
+	}
+	.ui .topbar-library {
+		display: block;
+	}
+	.topbar-kicker,
+	.topbar-divider {
+		display: none;
+	}
+	.topbar h1 {
+		font-size: 16px;
+	}
+}
 @media (max-width: 760px) {
 	.topbar {
 		position: static;
 		flex-wrap: wrap;
+		gap: 10px 14px;
 	}
-	.topbar-divider {
-		display: none;
+	/* Status and actions get their own row below title and edition. */
+	.topbar .controls {
+		flex-basis: 100%;
+		gap: 8px;
+	}
+	.topbar .button-grid {
+		margin-left: 0;
 	}
 }
 

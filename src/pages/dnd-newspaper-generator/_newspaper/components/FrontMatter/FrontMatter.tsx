@@ -5,11 +5,11 @@ import { NamedText } from '../NamedText/NamedText';
 import './FrontMatter.css';
 
 /** One front-page text. Empty texts show a hint on screen (if given) so there's still something to click. */
-function Text({ path, as = 'p', className, hint }: { path: string; as?: ElementType; className: string; hint?: string }) {
+function Text({ path, as = 'p', className, hint, dropCap }: { path: string; as?: ElementType; className: string; hint?: string; dropCap?: boolean }) {
 	const paper = usePaperView();
 	const [group, key] = path.split('.') as ['masthead' | 'lead', string];
 	const value = (paper[group] as Record<string, string>)[key] ?? '';
-	if (value.trim()) return <NamedText as={as} className={className} field={path} text={value} />;
+	if (value.trim()) return <NamedText as={as} className={className} field={path} text={value} dropCap={dropCap} />;
 	if (!hint) return null;
 	const Tag = as;
 	return (
@@ -64,7 +64,7 @@ export function FrontMatter() {
 				<Text path="lead.headline" as="h2" className="lead-headline" hint="Lead headline: click to edit" />
 				<Text path="lead.subhead" className="lead-subhead" />
 				<Text path="lead.byline" className="lead-byline" />
-				<Text path="lead.body" as="div" className="lead-body" />
+				<Text path="lead.body" as="div" className="lead-body" dropCap />
 			</section>
 		</div>
 	);

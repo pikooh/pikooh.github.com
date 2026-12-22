@@ -6,9 +6,10 @@
 	min-height: 100vh;
 }
 
+/* Smaller screens: the sidebar becomes a drawer (Sidebar.css); paper and edit pane stay side by side. */
 @media (max-width: 1100px) {
 	.app {
-		grid-template-columns: 280px minmax(0, 1fr);
+		grid-template-columns: minmax(0, 1fr) 320px;
 	}
 }
 @media (max-width: 760px) {

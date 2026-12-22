@@ -169,7 +169,8 @@
 	height: 26px;
 }
 
-@media (max-width: 1100px) {
+/* Phones: below the paper. */
+@media (max-width: 760px) {
 	.edit-pane {
 		grid-column: 1 / -1;
 		position: static;

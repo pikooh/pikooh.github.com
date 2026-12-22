@@ -1,9 +1,10 @@
 import { useLayoutEffect, useRef } from 'react';
 import { Controls } from '../Controls/Controls';
+import { Editions } from '../Editions/Editions';
 import './Topbar.css';
 
 /** Header bar across the top: title plus the page settings and main actions. */
-export function Topbar() {
+export function Topbar({ libraryOpen, onToggleLibrary }: { libraryOpen: boolean; onToggleLibrary: () => void }) {
 	const ref = useRef<HTMLElement>(null);
 
 	// The side columns stick below the bar, so they need to know how tall it is (it wraps on narrow screens).
@@ -22,6 +23,9 @@ export function Topbar() {
 
 	return (
 		<header ref={ref} className="topbar ui">
+			<button type="button" className="topbar-library" aria-expanded={libraryOpen} aria-controls="sidebar" onClick={onToggleLibrary}>
+				☰ Library
+			</button>
 			<div className="topbar-brand">
 				<p className="topbar-kicker">The Scribe’s Desk</p>
 				<h1>Fantasy Newspaper Generator</h1>
@@ -29,6 +33,7 @@ export function Topbar() {
 			<span className="topbar-divider" aria-hidden="true">
 				✦
 			</span>
+			<Editions />
 			<Controls />
 		</header>
 	);
