@@ -90,7 +90,7 @@
 		flex-basis: 100%;
 		gap: 8px;
 	}
-	.topbar .button-grid {
+	.topbar .controls-buttons {
 		margin-left: 0;
 	}
 }

@@ -2,9 +2,9 @@ import { useDraggable } from '@dnd-kit/core';
 import type { HTMLAttributes, Ref } from 'react';
 import { useEditor } from '../../state/EditorContext';
 import { FIELDS, TYPE_LABELS, type Block, type FieldKey } from '../../state/model';
+import { useBlockActions } from '../../state/useBlockActions';
 import { pasteShortcut } from '../ImagePicker/ImagePicker';
 import { NamedText } from '../NamedText/NamedText';
-import { useToast } from '../Toast/Toast';
 import './Block.css';
 
 interface ViewProps extends HTMLAttributes<HTMLElement> {
@@ -26,7 +26,7 @@ export function BlockView({ block, className = '', ref, children, ...rest }: Vie
 	return (
 		<article ref={ref} className={`block block--${block.type} variant--${block.variant} ${className}`} {...rest}>
 			{children}
-			{isEmpty && <p className="empty-hint">Empty {TYPE_LABELS[block.type].toLowerCase()}: click to edit</p>}
+			{isEmpty && <p className="empty-hint editor-only">Empty {TYPE_LABELS[block.type].toLowerCase()}: click to edit</p>}
 			{field('kicker', 'p')}
 			{isImage &&
 				(block.image ? (
@@ -39,7 +39,7 @@ export function BlockView({ block, className = '', ref, children, ...rest }: Vie
 						draggable={false}
 					/>
 				) : (
-					<div className="photo-placeholder">
+					<div className="photo-placeholder editor-only">
 						<span aria-hidden="true">🖼</span>
 						Drop an image here, paste it ({pasteShortcut}) or upload it in the edit pane
 					</div>
@@ -63,8 +63,8 @@ export function BlockView({ block, className = '', ref, children, ...rest }: Vie
 
 /** A block on the paper: click to edit, drag to move. (Columns are the drop targets, see Sheet.) */
 export function PaperBlock({ block }: { block: Block }) {
-	const { selectedId, select, dispatch } = useEditor();
-	const toast = useToast();
+	const { selectedId, select } = useEditor();
+	const { remove } = useBlockActions();
 	const drag = useDraggable({ id: block.id, data: { kind: 'block', blockId: block.id } });
 
 	const open = (target: EventTarget | null) => {
@@ -88,7 +88,7 @@ export function PaperBlock({ block }: { block: Block }) {
 		>
 			<button
 				type="button"
-				className="block-remove"
+				className="block-remove editor-only"
 				title="Remove"
 				aria-label={`Remove ${TYPE_LABELS[block.type].toLowerCase()}`}
 				// Keep the press away from the block: no drag, no select.
@@ -97,9 +97,7 @@ export function PaperBlock({ block }: { block: Block }) {
 				onKeyDown={(e) => e.stopPropagation()}
 				onClick={(e) => {
 					e.stopPropagation();
-					dispatch({ type: 'removeBlocks', ids: [block.id] });
-					if (block.id === selectedId) select(null);
-					toast(`${TYPE_LABELS[block.type]} removed.`, { undo: true });
+					remove(block);
 				}}
 			>
 				✕

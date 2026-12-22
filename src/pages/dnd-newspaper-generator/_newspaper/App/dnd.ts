@@ -20,7 +20,7 @@ export const collisionDetection: CollisionDetection = (args) =>
 	pointerWithin(args).filter((c) => (c.data?.droppableContainer.data.current as SegmentData | undefined)?.kind === 'segment');
 
 /** Tracks the real pointer position (dnd-kit's delta also includes auto-scrolling). */
-export const pointer = { x: 0, y: 0 };
+const pointer = { x: 0, y: 0 };
 if (typeof window !== 'undefined') {
 	const track = (x: number, y: number) => {
 		pointer.x = x;

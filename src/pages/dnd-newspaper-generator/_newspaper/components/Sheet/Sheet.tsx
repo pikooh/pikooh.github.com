@@ -6,9 +6,6 @@ import { PaperBlock } from '../Block/Block';
 import { FrontMatter, RunningHead } from '../FrontMatter/FrontMatter';
 import './Sheet.css';
 
-/** Width of the sheet's content box: SHEET_WIDTH minus the horizontal padding in Sheet.css. */
-export const SHEET_CONTENT_WIDTH = 900 - 2 * 44;
-
 /** The part of a logical column that is shown on one page: blocks [start, end). */
 export interface Segment {
 	col: number;
@@ -36,10 +33,7 @@ export function Sheet({ page, segments, scale }: SheetProps) {
 				if (!(e.target as HTMLElement).closest('.block, [data-field]')) select(null);
 			}}
 		>
-			<div
-				className="sheet-inner"
-				style={scale ? { zoom: scale, width: SHEET_CONTENT_WIDTH / scale } : undefined}
-			>
+			<div className="sheet-inner" style={scale ? ({ '--shrink': scale } as CSSProperties) : undefined}>
 				{page === 1 ? <FrontMatter /> : <RunningHead page={page} />}
 				<div className="columns" style={{ '--cols': paper.columnCount } as CSSProperties}>
 					{segments.map((s) => (

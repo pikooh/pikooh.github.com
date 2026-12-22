@@ -5,9 +5,8 @@ import { Field } from './Field';
 /** The lines of a horoscope or forecast: label + text, reorderable. */
 export function ItemRows({ block }: { block: Block }) {
 	const { dispatch, select } = useEditor();
-	const [labelName, textName] = ITEM_LABELS[block.type] ?? ['Label', 'Text'];
+	const [labelName, textName] = ITEM_LABELS[block.type as keyof typeof ITEM_LABELS];
 	const items = block.items ?? [];
-	const set = (path: string) => (value: string) => dispatch({ type: 'setText', blockId: block.id, path, value });
 
 	return (
 		<div className="pane-items">
@@ -15,8 +14,8 @@ export function ItemRows({ block }: { block: Block }) {
 			{items.map((item, i) => (
 				<div className="pane-item" key={i}>
 					<div className="pane-item-fields">
-						<Field path={`items.${i}.label`} label={labelName} value={item.label} onChange={set(`items.${i}.label`)} />
-						<Field path={`items.${i}.text`} label={textName} value={item.text} multiline onChange={set(`items.${i}.text`)} />
+						<Field blockId={block.id} path={`items.${i}.label`} label={labelName} value={item.label} />
+						<Field blockId={block.id} path={`items.${i}.text`} label={textName} value={item.text} multiline />
 					</div>
 					<div className="pane-item-tools">
 						<button type="button" className="icon" title="Move up" aria-label="Move line up" disabled={i === 0} onClick={() => dispatch({ type: 'moveItem', id: block.id, index: i, dir: -1 })}>

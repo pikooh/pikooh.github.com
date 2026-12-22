@@ -10,7 +10,7 @@ import './Controls.css';
 
 /** Fit status and the main actions, as a row in the Topbar. (Page settings are in the edit pane.) */
 export function Controls() {
-	const { paper, dispatch, canUndo, layout, select, setTrimPending, startEdition } = useEditor();
+	const { paper, dispatch, canUndo, layout, showRandom, startEdition } = useEditor();
 	const toast = useToast();
 	const fileInput = useRef<HTMLInputElement>(null);
 	const [exporting, setExporting] = useState(false);
@@ -20,8 +20,8 @@ export function Controls() {
 	let status = '';
 	let warn = false;
 	if (layout) {
-		if (paper.overflow === 'shrink') {
-			status = layout.shrinkScale < 0.995 ? `Shrunk to ${Math.round(layout.shrinkScale * 100)}% to fit one ${label} page.` : `✓ Fits on one ${label} page.`;
+		if (layout.shrinkScale < 0.995) {
+			status = `Shrunk to ${Math.round(layout.shrinkScale * 100)}% to fit one ${label} page.`;
 		} else if (layout.pages === 1) {
 			status = `✓ Fits on one ${label} page.`;
 		} else {
@@ -50,14 +50,12 @@ export function Controls() {
 				{status}
 			</p>
 
-			<div className="button-grid">
+			<div className="controls-buttons">
 				<button
 					type="button"
 					className="primary"
 					onClick={() => {
-						dispatch({ type: 'replace', paper: randomEdition(paper) });
-						setTrimPending(true);
-						select(null);
+						showRandom(randomEdition(paper), 'this edition');
 						toast('A whole new paper: name, style and stories.', { undo: true });
 					}}
 					title="A whole new paper for this edition: name, date, style, columns and stories. Print size and your names stay. (You can undo it.)"
@@ -70,8 +68,7 @@ export function Controls() {
 				<button
 					type="button"
 					onClick={() => {
-						dispatch({ type: 'clear' });
-						select(null);
+						dispatch({ type: 'clear' }); // the selected block is gone too: the pane goes back to the paper
 						toast('Page cleared.', { undo: true });
 					}}
 				>

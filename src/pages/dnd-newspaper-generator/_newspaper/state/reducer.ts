@@ -19,7 +19,7 @@ import {
 	type Variant,
 } from './model';
 
-export interface History {
+interface History {
 	present: Paper;
 	past: Paper[];
 	/**
@@ -31,8 +31,8 @@ export interface History {
 }
 
 export type Action =
-	/** Replace the whole paper (random edition). */
-	| { type: 'replace'; paper: Paper; history?: boolean }
+	/** Replace the whole paper (Randomize). */
+	| { type: 'replace'; paper: Paper }
 	/** Switch to another paper (another edition): starts a fresh undo history. */
 	| { type: 'load'; paper: Paper }
 	/** Change one text value. `blockId` null means a front-page path like "lead.headline". No history entry
@@ -102,7 +102,7 @@ export function reducer(h: History, action: Action): History {
 			return { present: action.paper, past: [], typingFrom: null };
 
 		case 'replace':
-			return action.history === false ? { ...h, present: action.paper } : record(h, action.paper);
+			return record(h, action.paper);
 
 		case 'setText':
 			return edit(

@@ -152,11 +152,7 @@
 	font-size: 15px;
 }
 .lead-body .drop-cap {
-	float: left;
-	font-family: var(--np-font-head);
-	font-weight: 900;
 	font-size: 3.6em;
-	line-height: 0.82;
 	padding: 4px 6px 0 0;
 }
 
@@ -166,19 +162,5 @@
 	.running-head [data-field] {
 		outline: none !important;
 	}
-	.masthead .empty-hint,
-	.lead .empty-hint {
-		display: none;
-	}
-	.lead.is-selected {
-		box-shadow: none;
-	}
 }
-
-/* Image export (App/exportImage.ts): same clean-up as print. */
-.is-exporting .lead.is-selected {
-	box-shadow: none;
-}
-.is-exporting :is(.masthead, .lead) .empty-hint {
-	display: none;
-}
+/* Hints and the selection outline disappear in print and image export: see App.css. */

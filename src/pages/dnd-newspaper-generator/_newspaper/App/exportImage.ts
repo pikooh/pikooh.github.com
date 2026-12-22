@@ -33,11 +33,12 @@ export async function exportPages(base: string): Promise<number> {
 	const sheets = [...document.querySelectorAll<HTMLElement>('.sheets > .sheet')];
 	await document.fonts.ready;
 	const root = document.documentElement;
-	root.classList.add('is-exporting'); // hides selection outlines, ✕ buttons, hints (see the component CSS)
+	root.classList.add('is-exporting'); // hides selection outlines, ✕ buttons, hints (see App.css)
 	try {
+		// All pages share the same paper texture: convert it once.
+		const backgroundImage = await withRasterizedTexture(getComputedStyle(sheets[0]).backgroundImage);
 		for (const [i, sheet] of sheets.entries()) {
 			const style = getComputedStyle(sheet);
-			const backgroundImage = await withRasterizedTexture(style.backgroundImage);
 			const canvas = await toCanvas(sheet, {
 				pixelRatio: PIXEL_RATIO,
 				// The sheets are zoomed to fit the screen; export them at their real size.

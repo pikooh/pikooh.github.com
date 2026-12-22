@@ -1,9 +1,11 @@
 /* ════════════════════════════════════════════════════════════
-   NEWSPAPER THEMES
-   Every visual property of the paper reads from these variables.
-   Other styles live in themes/: each is a `.paper[data-theme='…']`
-   block that overrides these (plus its own decoration), listed in
-   THEMES in state/model.ts. Their fonts are in astro.config.mjs.
+   NEWSPAPER STYLES ("classic" is the default)
+   The paper's colours, fonts and initials come from these variables.
+   The other styles live in themes/: each sets its own values for them
+   in a `.paper[data-theme='…']` block, then adds its own decoration
+   (ornaments, rules, sizes, crooked headlines) with plain CSS rules.
+   Styles are listed in THEMES in state/model.ts; fonts are in
+   astro.config.mjs and index.astro.
    ════════════════════════════════════════════════════════════ */
 
 .paper[data-theme='classic'] {
@@ -17,6 +19,9 @@
 	--np-font-masthead: var(--font-blackletter), 'UnifrakturMaguntia', serif;
 	--np-font-head: var(--font-headline), 'Playfair Display', Georgia, serif;
 	--np-font-body: var(--font-body), 'Old Standard TT', Georgia, serif;
+	--np-dropcap-font: var(--np-font-head);
+	--np-dropcap-weight: 900;
+	--np-dropcap-color: inherit;
 }
 
 /* ════════════════════════════════════════════════════════════

@@ -20,11 +20,13 @@ function ago(ms: number) {
 
 /** Topbar button + menu: every paper saved in this browser, the next issue, a new edition. */
 export function Editions() {
-	const { paper, editionId, openEdition, startEdition, setTrimPending } = useEditor();
+	const { paper, editionId, openEdition, startEdition, showRandom } = useEditor();
 	const toast = useToast();
 	const menu = useRef<HTMLDivElement>(null);
 	const button = useRef<HTMLButtonElement>(null);
 	const [editions, setEditions] = useState<EditionInfo[]>([]);
+	const latest = useRef({ editionId, paper }); // for the listener below, which is added only once
+	latest.current = { editionId, paper };
 
 	// The menu is a native popover (closes on Esc and outside clicks); place it under the button.
 	useEffect(() => {
@@ -34,16 +36,12 @@ export function Editions() {
 			const r = button.current!.getBoundingClientRect();
 			el.style.top = `${r.bottom + 6}px`;
 			el.style.left = `${Math.max(8, Math.min(r.left, innerWidth - el.offsetWidth - 8))}px`;
-			saveEdition(latestId.current, latestPaper.current); // so the list is up to date
+			saveEdition(latest.current.editionId, latest.current.paper); // so the list is up to date
 			setEditions(listEditions());
 		};
 		el.addEventListener('toggle', onToggle);
 		return () => el.removeEventListener('toggle', onToggle);
 	}, []);
-	const latestId = useRef(editionId);
-	const latestPaper = useRef(paper);
-	latestId.current = editionId;
-	latestPaper.current = paper;
 
 	const close = () => menu.current?.hidePopover();
 
@@ -55,8 +53,7 @@ export function Editions() {
 	};
 
 	const startNew = () => {
-		startEdition(randomPaper(nextIssue(paper)));
-		setTrimPending(true);
+		showRandom(randomPaper(nextIssue(paper)), 'new edition');
 		close();
 		toast('New edition started. The previous one is under “Editions”.');
 	};

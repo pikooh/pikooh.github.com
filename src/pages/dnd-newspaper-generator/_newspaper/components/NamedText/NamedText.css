@@ -1,18 +1,17 @@
+/* The big first letter of an article or the lead story. Styles set the look through variables
+   (see styles/theme.css); the size is set where it's used (Block.css, FrontMatter.css). */
+.drop-cap {
+	float: left;
+	font-family: var(--np-dropcap-font);
+	font-weight: var(--np-dropcap-weight);
+	color: var(--np-dropcap-color);
+	line-height: 0.8;
+}
+
 .unfilled {
 	background: rgba(163, 38, 58, 0.14);
 	box-shadow: 0 0 0 1px rgba(163, 38, 58, 0.55);
 	border-radius: 2px;
 }
 
-@media print {
-	.unfilled {
-		background: none;
-		box-shadow: none;
-	}
-}
-
-/* Image export (App/exportImage.ts): same clean-up as print. */
-.is-exporting .unfilled {
-	background: none;
-	box-shadow: none;
-}
+/* Not highlighted in print and image export: see App.css. */

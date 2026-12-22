@@ -1,6 +1,6 @@
 // Pre-made content for the newspaper generator.
 // Placeholders in [BRACKETS] are meant to be overwritten by the DM.
-// [TOWN] is filled in automatically when a town name is set in the sidebar.
+// Any [NAME] from the Names list (e.g. [TOWN]) is filled in when the paper is shown.
 
 export type BlockType = 'article' | 'notice' | 'ad' | 'horoscope' | 'forecast' | 'wanted' | 'image';
 export type Variant = 'plain' | 'boxed' | 'shaded';

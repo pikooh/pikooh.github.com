@@ -13,7 +13,7 @@ function Text({ path, as = 'p', className, hint, dropCap }: { path: string; as?:
 	if (!hint) return null;
 	const Tag = as;
 	return (
-		<Tag className={`${className} empty-hint`} data-field={path}>
+		<Tag className={`${className} empty-hint editor-only`} data-field={path}>
 			{hint}
 		</Tag>
 	);

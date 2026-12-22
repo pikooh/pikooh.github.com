@@ -1,22 +1,10 @@
 // Random suggestions for the masthead (the 🎲 buttons in the edit pane), for each style.
 
-import { THEMES, randomPaper, type Masthead, type Paper, type Theme } from './model';
-import { MASTHEAD_DEFAULT } from './templates';
-
-const pick = <T,>(arr: readonly T[]): T => arr[Math.floor(Math.random() * arr.length)];
-const between = (min: number, max: number) => min + Math.floor(Math.random() * (max - min + 1));
-
-/** Calls `make` until it comes up with something other than `current`. */
-export function another(make: () => string, current: string): string {
-	for (let i = 0; i < 20; i++) {
-		const next = make();
-		if (next !== current) return next;
-	}
-	return make();
-}
+import { MASTHEAD_DEFAULT, THEMES, randomPaper, type Masthead, type Paper, type Theme } from './model';
+import { between, ordinal, pick, pickOther } from './random';
 
 /** Names for the paper, each with a motto to match, for every style (see THEMES). */
-export const MASTHEAD_SUGGESTIONS: Record<Theme, { name: string; tagline: string }[]> = {
+const MASTHEAD_SUGGESTIONS: Record<Theme, { name: string; tagline: string }[]> = {
 	classic: [
 		{ name: MASTHEAD_DEFAULT.name, tagline: MASTHEAD_DEFAULT.tagline },
 		// Respectable
@@ -81,6 +69,17 @@ export const MASTHEAD_SUGGESTIONS: Record<Theme, { name: string; tagline: string
 	],
 };
 
+/** True if the DM wrote this motto themselves (it isn't one of the suggestions). */
+function isOwnMotto(tagline: string): boolean {
+	return tagline.trim() !== '' && !Object.values(MASTHEAD_SUGGESTIONS).some((list) => list.some((s) => s.tagline === tagline));
+}
+
+/** Another name for the paper, to suit its style. The motto comes along, unless the DM wrote their own. */
+export function suggestName(masthead: Masthead, theme: Theme): Partial<Masthead> {
+	const { name, tagline } = pickOther(MASTHEAD_SUGGESTIONS[theme], (s) => s.name === masthead.name);
+	return isOwnMotto(masthead.tagline) ? { name } : { name, tagline };
+}
+
 // ── Dates ──
 
 /** Each style counts the days its own way. Months are listed in order (Next issue rolls over to the next one). */
@@ -108,11 +107,6 @@ export const CALENDARS: Record<Theme, { weekdays: string[]; months: string[] }> 
 	},
 };
 const RULERS = ['King Aldric', 'Queen Maelis', 'the Lich-Regent', 'the Merchant Council', 'High Priestess Ysolde', 'the Boy-King Tamsin'];
-
-const ordinal = (n: number) => {
-	const teen = n % 100 >= 11 && n % 100 <= 13;
-	return n + (teen ? 'th' : (['th', 'st', 'nd', 'rd'][n % 10] ?? 'th'));
-};
 
 const ELVEN_ERAS = ['the Long Watch', 'the Silver Dawn', 'the Second Song', 'the Sundering', 'the Quiet Stars'];
 const ROUGH_YEARS = ['the Broken Tusk', 'the Sunk Galleon', 'the Angry Boar', 'the Third Mutiny', 'the Burned Mill', 'Too Much Grog'];
@@ -171,7 +165,7 @@ export function randomIssue(theme: Theme): string {
 
 // ── Prices ──
 
-export const PRICES: Record<Theme, string[]> = {
+const PRICES: Record<Theme, string[]> = {
 	classic: [
 		'Two Coppers',
 		'One Copper Penny',
@@ -233,10 +227,7 @@ export function restyleMasthead(masthead: Masthead, to: Theme): Partial<Masthead
 	const changes: Partial<Masthead> = {};
 	const isName = (s: { name: string }) => s.name === masthead.name;
 	if (inOtherStyle(MASTHEAD_SUGGESTIONS, to, isName) && !MASTHEAD_SUGGESTIONS[to].some(isName)) {
-		const pick_ = pick(MASTHEAD_SUGGESTIONS[to]);
-		changes.name = pick_.name;
-		const ownMotto = masthead.tagline.trim() !== '' && !inOtherStyle(MASTHEAD_SUGGESTIONS, to, (s) => s.tagline === masthead.tagline);
-		if (!ownMotto) changes.tagline = pick_.tagline;
+		Object.assign(changes, suggestName(masthead, to));
 	}
 	const isPrice = (p: string) => p === masthead.price;
 	if (inOtherStyle(PRICES, to, isPrice) && !PRICES[to].some(isPrice)) changes.price = randomPrice(to);
@@ -263,7 +254,7 @@ export function restyleMasthead(masthead: Masthead, to: Theme): Partial<Masthead
 export function randomEdition(base: Paper): Paper {
 	const theme = pick(THEMES).id;
 	const columnCount = pick([2, 3] as const);
-	const { name, tagline } = pick(MASTHEAD_SUGGESTIONS[theme].filter((s) => s.name !== base.masthead.name));
+	const { name, tagline } = pickOther(MASTHEAD_SUGGESTIONS[theme], (s) => s.name === base.masthead.name);
 	const masthead = { name, tagline, issue: randomIssue(theme), date: randomDate(theme), price: randomPrice(theme) };
 	return randomPaper({ ...base, theme, columnCount, masthead });
 }

@@ -119,11 +119,7 @@
 /* Article */
 
 .block--article .body .drop-cap {
-	float: left;
-	font-family: var(--np-font-head);
-	font-weight: 900;
 	font-size: 3em;
-	line-height: 0.8;
 	padding: 3px 4px 0 0;
 }
 
@@ -241,18 +237,11 @@
 }
 
 @media print {
-	.block,
-	.block:hover,
-	.block.is-selected {
-		box-shadow: none;
+	.block {
 		opacity: 1;
 	}
-	.block .empty-hint,
-	.block .photo-placeholder,
-	.block-remove {
-		display: none;
-	}
 }
+/* Hints, ✕ buttons and the selection outline disappear in print and image export: see App.css. */
 
 /* ── Image ── */
 
@@ -305,12 +294,4 @@
 /* An image file is being dragged over this block. */
 .block.is-file-over {
 	box-shadow: 0 0 0 3px var(--select);
-}
-
-/* Image export (App/exportImage.ts): same clean-up as print. */
-.is-exporting .block.is-selected {
-	box-shadow: none;
-}
-.is-exporting :is(.block-remove, .block .empty-hint, .block .photo-placeholder) {
-	display: none;
 }

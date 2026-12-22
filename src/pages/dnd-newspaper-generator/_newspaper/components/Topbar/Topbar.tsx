@@ -3,7 +3,7 @@ import { Controls } from '../Controls/Controls';
 import { Editions } from '../Editions/Editions';
 import './Topbar.css';
 
-/** Header bar across the top: title plus the page settings and main actions. */
+/** Header bar across the top: title, editions, fit status and the main actions. */
 export function Topbar({ libraryOpen, onToggleLibrary }: { libraryOpen: boolean; onToggleLibrary: () => void }) {
 	const ref = useRef<HTMLElement>(null);
 

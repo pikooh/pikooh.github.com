@@ -23,12 +23,12 @@
 	color: var(--ui-warn);
 }
 
-.button-grid {
+.controls-buttons {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 6px;
 	margin-left: auto;
 }
-.button-grid .primary {
+.controls-buttons .primary {
 	padding: 6px 14px;
 }

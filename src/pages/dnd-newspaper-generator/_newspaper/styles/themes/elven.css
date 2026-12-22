@@ -15,11 +15,17 @@
 	--np-font-masthead: var(--font-elven-masthead), 'Cinzel Decorative', serif;
 	--np-font-head: var(--font-elven), 'Cormorant Garamond', Georgia, serif;
 	--np-font-body: var(--font-elven), 'Cormorant Garamond', Georgia, serif;
+	/* Gilded initials. */
+	--np-dropcap-font: var(--np-font-masthead);
+	--np-dropcap-weight: 700;
+	--np-dropcap-color: var(--np-gold);
 }
 
 /* Cormorant is small for its size, so everything is set a little larger. */
 .paper[data-theme='elven'] .sheet {
-	padding: 50px 60px 52px;
+	--sheet-pad-x: 60px;
+	padding-top: 50px;
+	padding-bottom: 52px;
 	font-size: 16.5px;
 	line-height: 1.32;
 }
@@ -97,13 +103,6 @@
 .paper[data-theme='elven'] .lead-body {
 	font-size: 17px;
 	column-rule-color: color-mix(in srgb, var(--np-rule) 60%, transparent);
-}
-
-/* Gilded initials. */
-.paper[data-theme='elven'] .drop-cap {
-	font-family: var(--np-font-masthead) !important;
-	font-weight: 700 !important;
-	color: var(--np-gold);
 }
 
 /* Hairline column rules that fade out at the ends. */

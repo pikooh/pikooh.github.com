@@ -19,7 +19,7 @@ export function NameChips({ onInsert }: { onInsert: (key: string) => void }) {
 					[{key}]
 				</button>
 			))}
-			{keys.length === 0 && <span className="muted">add names in the left panel</span>}
+			{keys.length === 0 && <span className="muted">add names under “Names”</span>}
 		</div>
 	);
 }

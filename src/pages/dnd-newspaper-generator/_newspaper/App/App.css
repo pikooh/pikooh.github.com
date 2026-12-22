@@ -42,3 +42,28 @@
 		display: block;
 	}
 }
+
+/* ── Print and image export ──
+   Both should show only the newspaper. Anything that exists only for editing (hints, ✕ buttons,
+   placeholders) has the class `editor-only`; highlights are switched off here.
+   Image export works by adding `is-exporting` to <html> (see exportImage.ts), so keep both lists the same. */
+@media print {
+	.editor-only {
+		display: none !important;
+	}
+	:is(.is-selected, .block:hover, .unfilled) {
+		box-shadow: none !important;
+	}
+	.unfilled {
+		background: none !important;
+	}
+}
+.is-exporting .editor-only {
+	display: none !important;
+}
+.is-exporting :is(.is-selected, .unfilled) {
+	box-shadow: none !important;
+}
+.is-exporting .unfilled {
+	background: none !important;
+}

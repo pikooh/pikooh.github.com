@@ -3,6 +3,7 @@ import { imageFiles, readImageFile } from '../../App/imageInput';
 import { useEditor } from '../../state/EditorContext';
 import { TONES, TONE_LABELS, type Block } from '../../state/model';
 import { useToast } from '../Toast/Toast';
+import { Segmented } from '../EditPane/Segmented';
 import './ImagePicker.css';
 
 export const pasteShortcut =
@@ -80,16 +81,12 @@ export function ImagePicker({ block }: { block: Block }) {
 				</div>
 			</div>
 
-			<div className="pane-field">
-				<span className="pane-label">Print as</span>
-				<div className="segmented" role="group" aria-label="Print as">
-					{TONES.map((t) => (
-						<button key={t} type="button" aria-pressed={tone === t} onClick={() => dispatch({ type: 'setImage', id: block.id, tone: t })}>
-							{TONE_LABELS[t]}
-						</button>
-					))}
-				</div>
-			</div>
+			<Segmented
+				label="Print as"
+				value={tone}
+				options={TONES.map((t) => [t, TONE_LABELS[t]])}
+				onChange={(t) => dispatch({ type: 'setImage', id: block.id, tone: t })}
+			/>
 		</>
 	);
 }

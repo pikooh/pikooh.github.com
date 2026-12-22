@@ -4,7 +4,7 @@ import type { Name, Paper } from './model';
 
 const TOKEN_RE = /\[([A-Za-z0-9 _'-]{1,30})\]/g;
 
-export type TextPart = { text: string } | { token: string; value: string | null };
+type TextPart = { text: string } | { token: string; value: string | null };
 
 export function nameMap(names: Name[]) {
 	const map = new Map<string, string>();

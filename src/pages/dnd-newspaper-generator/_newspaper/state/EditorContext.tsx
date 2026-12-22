@@ -1,6 +1,6 @@
 // Shared editor state: the paper (with undo), the selected block, and what the paper layout reports back.
 
-import { createContext, useCallback, useContext, useMemo, useReducer, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react';
 import { defaultPaper, findBlock, randomPaper, uid, type Paper } from './model';
 import { canUndo, reducer, type Action } from './reducer';
 import { loadCurrentEdition, loadEdition, saveEdition, setCurrentEdition } from './storage';
@@ -9,10 +9,8 @@ import { loadCurrentEdition, loadEdition, saveEdition, setCurrentEdition } from 
 export const LEAD = 'lead';
 
 /** What the paper reports after laying itself out. */
-export interface LayoutInfo {
-	/** Identifies the paper content this layout belongs to. */
-	key: string;
-	/** The exact paper object that was measured. */
+interface LayoutInfo {
+	/** The exact paper object that was measured (so you can tell whether the layout is up to date). */
 	paper: Paper;
 	pages: number;
 	shrinkScale: number;
@@ -37,6 +35,11 @@ interface Editor {
 	openEdition: (id: string) => void;
 	/** Saves the open edition, then starts a new one with `paper`. Returns its id. */
 	startEdition: (paper: Paper) => string;
+	/**
+	 * Shows a random paper (see randomPaper), in this edition (undoable) or as a new one, and trims
+	 * it to exactly one page once it has been laid out.
+	 */
+	showRandom: (paper: Paper, where: 'this edition' | 'new edition') => void;
 	canUndo: boolean;
 	/** What's open in the edit pane: a block id, LEAD for the lead story, or null for the paper itself. */
 	selectedId: string | null;
@@ -45,15 +48,10 @@ interface Editor {
 	focusRequest: { path: string; n: number } | null;
 	layout: LayoutInfo | null;
 	setLayout: (info: LayoutInfo) => void;
-	/** True until the first edition has been trimmed to one page (first visit only). */
-	trimPending: boolean;
-	setTrimPending: (v: boolean) => void;
 	stageZoom: number;
 	setStageZoom: (z: number) => void;
 	dropTarget: DropTarget | null;
 	setDropTarget: Dispatch<SetStateAction<DropTarget | null>>;
-	draggingId: string | null;
-	setDraggingId: (id: string | null) => void;
 }
 
 const EditorContext = createContext<Editor | null>(null);
@@ -68,10 +66,9 @@ export function EditorProvider({ children }: { children: ReactNode }) {
 	const [selected, setSelected] = useState<string | null>(null);
 	const [focusRequest, setFocusRequest] = useState<Editor['focusRequest']>(null);
 	const [layout, setLayout] = useState<LayoutInfo | null>(null);
-	const [trimPending, setTrimPending] = useState(initial.firstVisit);
+	const [trimPending, setTrimPending] = useState(initial.firstVisit); // see showRandom
 	const [stageZoom, setStageZoom] = useState(1);
 	const [dropTarget, setDropTarget] = useState<DropTarget | null>(null);
-	const [draggingId, setDraggingId] = useState<string | null>(null);
 
 	const paper = history.present;
 	// A selection that no longer exists (deleted, undone) falls back to the paper settings.
@@ -112,6 +109,27 @@ export function EditorProvider({ children }: { children: ReactNode }) {
 		[switchTo],
 	);
 
+	const showRandom = useCallback(
+		(next: Paper, where: 'this edition' | 'new edition') => {
+			if (where === 'new edition') startEdition(next);
+			else {
+				dispatch({ type: 'replace', paper: next });
+				setSelected(null);
+			}
+			setTrimPending(true);
+		},
+		[startEdition],
+	);
+	// A random paper should fill exactly one page: once it's laid out, drop whatever spilled over.
+	useEffect(() => {
+		if (!trimPending || layout?.paper !== paper) return;
+		if (paper.overflow === 'pages' && layout.spilledIds.length) {
+			dispatch({ type: 'removeBlocks', ids: layout.spilledIds, history: false });
+		}
+		setTrimPending(false);
+	}, [trimPending, layout, paper]);
+
+	const undoable = canUndo(history);
 	const value = useMemo<Editor>(
 		() => ({
 			paper,
@@ -119,22 +137,19 @@ export function EditorProvider({ children }: { children: ReactNode }) {
 			editionId,
 			openEdition,
 			startEdition,
-			canUndo: canUndo(history),
+			showRandom,
+			canUndo: undoable,
 			selectedId,
 			select,
 			focusRequest,
 			layout,
 			setLayout,
-			trimPending,
-			setTrimPending,
 			stageZoom,
 			setStageZoom,
 			dropTarget,
 			setDropTarget,
-			draggingId,
-			setDraggingId,
 		}),
-		[paper, editionId, openEdition, startEdition, canUndo(history), selectedId, select, focusRequest, layout, trimPending, stageZoom, dropTarget, draggingId],
+		[paper, editionId, openEdition, startEdition, showRandom, undoable, selectedId, select, focusRequest, layout, stageZoom, dropTarget],
 	);
 
 	return <EditorContext.Provider value={value}>{children}</EditorContext.Provider>;

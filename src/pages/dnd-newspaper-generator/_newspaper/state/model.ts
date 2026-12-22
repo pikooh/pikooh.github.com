@@ -16,6 +16,8 @@ import {
 	type Variant,
 } from './templates';
 
+import { pick, shuffle } from './random';
+
 export * from './templates';
 
 export interface Block extends BlockContent {
@@ -61,7 +63,6 @@ export interface Paper {
 
 export const VARIANTS: Variant[] = ['plain', 'boxed', 'shaded'];
 export const VARIANT_LABELS: Record<Variant, string> = { plain: 'Plain', boxed: 'Boxed', shaded: 'Shaded' };
-export const ITEM_TYPES: BlockType[] = ['horoscope', 'forecast'];
 export const TONES: ImageTone[] = ['colour', 'greyscale', 'sepia', 'bw'];
 export const TONE_LABELS: Record<ImageTone, string> = { colour: 'Colour', greyscale: 'Greyscale', sepia: 'Sepia', bw: 'Black & white' };
 
@@ -88,7 +89,7 @@ export function sheetMetrics(size: PageSize) {
 export const BLANK_LEAD: LeadContent = { kicker: '', headline: '', subhead: '', byline: '', body: '' };
 
 export type FieldKey = 'kicker' | 'title' | 'body' | 'footer';
-export interface FieldDef {
+interface FieldDef {
 	key: FieldKey;
 	label: string;
 	multiline?: boolean;
@@ -124,7 +125,8 @@ export const FIELDS: Record<BlockType, FieldDef[]> = {
 	],
 };
 
-export const ITEM_LABELS: Partial<Record<BlockType, [string, string]>> = {
+/** Block types made of lines (label + text), and what the two parts are called. */
+export const ITEM_LABELS: Record<'horoscope' | 'forecast', [string, string]> = {
 	horoscope: ['Sign', 'Prediction'],
 	forecast: ['Label', 'Forecast'],
 };
@@ -151,16 +153,6 @@ export const uid = () =>
 	typeof crypto !== 'undefined' && 'randomUUID' in crypto
 		? crypto.randomUUID()
 		: Math.random().toString(36).slice(2) + Date.now().toString(36);
-
-const pick = <T,>(arr: T[]): T => arr[Math.floor(Math.random() * arr.length)];
-const shuffle = <T,>(arr: T[]): T[] => {
-	const a = [...arr];
-	for (let i = a.length - 1; i > 0; i--) {
-		const j = Math.floor(Math.random() * (i + 1));
-		[a[i], a[j]] = [a[j], a[i]];
-	}
-	return a;
-};
 
 export function defaultPaper(): Paper {
 	return {
@@ -193,7 +185,7 @@ export function materialize(tpl: Template): Block {
 }
 
 /** Rough height estimate, used to balance columns. */
-export function estimateHeight(b: Block): number {
+function estimateHeight(b: Block): number {
 	const text = [b.kicker, b.title, b.body, b.footer, ...(b.items ?? []).flatMap((i) => [i.label, i.text])]
 		.filter(Boolean)
 		.join(' ');

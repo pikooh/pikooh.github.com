@@ -1,11 +1,13 @@
 /* A page-sized sheet with its columns. Sheet height is set by Paper via --sheet-h. */
 
 .sheet {
+	--sheet-w: 900px; /* = SHEET_WIDTH in model.ts */
+	--sheet-pad-x: 44px; /* left and right margin; styles may change it */
 	position: relative;
-	width: 900px;
+	width: var(--sheet-w);
 	height: var(--sheet-h, 1270px);
 	overflow: hidden;
-	padding: 34px 44px 36px;
+	padding: 34px var(--sheet-pad-x) 36px;
 	display: flex;
 	flex-direction: column;
 	background-color: var(--np-bg);
@@ -25,10 +27,15 @@
 	display: flex;
 	flex-direction: column;
 }
-/* In shrink mode the inner content keeps its natural height so it can be measured and scaled. */
+/* "Shrink to fit": the content keeps its natural height so it can be measured, and is laid out
+   wider as it's scaled down (by --shrink, see pagination.ts) so it still fills the page width. */
 .paper.is-shrink .sheet-inner,
 .paper.is-shrink .columns {
 	flex: none;
+}
+.paper.is-shrink .sheet-inner {
+	zoom: var(--shrink, 1);
+	width: calc((var(--sheet-w) - 2 * var(--sheet-pad-x)) / var(--shrink, 1));
 }
 
 .columns {

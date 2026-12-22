@@ -2,7 +2,6 @@
 // All comparisons use getBoundingClientRect on both sides, so the stage zoom cancels out.
 
 import { SHEET_WIDTH } from '../../state/model';
-import { SHEET_CONTENT_WIDTH } from '../Sheet/Sheet';
 
 /**
  * Checks the last rendered sheet for blocks sticking out at the bottom.
@@ -43,10 +42,7 @@ export function fitByShrinking(sheet: HTMLElement): number {
 	const zoom = sheetRect.width / SHEET_WIDTH;
 	const available = sheetRect.height - (parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)) * zoom;
 
-	const apply = (s: number) => {
-		inner.style.zoom = String(s);
-		inner.style.width = `${SHEET_CONTENT_WIDTH / s}px`;
-	};
+	const apply = (s: number) => inner.style.setProperty('--shrink', String(s)); // see Sheet.css
 	const ratio = () => inner.getBoundingClientRect().height / available;
 
 	let s = 1;

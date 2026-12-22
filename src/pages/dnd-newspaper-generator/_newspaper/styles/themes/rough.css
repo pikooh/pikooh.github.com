@@ -21,6 +21,10 @@
 	--np-font-masthead: var(--font-rough-masthead), 'Metal Mania', serif;
 	--np-font-head: var(--font-rough-head), 'Germania One', Impact, serif;
 	--np-font-body: var(--font-rough-body), 'IM Fell English', Georgia, serif;
+	/* Blood-red initials. */
+	--np-dropcap-font: var(--np-font-masthead);
+	--np-dropcap-weight: 400;
+	--np-dropcap-color: var(--np-red);
 	font-synthesis-weight: none; /* these fonts have one weight: no smeared fake bold */
 }
 
@@ -160,9 +164,3 @@
 	font-size: 17px;
 }
 
-/* Blood-red initials. */
-.paper[data-theme='rough'] .drop-cap {
-	font-family: var(--np-font-masthead) !important;
-	font-weight: 400 !important;
-	color: var(--np-red);
-}

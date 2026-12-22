@@ -1,7 +1,7 @@
 import { useDraggable } from '@dnd-kit/core';
 import { useState, type ReactNode } from 'react';
-import { useEditor } from '../../state/EditorContext';
-import { BLANKS, BLOCKS, BLOCK_TYPES, TYPE_LABELS, TYPE_PLURALS, materialize, type BlockType, type Template } from '../../state/model';
+import { BLANKS, BLOCKS, BLOCK_TYPES, TYPE_LABELS, TYPE_PLURALS, type BlockType, type Template } from '../../state/model';
+import { useBlockActions } from '../../state/useBlockActions';
 import './Library.css';
 
 type Filter = 'all' | BlockType;
@@ -14,19 +14,22 @@ const FILTERS: [Filter, string][] = [
 
 const snippet = (text = '', max = 90) => (text.length > max ? text.slice(0, max).trimEnd() + '…' : text);
 
-/** Adds a template to the emptiest column and opens it for editing. */
-function useAddTemplate() {
-	const { dispatch, select } = useEditor();
-	return (tpl: Template) => {
-		const block = materialize(tpl);
-		dispatch({ type: 'addBlock', block });
-		select(block.id, tpl.title ? undefined : 'title');
-	};
-}
-
 /** Something from the library that can be dragged onto the paper, or clicked to add. */
-function DraggableTemplate({ id, template, className, title, children }: { id: string; template: Template; className: string; title: string; children: ReactNode }) {
-	const add = useAddTemplate();
+function DraggableTemplate({
+	id,
+	template,
+	className,
+	title,
+	onAdd,
+	children,
+}: {
+	id: string;
+	template: Template;
+	className: string;
+	title: string;
+	onAdd: (template: Template) => void;
+	children: ReactNode;
+}) {
 	const { setNodeRef, attributes, listeners, isDragging } = useDraggable({ id, data: { kind: 'template', template } });
 	return (
 		<button
@@ -36,7 +39,7 @@ function DraggableTemplate({ id, template, className, title, children }: { id: s
 			title={title}
 			{...attributes}
 			{...listeners}
-			onClick={() => add(template)}
+			onClick={() => onAdd(template)}
 		>
 			{children}
 		</button>
@@ -46,6 +49,7 @@ function DraggableTemplate({ id, template, className, title, children }: { id: s
 /** Pre-made blocks: drag onto the paper, or click to add. (Lead stories are picked in the lead story's pane.) */
 export function Library() {
 	const [filter, setFilter] = useState<Filter>('all');
+	const { add } = useBlockActions(); // click to add: at the end of the emptiest column
 
 	return (
 		<section className="panel library" aria-label="Library">
@@ -62,7 +66,7 @@ export function Library() {
 			<div className="library-chips">
 				<span className="library-chips-label">New blank:</span>
 				{BLOCK_TYPES.map((t) => (
-					<DraggableTemplate key={t} id={`blank:${t}`} template={BLANKS[t]} className="chip blank" title={`Drag or click to add an empty ${TYPE_LABELS[t].toLowerCase()}`}>
+					<DraggableTemplate key={t} id={`blank:${t}`} template={BLANKS[t]} onAdd={add} className="chip blank" title={`Drag or click to add an empty ${TYPE_LABELS[t].toLowerCase()}`}>
 						{TYPE_LABELS[t]}
 					</DraggableTemplate>
 				))}
@@ -71,7 +75,7 @@ export function Library() {
 			<div className="library-cards">
 				{BLOCKS.map((tpl, i) =>
 					filter === 'all' || filter === tpl.type ? (
-						<DraggableTemplate key={i} id={`tpl:${i}`} template={tpl} className={`card card--${tpl.type}`} title="Drag onto the page, or click to add">
+						<DraggableTemplate key={i} id={`tpl:${i}`} template={tpl} onAdd={add} className={`card card--${tpl.type}`} title="Drag onto the page, or click to add">
 							<span className="card-type">{TYPE_LABELS[tpl.type]}</span>
 							<strong>{tpl.title}</strong>
 							<span className="card-snippet">{snippet(tpl.body ?? tpl.items?.map((it) => it.label).join(' · '))}</span>

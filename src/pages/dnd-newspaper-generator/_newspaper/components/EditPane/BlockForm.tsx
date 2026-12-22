@@ -1,45 +1,35 @@
-import { useState } from 'react';
 import { useEditor } from '../../state/EditorContext';
-import { BLOCKS, FIELDS, ITEM_TYPES, TYPE_LABELS, TYPE_NOUNS, VARIANTS, VARIANT_LABELS, uid, type Block } from '../../state/model';
+import { BLOCKS, FIELDS, ITEM_LABELS, TYPE_LABELS, TYPE_NOUNS, VARIANTS, VARIANT_LABELS, findBlock, uid, type Block } from '../../state/model';
+import { pickOther } from '../../state/random';
+import { useBlockActions } from '../../state/useBlockActions';
 import { ImagePicker } from '../ImagePicker/ImagePicker';
 import { blockItems } from '../Picker/items';
-import { Picker } from '../Picker/Picker';
 import { useToast } from '../Toast/Toast';
 import { Field } from './Field';
 import { ItemRows } from './ItemRows';
 import { NameChips } from './NameChips';
+import { PaneHeader } from './PaneHeader';
+import { ReplaceActions } from './ReplaceActions';
+import { Segmented } from './Segmented';
 
 /** Edits the selected block. */
 export function BlockForm({ block, onInsertName }: { block: Block; onInsertName: (key: string) => void }) {
 	const { paper, dispatch, select } = useEditor();
+	const { remove } = useBlockActions();
 	const toast = useToast();
-	const [browsing, setBrowsing] = useState(false);
-	const set = (path: string) => (value: string) => dispatch({ type: 'setText', blockId: block.id, path, value });
 	const nudge = (dir: 'up' | 'down' | 'left' | 'right') => dispatch({ type: 'nudgeBlock', id: block.id, dir });
+	const { col, index } = findBlock(paper, block.id)!;
 
 	// Pre-made content of the same type, to swap in (keeps the block's place and frame).
-	const label = TYPE_LABELS[block.type];
 	const templates = BLOCKS.filter((t) => t.type === block.type);
-	const randomContent = () => {
-		const options = templates.filter((t) => t.title !== block.title);
-		dispatch({ type: 'replaceContent', id: block.id, template: options[Math.floor(Math.random() * options.length)] });
-		toast(`${label} replaced.`, { undo: true });
+	const replaceContent = (key: string | null) => {
+		const template = key === null ? pickOther(templates, (t) => t.title === block.title) : BLOCKS[Number(key)];
+		dispatch({ type: 'replaceContent', id: block.id, template });
 	};
-
-	const col = paper.columns.findIndex((c) => c.some((b) => b.id === block.id));
-	const index = paper.columns[col]?.findIndex((b) => b.id === block.id) ?? 0;
 
 	return (
 		<>
-			<header className="pane-header">
-				<div>
-					<span className="pane-kicker">Editing</span>
-					<h2>{TYPE_LABELS[block.type]}</h2>
-				</div>
-				<button type="button" className="icon" title="Back to the paper (Esc)" aria-label="Close" onClick={() => select(null)}>
-					✕
-				</button>
-			</header>
+			<PaneHeader title={TYPE_LABELS[block.type]} />
 
 			<div className="pane-actions">
 				<button
@@ -53,54 +43,28 @@ export function BlockForm({ block, onInsertName }: { block: Block; onInsertName:
 				>
 					Duplicate
 				</button>
-				<button
-					type="button"
-					className="danger"
-					onClick={() => {
-						dispatch({ type: 'removeBlocks', ids: [block.id] });
-						select(null);
-						toast(`${TYPE_LABELS[block.type]} removed.`, { undo: true });
-					}}
-				>
+				<button type="button" className="danger" onClick={() => remove(block)}>
 					Remove
 				</button>
 			</div>
 
 			{templates.length > 1 && (
-				<div className="pane-actions">
-					<button type="button" onClick={randomContent} title={`Replace with another random one`}>
-						🎲 Random
-					</button>
-					<button type="button" onClick={() => setBrowsing(true)} title={`Choose ${TYPE_NOUNS[block.type]} to put here`}>
-						Browse…
-					</button>
-				</div>
-			)}
-			{browsing && (
-				<Picker
-					title={`Choose ${TYPE_NOUNS[block.type]}`}
-					hint="Replaces the text of the selected block. It keeps its place on the page and its frame."
-					items={blockItems(paper.theme, block.type, block.title)}
-					onClose={() => setBrowsing(false)}
-					onPick={(key) => {
-						setBrowsing(false);
-						dispatch({ type: 'replaceContent', id: block.id, template: BLOCKS[Number(key)] });
-						toast(`${label} replaced.`, { undo: true });
-					}}
+				<ReplaceActions
+					what={TYPE_LABELS[block.type]}
+					pickerTitle={`Choose ${TYPE_NOUNS[block.type]}`}
+					pickerHint="Replaces the text of the selected block. It keeps its place on the page and its frame."
+					items={() => blockItems(paper.theme, block.type, block.title)}
+					onReplace={replaceContent}
 				/>
 			)}
 
 			<div className="pane-row">
-				<div className="pane-field">
-					<span className="pane-label">Frame</span>
-					<div className="segmented" role="group" aria-label="Frame">
-						{VARIANTS.map((v) => (
-							<button key={v} type="button" aria-pressed={block.variant === v} onClick={() => dispatch({ type: 'setVariant', id: block.id, variant: v })}>
-								{VARIANT_LABELS[v]}
-							</button>
-						))}
-					</div>
-				</div>
+				<Segmented
+					label="Frame"
+					value={block.variant}
+					options={VARIANTS.map((v) => [v, VARIANT_LABELS[v]])}
+					onChange={(variant) => dispatch({ type: 'setVariant', id: block.id, variant })}
+				/>
 				<div className="pane-field">
 					<span className="pane-label">Move</span>
 					<div className="segmented" role="group" aria-label="Move block">
@@ -115,9 +79,9 @@ export function BlockForm({ block, onInsertName }: { block: Block; onInsertName:
 			{block.type === 'image' && <ImagePicker block={block} />}
 			<NameChips onInsert={onInsertName} />
 			{FIELDS[block.type].map((f) => (
-				<Field key={f.key} path={f.key} label={f.label} value={block[f.key] ?? ''} multiline={f.multiline} onChange={set(f.key)} />
+				<Field key={f.key} blockId={block.id} path={f.key} label={f.label} value={block[f.key] ?? ''} multiline={f.multiline} />
 			))}
-			{(block.items || ITEM_TYPES.includes(block.type)) && <ItemRows block={block} />}
+			{block.type in ITEM_LABELS && <ItemRows block={block} />}
 
 			<p className="muted small">Tip: drag the block on the paper to move it. Del removes it, Esc goes back to the paper settings.</p>
 		</>

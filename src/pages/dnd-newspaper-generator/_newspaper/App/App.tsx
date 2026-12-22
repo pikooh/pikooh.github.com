@@ -19,8 +19,9 @@ import { Sidebar } from '../components/Sidebar/Sidebar';
 import { Topbar } from '../components/Topbar/Topbar';
 import { ToastProvider, useToast } from '../components/Toast/Toast';
 import { EditorProvider, useEditor } from '../state/EditorContext';
-import { PAGES, PAGE_MARGIN_MM, TYPE_LABELS, findBlock, materialize, type Block } from '../state/model';
+import { PAGES, PAGE_MARGIN_MM, findBlock, materialize, type Block } from '../state/model';
 import { saveEdition, setCurrentEdition } from '../state/storage';
+import { useBlockActions } from '../state/useBlockActions';
 import { collisionDetection, dropTargetFor, sameTarget, type DragData, type SegmentData } from './dnd';
 import { useImageInput } from './imageInput';
 import '../styles/theme.css';
@@ -44,21 +45,12 @@ export default function App() {
 }
 
 function Editor() {
-	const { paper, dispatch, select, layout, trimPending, setTrimPending, stageZoom, setDropTarget, setDraggingId } = useEditor();
-	const toast = useToast();
+	const { paper, dispatch, stageZoom, setDropTarget } = useEditor();
+	const { add } = useBlockActions();
 
 	useAutosave();
 	useKeyboardShortcuts();
 	useImageInput();
-
-	// A random edition should fill exactly one page: once laid out, drop whatever spilled over.
-	useEffect(() => {
-		if (!trimPending || layout?.paper !== paper) return;
-		if (paper.overflow === 'pages' && layout.spilledIds.length) {
-			dispatch({ type: 'removeBlocks', ids: layout.spilledIds, history: false });
-		}
-		setTrimPending(false);
-	}, [trimPending, layout, paper, dispatch, setTrimPending]);
 
 	// ── Drag & drop ──
 	const sensors = useSensors(
@@ -77,7 +69,6 @@ function Editor() {
 		if (data.kind === 'block') {
 			const block = findBlock(paper, data.blockId)?.block;
 			if (!block || !rect) return;
-			setDraggingId(block.id);
 			setPreview({ block, width: rect.width / stageZoom });
 			setPreviewHeight(Math.min(rect.height / stageZoom, 240));
 		} else {
@@ -99,7 +90,6 @@ function Editor() {
 	const endDrag = () => {
 		setPreview(null);
 		setDropTarget(null);
-		setDraggingId(null);
 	};
 
 	const onDragEnd = ({ active, over }: DragEndEvent) => {
@@ -110,10 +100,7 @@ function Editor() {
 		if (data.kind === 'block') {
 			dispatch({ type: 'moveBlock', id: data.blockId, col: target.col, index: target.index });
 		} else {
-			const block = materialize(data.template);
-			dispatch({ type: 'addBlock', block, col: target.col, index: target.index });
-			select(block.id, data.template.title ? undefined : 'title');
-			toast(`${TYPE_LABELS[block.type]} added.`, { undo: true });
+			add(data.template, target);
 		}
 	};
 
@@ -168,7 +155,7 @@ function useAutosave() {
 /** Esc: back to the paper settings. Del: remove the selected block. Cmd/Ctrl+Z: undo (outside text fields). */
 function useKeyboardShortcuts() {
 	const { paper, dispatch, selectedId, select } = useEditor();
-	const toast = useToast();
+	const { remove } = useBlockActions();
 	useEffect(() => {
 		const onKey = (e: KeyboardEvent) => {
 			const inField = (e.target as HTMLElement).closest?.('input, textarea');
@@ -187,12 +174,10 @@ function useKeyboardShortcuts() {
 				const block = findBlock(paper, selectedId)?.block; // the lead story can't be removed
 				if (!block) return;
 				e.preventDefault();
-				dispatch({ type: 'removeBlocks', ids: [block.id] });
-				select(null);
-				toast(`${TYPE_LABELS[block.type]} removed.`, { undo: true });
+				remove(block);
 			}
 		};
 		document.addEventListener('keydown', onKey);
 		return () => document.removeEventListener('keydown', onKey);
-	}, [selectedId, paper, dispatch, select, toast]);
+	}, [selectedId, paper, dispatch, select, remove]);
 }

@@ -1,6 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type TextareaHTMLAttributes } from 'react';
+import { useEditor } from '../../state/EditorContext';
 
 interface FieldProps {
+	/** The block this text belongs to; leave out for the lead story and the masthead. */
+	blockId?: string;
 	/** Path of the value in the block or paper, e.g. "title" or "lead.body". Also used to focus the field. */
 	path: string;
 	label: string;
@@ -9,18 +12,20 @@ interface FieldProps {
 	tall?: boolean;
 	/** A small button shown inside the field, on the right (e.g. 🎲). */
 	action?: ReactNode;
-	onChange: (value: string) => void;
 }
 
 /**
- * A labelled text input; multiline fields grow with their content.
+ * A labelled text input that edits one text of the paper (saved as you type); multiline fields grow
+ * with their content.
  *
  * The field keeps its own draft of the text, so a re-render can never overwrite characters that were
  * just typed: while it's focused, a new `value` that is only an echo of recent typing is ignored.
  * Any other change (a 🎲, undo, a random lead story) replaces the draft.
+ * (Kept on purpose: with a plain controlled input, fast typing used to lose characters.)
  * To type into a field programmatically, use `setFieldValue`.
  */
-export function Field({ path, label, value, multiline, tall, action, onChange }: FieldProps) {
+export function Field({ blockId, path, label, value, multiline, tall, action }: FieldProps) {
+	const { dispatch } = useEditor();
 	const id = `field-${path.replace(/\./g, '-')}`;
 	const [draft, setDraft] = useState(value);
 	const focused = useRef(false);
@@ -42,7 +47,7 @@ export function Field({ path, label, value, multiline, tall, action, onChange }:
 		onChange: (e: { target: { value: string } }) => {
 			typed.current = [...typed.current.slice(-19), e.target.value];
 			setDraft(e.target.value);
-			onChange(e.target.value);
+			dispatch({ type: 'setText', blockId: blockId ?? null, path, value: e.target.value });
 		},
 	};
 

@@ -3,7 +3,7 @@ import { NamesPanel } from '../NamesPanel/NamesPanel';
 import './Sidebar.css';
 
 /**
- * Left column: names and the library of pre-made blocks. (Title and page settings are in the Topbar.)
+ * Left column: names and the library of pre-made blocks.
  * On smaller screens it's a drawer that slides in from the left; `open` only matters there.
  */
 export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
