@@ -1,0 +1,31 @@
+.toast {
+	position: fixed;
+	bottom: 20px;
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 2000;
+	display: flex;
+	gap: 14px;
+	align-items: center;
+	background: var(--ui-bg);
+	color: var(--ui-text);
+	padding: 10px 14px;
+	border-radius: 9px;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+	font: 14px var(--ui-font);
+}
+.toast button {
+	font: inherit;
+	font-weight: 700;
+	background: none;
+	border: 0;
+	color: var(--ui-accent);
+	cursor: pointer;
+	padding: 0;
+}
+
+@media print {
+	.toast {
+		display: none;
+	}
+}

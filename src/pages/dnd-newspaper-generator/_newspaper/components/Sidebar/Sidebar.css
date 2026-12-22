@@ -1,0 +1,28 @@
+.sidebar {
+	position: sticky;
+	top: 0;
+	height: 100vh;
+	overflow-y: auto;
+	background: var(--ui-bg);
+	padding: 18px 16px 40px;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+.sidebar-header h1 {
+	margin: 0 0 4px;
+	font-size: 18px;
+}
+
+@media (max-width: 760px) {
+	.sidebar {
+		position: static;
+		height: auto;
+	}
+}
+
+@media print {
+	.sidebar {
+		display: none;
+	}
+}

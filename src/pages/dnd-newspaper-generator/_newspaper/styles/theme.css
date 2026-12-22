@@ -1,0 +1,63 @@
+/* ════════════════════════════════════════════════════════════
+   NEWSPAPER THEMES
+   Every visual property of the paper reads from these variables.
+   To add a style later: add a `.paper[data-theme='…']` block that
+   overrides them (plus any extra decoration), and offer it in a selector.
+   ════════════════════════════════════════════════════════════ */
+
+.paper[data-theme='classic'] {
+	--np-bg: #f3ead3;
+	--np-bg-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+	--np-vignette: radial-gradient(ellipse at center, transparent 55%, rgba(120, 85, 30, 0.18) 100%);
+	--np-ink: #1c1814;
+	--np-ink-soft: #4b4237;
+	--np-rule: #1c1814;
+	--np-shade: rgba(90, 60, 20, 0.09);
+	--np-font-masthead: var(--font-blackletter), 'UnifrakturMaguntia', serif;
+	--np-font-head: var(--font-headline), 'Playfair Display', Georgia, serif;
+	--np-font-body: var(--font-body), 'Old Standard TT', Georgia, serif;
+}
+
+/* ════════════════════════════════════════════════════════════
+   EDITOR UI COLOURS (sidebar, pane, toast)
+   ════════════════════════════════════════════════════════════ */
+
+:root {
+	--ui-bg: #26211c;
+	--ui-panel: #312a24;
+	--ui-field: #1d1915;
+	--ui-button: #3d352e;
+	--ui-button-hover: #4a4138;
+	--ui-text: #f1e8d6;
+	--ui-muted: #b8ab96;
+	--ui-accent: #d08a3a;
+	--ui-accent-ink: #1e140a;
+	--ui-border: #4a4036;
+	--ui-danger: #b03a2e;
+	--ui-ok: #a9c98f;
+	--ui-warn: #f0b36a;
+	--ui-font: system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--select: #d0731c;
+	color-scheme: dark;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	background: #5b4f43;
+	font-family: var(--ui-font);
+}
+
+@media print {
+	:root {
+		color-scheme: light; /* the editor UI is dark; the printed page margins must not be */
+	}
+	html,
+	body {
+		background: #fff;
+	}
+}

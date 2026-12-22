@@ -2,12 +2,22 @@
 // Placeholders in [BRACKETS] are meant to be overwritten by the DM.
 // [TOWN] is filled in automatically when a town name is set in the sidebar.
 
-export type BlockType = 'article' | 'notice' | 'ad' | 'horoscope' | 'forecast' | 'wanted';
+export type BlockType = 'article' | 'notice' | 'ad' | 'horoscope' | 'forecast' | 'wanted' | 'image';
 export type Variant = 'plain' | 'boxed' | 'shaded';
 
 export interface Item {
 	label: string;
 	text: string;
+}
+
+/** How an image is printed. */
+export type ImageTone = 'colour' | 'greyscale' | 'sepia' | 'bw';
+
+/** An uploaded picture, stored inline as a (downscaled) data URL so it's saved with the paper. */
+export interface BlockImage {
+	src: string;
+	w: number;
+	h: number;
 }
 
 export interface BlockContent {
@@ -16,6 +26,8 @@ export interface BlockContent {
 	body?: string;
 	footer?: string;
 	items?: Item[];
+	image?: BlockImage;
+	tone?: ImageTone;
 }
 
 export interface Template extends BlockContent {
@@ -38,6 +50,7 @@ export const TYPE_LABELS: Record<BlockType, string> = {
 	horoscope: 'Horoscope',
 	forecast: 'Forecast',
 	wanted: 'Wanted',
+	image: 'Image',
 };
 
 export const BLOCK_TYPES = Object.keys(TYPE_LABELS) as BlockType[];
@@ -65,6 +78,7 @@ export const BLANKS: Record<BlockType, Template> = {
 		],
 	},
 	wanted: { type: 'wanted', kicker: 'WANTED', title: '', body: '', footer: 'Reward: ' },
+	image: { type: 'image', title: '', footer: '', tone: 'greyscale' },
 };
 
 export const MASTHEAD_DEFAULT = {

@@ -1,0 +1,127 @@
+/* Shared form controls for the editor chrome (sidebar + edit pane).
+   Scoped to `.ui` so nothing leaks onto the newspaper itself. */
+
+.ui {
+	color: var(--ui-text);
+	font-size: 14px;
+}
+
+.ui button,
+.ui input,
+.ui textarea {
+	font: inherit;
+	color: inherit;
+	border-radius: 7px;
+	border: 1px solid var(--ui-border);
+	background: var(--ui-button);
+	padding: 7px 10px;
+}
+.ui input,
+.ui textarea {
+	min-width: 0;
+	width: 100%;
+	background: var(--ui-field);
+}
+.ui textarea {
+	resize: vertical;
+	line-height: 1.45;
+	min-height: 38px;
+	overflow: hidden;
+}
+.ui button {
+	cursor: pointer;
+}
+.ui button:hover:not(:disabled) {
+	background: var(--ui-button-hover);
+}
+.ui button:disabled {
+	opacity: 0.4;
+	cursor: default;
+}
+.ui :is(button, input, textarea):focus-visible {
+	outline: 2px solid var(--ui-accent);
+	outline-offset: 1px;
+}
+
+.ui button.primary {
+	background: var(--ui-accent);
+	border-color: var(--ui-accent);
+	color: var(--ui-accent-ink);
+	font-weight: 700;
+}
+.ui button.primary:hover {
+	background: #e09a4a;
+}
+.ui button.add {
+	border-style: dashed;
+	background: transparent;
+}
+.ui button.danger:hover:not(:disabled) {
+	background: var(--ui-danger);
+	border-color: var(--ui-danger);
+}
+.ui button.icon {
+	width: 30px;
+	height: 30px;
+	padding: 0;
+	display: grid;
+	place-items: center;
+	flex: none;
+}
+.ui button.chip {
+	padding: 3px 9px;
+	border-radius: 999px;
+	font-size: 12.5px;
+}
+.ui [aria-pressed='true'],
+.ui [aria-pressed='true']:hover {
+	background: var(--ui-text) !important;
+	color: var(--ui-bg);
+	border-color: var(--ui-text);
+}
+
+.ui .segmented {
+	display: flex;
+}
+.ui .segmented button {
+	border-radius: 0;
+	min-width: 40px;
+	padding: 5px 10px;
+	font-size: 13px;
+}
+.ui .segmented button + button {
+	border-left: 0;
+}
+.ui .segmented button:first-child {
+	border-radius: 7px 0 0 7px;
+}
+.ui .segmented button:last-child {
+	border-radius: 0 7px 7px 0;
+}
+
+.ui .panel {
+	background: var(--ui-panel);
+	border: 1px solid var(--ui-border);
+	border-radius: 10px;
+	padding: 12px;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+.ui .panel h2 {
+	margin: 0;
+	font-size: 15px;
+}
+
+.ui .muted {
+	margin: 0;
+	color: var(--ui-muted);
+	font-size: 12.5px;
+	line-height: 1.4;
+}
+
+.ui code {
+	background: var(--ui-field);
+	padding: 0 4px;
+	border-radius: 4px;
+}
