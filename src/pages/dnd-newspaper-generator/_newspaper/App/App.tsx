@@ -10,7 +10,7 @@ import {
 	type DragMoveEvent,
 	type DragStartEvent,
 } from '@dnd-kit/core';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { BlockView } from '../components/Block/Block';
 import { EditPane } from '../components/EditPane/EditPane';
 import { ErrorBoundary } from '../components/ErrorBoundary/ErrorBoundary';
@@ -18,9 +18,10 @@ import { Paper } from '../components/Paper/Paper';
 import { Sidebar } from '../components/Sidebar/Sidebar';
 import { Topbar } from '../components/Topbar/Topbar';
 import { ToastProvider, useToast } from '../components/Toast/Toast';
-import { EditorProvider, useEditor } from '../state/EditorContext';
+import { EditorProvider, useEditor, usePaper } from '../state/EditorContext';
 import { PAGES, PAGE_MARGIN_MM, findBlock, materialize, type Block } from '../state/model';
 import { saveEdition, setCurrentEdition } from '../state/storage';
+import { PaperView } from '../state/PaperView';
 import { useBlockActions } from '../state/useBlockActions';
 import { collisionDetection, dropTargetFor, sameTarget, type DragData, type SegmentData } from './dnd';
 import { useImageInput } from './imageInput';
@@ -44,11 +45,14 @@ export default function App() {
 	);
 }
 
+/**
+ * The editor's layout and drag & drop. It doesn't read the paper itself (only getPaper() in event
+ * handlers), so it doesn't redraw while you type; parts that need the paper read it themselves.
+ */
 function Editor() {
-	const { paper, dispatch, stageZoom, setDropTarget } = useEditor();
+	const { dispatch, getPaper, stageZoom, setDropTarget } = useEditor();
 	const { add } = useBlockActions();
 
-	useAutosave();
 	useKeyboardShortcuts();
 	useImageInput();
 
@@ -58,8 +62,11 @@ function Editor() {
 		useSensor(TouchSensor, { activationConstraint: { delay: 200, tolerance: 6 } }), // swipes still scroll
 	);
 	const [preview, setPreview] = useState<{ block: Block; width: number } | null>(null);
-	// On smaller screens the sidebar is a drawer (see Sidebar.css).
+	// On smaller screens the sidebar is a drawer (see Sidebar.css). useCallback keeps these the same
+	// functions on every render, so Topbar and Sidebar (memo) don't redraw while you type.
 	const [libraryOpen, setLibraryOpen] = useState(false);
+	const toggleLibrary = useCallback(() => setLibraryOpen((open) => !open), []);
+	const closeLibrary = useCallback(() => setLibraryOpen(false), []);
 	const [previewHeight, setPreviewHeight] = useState(90);
 
 	const onDragStart = ({ active }: DragStartEvent) => {
@@ -67,7 +74,7 @@ function Editor() {
 		const data = active.data.current as DragData;
 		const rect = active.rect.current.initial;
 		if (data.kind === 'block') {
-			const block = findBlock(paper, data.blockId)?.block;
+			const block = findBlock(getPaper(), data.blockId)?.block;
 			if (!block || !rect) return;
 			setPreview({ block, width: rect.width / stageZoom });
 			setPreviewHeight(Math.min(rect.height / stageZoom, 240));
@@ -114,27 +121,42 @@ function Editor() {
 			onDragEnd={onDragEnd}
 			onDragCancel={endDrag}
 		>
-			<style>{`@page { size: ${PAGES[paper.pageSize].css}; margin: ${PAGE_MARGIN_MM}mm; }`}</style>
+			<Autosave />
+			<PrintPageSize />
 			<div className="app">
-				<Topbar libraryOpen={libraryOpen} onToggleLibrary={() => setLibraryOpen((open) => !open)} />
-				<Sidebar open={libraryOpen} onClose={() => setLibraryOpen(false)} />
+				<Topbar libraryOpen={libraryOpen} onToggleLibrary={toggleLibrary} />
+				<Sidebar open={libraryOpen} onClose={closeLibrary} />
 				<Paper />
 				<EditPane />
 			</div>
-			<DragOverlay dropAnimation={null}>
-				{preview && (
-					<div className="paper drag-preview" data-theme={paper.theme} style={{ width: preview.width, zoom: stageZoom }}>
-						<BlockView block={preview.block} />
-					</div>
-				)}
-			</DragOverlay>
+			<DragOverlay dropAnimation={null}>{preview && <DragPreview block={preview.block} width={preview.width} />}</DragOverlay>
 		</DndContext>
 	);
 }
 
+/** The block following the pointer while dragging. */
+function DragPreview({ block, width }: { block: Block; width: number }) {
+	const paper = usePaper();
+	const { stageZoom } = useEditor();
+	return (
+		<div className="paper drag-preview" data-theme={paper.theme} style={{ width, zoom: stageZoom }}>
+			<PaperView paper={paper}>
+				<BlockView block={block} />
+			</PaperView>
+		</div>
+	);
+}
+
+/** Tells the browser the page size to print on (A4 or Letter). */
+function PrintPageSize() {
+	const { pageSize } = usePaper();
+	return <style>{`@page { size: ${PAGES[pageSize].css}; margin: ${PAGE_MARGIN_MM}mm; }`}</style>;
+}
+
 /** Saves to the browser shortly after every change, and says so (once) when the browser is full. */
-function useAutosave() {
-	const { paper, editionId } = useEditor();
+function Autosave() {
+	const paper = usePaper();
+	const { editionId } = useEditor();
 	const toast = useToast();
 	const warned = useRef(false);
 	useEffect(() => {
@@ -150,11 +172,12 @@ function useAutosave() {
 		}, 250);
 		return () => clearTimeout(timer);
 	}, [paper, editionId, toast]);
+	return null;
 }
 
 /** Esc: back to the paper settings. Del: remove the selected block. Cmd/Ctrl+Z: undo (outside text fields). */
 function useKeyboardShortcuts() {
-	const { paper, dispatch, selectedId, select } = useEditor();
+	const { dispatch, getPaper, selectedId, select } = useEditor();
 	const { remove } = useBlockActions();
 	useEffect(() => {
 		const onKey = (e: KeyboardEvent) => {
@@ -171,7 +194,7 @@ function useKeyboardShortcuts() {
 				e.preventDefault();
 				dispatch({ type: 'undo' });
 			} else if (e.key === 'Delete' || e.key === 'Backspace') {
-				const block = findBlock(paper, selectedId)?.block; // the lead story can't be removed
+				const block = findBlock(getPaper(), selectedId)?.block; // the lead story can't be removed
 				if (!block) return;
 				e.preventDefault();
 				remove(block);
@@ -179,5 +202,5 @@ function useKeyboardShortcuts() {
 		};
 		document.addEventListener('keydown', onKey);
 		return () => document.removeEventListener('keydown', onKey);
-	}, [selectedId, paper, dispatch, select, remove]);
+	}, [selectedId, getPaper, dispatch, select, remove]);
 }

@@ -1,8 +1,8 @@
-import { useEditor } from '../../state/EditorContext';
+import { usePaper } from '../../state/EditorContext';
 
 /** Buttons that insert a [NAME] placeholder at the cursor of the last focused field. */
 export function NameChips({ onInsert }: { onInsert: (key: string) => void }) {
-	const { paper } = useEditor();
+	const paper = usePaper();
 	const keys = paper.names.map((n) => n.key.trim()).filter(Boolean);
 	return (
 		<div className="name-chips">

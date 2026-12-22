@@ -1,5 +1,5 @@
 import { useDraggable } from '@dnd-kit/core';
-import type { HTMLAttributes, Ref } from 'react';
+import { memo, type HTMLAttributes, type Ref } from 'react';
 import { useEditor } from '../../state/EditorContext';
 import { FIELDS, TYPE_LABELS, type Block, type FieldKey } from '../../state/model';
 import { useBlockActions } from '../../state/useBlockActions';
@@ -62,7 +62,7 @@ export function BlockView({ block, className = '', ref, children, ...rest }: Vie
 }
 
 /** A block on the paper: click to edit, drag to move. (Columns are the drop targets, see Sheet.) */
-export function PaperBlock({ block }: { block: Block }) {
+export const PaperBlock = memo(function PaperBlock({ block }: { block: Block }) {
 	const { selectedId, select } = useEditor();
 	const { remove } = useBlockActions();
 	const drag = useDraggable({ id: block.id, data: { kind: 'block', blockId: block.id } });
@@ -104,4 +104,4 @@ export function PaperBlock({ block }: { block: Block }) {
 			</button>
 		</BlockView>
 	);
-}
+});

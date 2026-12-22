@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { useEditor } from '../../state/EditorContext';
+import { useEditor, usePaper } from '../../state/EditorContext';
 import { MASTHEAD_FIELDS, type Masthead, type Theme } from '../../state/model';
 import { another } from '../../state/random';
 import { randomDate, randomIssue, randomPrice, suggestName } from '../../state/suggestions';
@@ -11,7 +11,8 @@ import { PaperSettings } from './PaperSettings';
 
 /** The paper as a whole: layout settings and the masthead (shown when nothing is selected). */
 export function PaperForm({ onInsertName }: { onInsertName: (key: string) => void }) {
-	const { paper, dispatch } = useEditor();
+	const paper = usePaper();
+	const { dispatch } = useEditor();
 	const rerollName = () => dispatch({ type: 'setMasthead', masthead: suggestName(paper.masthead, paper.theme) });
 	const reroll = (key: keyof Masthead, make: (theme: Theme) => string) => () =>
 		dispatch({ type: 'setMasthead', masthead: { [key]: another(() => make(paper.theme), paper.masthead[key]) } });

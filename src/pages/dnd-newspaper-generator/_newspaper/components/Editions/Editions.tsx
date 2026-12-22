@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useEditor } from '../../state/EditorContext';
+import { useEditor, usePaper } from '../../state/EditorContext';
 import { nextIssue } from '../../state/editions';
 import { randomPaper } from '../../state/model';
 import { deleteEdition, listEditions, loadEdition, saveEdition, type EditionInfo } from '../../state/storage';
@@ -20,7 +20,8 @@ function ago(ms: number) {
 
 /** Topbar button + menu: every paper saved in this browser, the next issue, a new edition. */
 export function Editions() {
-	const { paper, editionId, openEdition, startEdition, showRandom } = useEditor();
+	const paper = usePaper();
+	const { editionId, openEdition, startEdition, showRandom } = useEditor();
 	const toast = useToast();
 	const menu = useRef<HTMLDivElement>(null);
 	const button = useRef<HTMLButtonElement>(null);

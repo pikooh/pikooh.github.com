@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
+import { usePaper } from '../../state/EditorContext';
+import { PaperView } from '../../state/PaperView';
 import './Picker.css';
 
 export interface PickerItem {
@@ -28,6 +30,7 @@ interface PickerProps {
 export function Picker({ title, hint, items, onPick, onClose }: PickerProps) {
 	const dialog = useRef<HTMLDialogElement>(null);
 	const [query, setQuery] = useState('');
+	const paper = usePaper();
 
 	useEffect(() => {
 		const el = dialog.current!;
@@ -76,12 +79,15 @@ export function Picker({ title, hint, items, onPick, onClose }: PickerProps) {
 				</header>
 
 				<div className="picker-grid">
-					{shown.map((item) => (
-						<button key={item.key} type="button" className={item.badge ? 'picker-card has-badge' : 'picker-card'} onClick={() => onPick(item.key)}>
-							{item.badge && <span className="picker-badge">{item.badge}</span>}
-							{item.content}
-						</button>
-					))}
+					{/* The previews fill in names like [TOWN] from the paper being edited. */}
+					<PaperView paper={paper}>
+						{shown.map((item) => (
+							<button key={item.key} type="button" className={item.badge ? 'picker-card has-badge' : 'picker-card'} onClick={() => onPick(item.key)}>
+								{item.badge && <span className="picker-badge">{item.badge}</span>}
+								{item.content}
+							</button>
+						))}
+					</PaperView>
 					{shown.length === 0 && <p className="muted picker-empty">Nothing matches “{query}”.</p>}
 				</div>
 			</div>

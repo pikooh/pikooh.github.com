@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react';
-import { LEAD, useEditor } from '../../state/EditorContext';
+import { memo, useEffect, useRef } from 'react';
+import { LEAD, useEditor, usePaper } from '../../state/EditorContext';
 import { findBlock } from '../../state/model';
 import { useEditSession } from '../../state/useEditSession';
 import { BlockForm } from './BlockForm';
@@ -11,8 +11,9 @@ import './EditPane.css';
 type TextField = HTMLInputElement | HTMLTextAreaElement;
 
 /** Right column: edits the selected block, the lead story, or the paper itself when nothing is selected. */
-export function EditPane() {
-	const { paper, selectedId, focusRequest } = useEditor();
+export const EditPane = memo(function EditPane() {
+	const paper = usePaper();
+	const { selectedId, focusRequest } = useEditor();
 	const session = useEditSession();
 	const paneRef = useRef<HTMLElement>(null);
 	const lastField = useRef<TextField | null>(null);
@@ -60,4 +61,4 @@ export function EditPane() {
 			)}
 		</aside>
 	);
-}
+});

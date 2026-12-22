@@ -1,4 +1,4 @@
-import { useEditor } from '../../state/EditorContext';
+import { useEditor, usePaper } from '../../state/EditorContext';
 import { THEMES, type Overflow, type PageSize, type Theme } from '../../state/model';
 import { restyleMasthead } from '../../state/suggestions';
 import { useToast } from '../Toast/Toast';
@@ -6,7 +6,8 @@ import { Segmented } from './Segmented';
 
 /** Style, columns, print size and what happens when the content is longer than a page. */
 export function PaperSettings() {
-	const { paper, dispatch } = useEditor();
+	const paper = usePaper();
+	const { dispatch } = useEditor();
 	const toast = useToast();
 
 	// A new style, and a masthead to match (only what still came from the 🎲; see restyleMasthead).

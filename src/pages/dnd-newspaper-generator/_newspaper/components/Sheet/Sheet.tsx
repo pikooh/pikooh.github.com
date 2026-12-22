@@ -1,5 +1,5 @@
 import { useDroppable } from '@dnd-kit/core';
-import type { CSSProperties, ReactNode } from 'react';
+import { memo, type CSSProperties, type ReactNode } from 'react';
 import { useEditor } from '../../state/EditorContext';
 import { usePaperView } from '../../state/PaperView';
 import { PaperBlock } from '../Block/Block';
@@ -20,8 +20,8 @@ interface SheetProps {
 	scale?: number;
 }
 
-/** One page-sized sheet of the paper. */
-export function Sheet({ page, segments, scale }: SheetProps) {
+/** One page-sized sheet of the paper. (memo: redrawn only when its props or the paper change.) */
+export const Sheet = memo(function Sheet({ page, segments, scale }: SheetProps) {
 	const { select } = useEditor();
 	const paper = usePaperView();
 	return (
@@ -43,7 +43,7 @@ export function Sheet({ page, segments, scale }: SheetProps) {
 			</div>
 		</div>
 	);
-}
+});
 
 function Column({ page, segment }: { page: number; segment: Segment }) {
 	const { dropTarget } = useEditor();

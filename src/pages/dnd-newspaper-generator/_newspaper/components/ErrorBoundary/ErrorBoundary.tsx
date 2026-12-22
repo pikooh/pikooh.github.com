@@ -1,5 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
-import { useEditor } from '../../state/EditorContext';
+import { useEditor, usePaper } from '../../state/EditorContext';
 import { downloadPaper } from '../../state/storage';
 import './ErrorBoundary.css';
 
@@ -26,7 +26,8 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, { error: E
 }
 
 function CrashScreen({ error, onRetry }: { error: Error; onRetry: () => void }) {
-	const { paper, dispatch, canUndo, select } = useEditor();
+	const paper = usePaper();
+	const { dispatch, canUndo, select } = useEditor();
 
 	// The last change is the most likely culprit: take it back and draw the paper again.
 	const undoAndRetry = () => {

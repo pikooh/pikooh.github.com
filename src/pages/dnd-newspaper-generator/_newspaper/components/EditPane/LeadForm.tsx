@@ -1,4 +1,4 @@
-import { useEditor } from '../../state/EditorContext';
+import { useEditor, usePaper } from '../../state/EditorContext';
 import { LEADS, LEAD_FIELDS } from '../../state/model';
 import { pickOther } from '../../state/random';
 import { leadItems } from '../Picker/items';
@@ -9,7 +9,8 @@ import { ReplaceActions } from './ReplaceActions';
 
 /** Edits the lead story at the top of page 1. */
 export function LeadForm({ onInsertName }: { onInsertName: (key: string) => void }) {
-	const { paper, dispatch } = useEditor();
+	const paper = usePaper();
+	const { dispatch } = useEditor();
 	const replaceLead = (key: string | null) => {
 		const lead = key === null ? pickOther(LEADS, (l) => l.headline === paper.lead.headline) : LEADS[Number(key)];
 		dispatch({ type: 'setLead', lead });

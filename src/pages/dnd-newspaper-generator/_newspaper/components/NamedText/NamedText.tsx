@@ -1,6 +1,6 @@
-import { useMemo, type ElementType, type ReactNode } from 'react';
-import { usePaperView } from '../../state/PaperView';
-import { nameMap, splitTokens } from '../../state/names';
+import type { ElementType, ReactNode } from 'react';
+import { useNames } from '../../state/PaperView';
+import { splitTokens } from '../../state/names';
 import './NamedText.css';
 
 interface Props {
@@ -18,8 +18,7 @@ interface Props {
 
 /** Renders text with [NAME] placeholders replaced. Unset names stay visible and highlighted on screen. */
 export function NamedText({ text, as: Tag = 'span', className, field, dropCap }: Props) {
-	const paper = usePaperView();
-	const names = useMemo(() => nameMap(paper.names), [paper.names]);
+	const names = useNames();
 	const nodes: ReactNode[] = splitTokens(text, names).map((part, i) =>
 		'text' in part ? (
 			part.text

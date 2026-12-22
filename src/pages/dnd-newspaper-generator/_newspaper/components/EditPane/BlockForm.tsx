@@ -1,4 +1,4 @@
-import { useEditor } from '../../state/EditorContext';
+import { useEditor, usePaper } from '../../state/EditorContext';
 import { BLOCKS, FIELDS, ITEM_LABELS, TYPE_LABELS, TYPE_NOUNS, VARIANTS, VARIANT_LABELS, findBlock, uid, type Block } from '../../state/model';
 import { pickOther } from '../../state/random';
 import { useBlockActions } from '../../state/useBlockActions';
@@ -14,7 +14,8 @@ import { Segmented } from './Segmented';
 
 /** Edits the selected block. */
 export function BlockForm({ block, onInsertName }: { block: Block; onInsertName: (key: string) => void }) {
-	const { paper, dispatch, select } = useEditor();
+	const paper = usePaper();
+	const { dispatch, select } = useEditor();
 	const { remove } = useBlockActions();
 	const toast = useToast();
 	const nudge = (dir: 'up' | 'down' | 'left' | 'right') => dispatch({ type: 'nudgeBlock', id: block.id, dir });

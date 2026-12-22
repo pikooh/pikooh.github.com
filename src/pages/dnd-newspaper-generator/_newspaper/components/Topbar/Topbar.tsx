@@ -1,10 +1,10 @@
-import { useLayoutEffect, useRef } from 'react';
+import { memo, useLayoutEffect, useRef } from 'react';
 import { Controls } from '../Controls/Controls';
 import { Editions } from '../Editions/Editions';
 import './Topbar.css';
 
 /** Header bar across the top: title, editions, fit status and the main actions. */
-export function Topbar({ libraryOpen, onToggleLibrary }: { libraryOpen: boolean; onToggleLibrary: () => void }) {
+export const Topbar = memo(function Topbar({ libraryOpen, onToggleLibrary }: { libraryOpen: boolean; onToggleLibrary: () => void }) {
 	const ref = useRef<HTMLElement>(null);
 
 	// The side columns stick below the bar, so they need to know how tall it is (it wraps on narrow screens).
@@ -37,4 +37,4 @@ export function Topbar({ libraryOpen, onToggleLibrary }: { libraryOpen: boolean;
 			<Controls />
 		</header>
 	);
-}
+});

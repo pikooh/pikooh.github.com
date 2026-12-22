@@ -1,5 +1,6 @@
 // Every change to the paper goes through this reducer, which also keeps the undo history.
 
+import { current, produce } from 'immer';
 import {
 	BLANK_LEAD,
 	findBlock,
@@ -67,9 +68,16 @@ export type Action =
 const MAX_HISTORY = 100;
 
 /** Applies `mutate` to a deep copy of the paper. The state is small, so copying is cheap and simple. */
+/**
+ * Makes a changed copy of the paper: `mutate` changes a draft (Immer), and only the parts it touches
+ * are copied. Everything else (other blocks, images) stays the very same object, which keeps undo
+ * history small and lets the page redraw only what changed.
+ */
 function edit(h: History, mutate: (p: Paper) => void, history = true): History {
-	const next = structuredClone(h.present);
-	mutate(next);
+	const next = produce(h.present, (draft) => {
+		mutate(draft);
+	});
+	if (next === h.present) return h; // nothing changed
 	return history ? record(h, next) : { ...h, present: next };
 }
 
@@ -213,7 +221,7 @@ export function reducer(h: History, action: Action): History {
 			return edit(h, (p) => {
 				const found = findBlock(p, action.id);
 				if (!found) return;
-				const copy = normalizeBlock(structuredClone(found.block))!;
+				const copy = normalizeBlock(structuredClone(current(found.block)))!; // current(): a plain copy of the draft
 				copy.id = action.newId;
 				copy.variant = found.block.variant;
 				p.columns[found.col].splice(found.index + 1, 0, copy);

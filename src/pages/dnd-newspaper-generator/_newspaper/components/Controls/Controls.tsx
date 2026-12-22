@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { exportPages } from '../../App/exportImage';
-import { useEditor } from '../../state/EditorContext';
+import { useEditor, usePaper } from '../../state/EditorContext';
 import { PAGES } from '../../state/model';
 import { findUnfilled } from '../../state/names';
 import { downloadPaper, fileBaseName, readPaperFile } from '../../state/storage';
@@ -10,7 +10,8 @@ import './Controls.css';
 
 /** Fit status and the main actions, as a row in the Topbar. (Page settings are in the edit pane.) */
 export function Controls() {
-	const { paper, dispatch, canUndo, layout, showRandom, startEdition } = useEditor();
+	const paper = usePaper();
+	const { dispatch, canUndo, layout, showRandom, startEdition } = useEditor();
 	const toast = useToast();
 	const fileInput = useRef<HTMLInputElement>(null);
 	const [exporting, setExporting] = useState(false);

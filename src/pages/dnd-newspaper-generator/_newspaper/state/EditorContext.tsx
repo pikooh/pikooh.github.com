@@ -1,6 +1,9 @@
-// Shared editor state: the paper (with undo), the selected block, and what the paper layout reports back.
+// Shared editor state, in two parts:
+// - usePaper(): the paper itself. It changes with every keystroke.
+// - useEditor(): everything else (selection, undo, layout, drag & drop, and the functions that change
+//   things). It changes rarely, so components that don't need the paper don't redraw while you type.
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react';
+import { createContext, useCallback, useContext, useMemo, useReducer, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react';
 import { defaultPaper, findBlock, randomPaper, uid, type Paper } from './model';
 import { canUndo, reducer, type Action } from './reducer';
 import { loadCurrentEdition, loadEdition, saveEdition, setCurrentEdition } from './storage';
@@ -10,7 +13,7 @@ export const LEAD = 'lead';
 
 /** What the paper reports after laying itself out. */
 interface LayoutInfo {
-	/** The exact paper object that was measured (so you can tell whether the layout is up to date). */
+	/** The paper that was measured. */
 	paper: Paper;
 	pages: number;
 	shrinkScale: number;
@@ -27,8 +30,13 @@ export interface DropTarget {
 }
 
 interface Editor {
-	paper: Paper;
+	/** Changes the paper (see reducer.ts). */
 	dispatch: (action: Action) => void;
+	/**
+	 * The paper right now, for event handlers (drag & drop, keys) that need it at that moment only.
+	 * Unlike usePaper(), calling it doesn't redraw your component on every change.
+	 */
+	getPaper: () => Paper;
 	/** Which edition (saved paper) is open. See storage.ts. */
 	editionId: string;
 	/** Saves the open edition, then opens another one. */
@@ -46,8 +54,10 @@ interface Editor {
 	select: (id: string | null, focusPath?: string) => void;
 	/** Asks the edit pane to focus a field; `n` changes on every request. */
 	focusRequest: { path: string; n: number } | null;
+	/** The finished layout of the paper: page count, shrink scale, what spilled over. */
 	layout: LayoutInfo | null;
-	setLayout: (info: LayoutInfo) => void;
+	/** Called by Paper whenever it has finished laying out. */
+	reportLayout: (info: LayoutInfo) => void;
 	stageZoom: number;
 	setStageZoom: (z: number) => void;
 	dropTarget: DropTarget | null;
@@ -55,6 +65,7 @@ interface Editor {
 }
 
 const EditorContext = createContext<Editor | null>(null);
+const PaperContext = createContext<Paper | null>(null);
 
 export function EditorProvider({ children }: { children: ReactNode }) {
 	const [initial] = useState(() => {
@@ -66,7 +77,6 @@ export function EditorProvider({ children }: { children: ReactNode }) {
 	const [selected, setSelected] = useState<string | null>(null);
 	const [focusRequest, setFocusRequest] = useState<Editor['focusRequest']>(null);
 	const [layout, setLayout] = useState<LayoutInfo | null>(null);
-	const [trimPending, setTrimPending] = useState(initial.firstVisit); // see showRandom
 	const [stageZoom, setStageZoom] = useState(1);
 	const [dropTarget, setDropTarget] = useState<DropTarget | null>(null);
 
@@ -109,6 +119,10 @@ export function EditorProvider({ children }: { children: ReactNode }) {
 		[switchTo],
 	);
 
+	// A random paper should fill exactly one page: the first time it's laid out, drop whatever spilled over.
+	const trimPending = useRef(initial.firstVisit);
+	const getPaper = useCallback(() => latest.current.paper, []);
+
 	const showRandom = useCallback(
 		(next: Paper, where: 'this edition' | 'new edition') => {
 			if (where === 'new edition') startEdition(next);
@@ -116,24 +130,33 @@ export function EditorProvider({ children }: { children: ReactNode }) {
 				dispatch({ type: 'replace', paper: next });
 				setSelected(null);
 			}
-			setTrimPending(true);
+			trimPending.current = true;
 		},
 		[startEdition],
 	);
-	// A random paper should fill exactly one page: once it's laid out, drop whatever spilled over.
-	useEffect(() => {
-		if (!trimPending || layout?.paper !== paper) return;
-		if (paper.overflow === 'pages' && layout.spilledIds.length) {
-			dispatch({ type: 'removeBlocks', ids: layout.spilledIds, history: false });
+
+	const reportLayout = useCallback((info: LayoutInfo) => {
+		if (info.paper !== latest.current.paper) return; // an old layout: the paper has changed since
+		if (trimPending.current) {
+			trimPending.current = false;
+			if (info.paper.overflow === 'pages' && info.spilledIds.length) {
+				dispatch({ type: 'removeBlocks', ids: info.spilledIds, history: false });
+				return; // it will be laid out (and reported) again
+			}
 		}
-		setTrimPending(false);
-	}, [trimPending, layout, paper]);
+		// Only store it if something changed, so the rest of the editor doesn't redraw for nothing.
+		setLayout((prev) =>
+			prev && prev.pages === info.pages && prev.shrinkScale === info.shrinkScale && prev.spilledIds.join() === info.spilledIds.join()
+				? prev
+				: info,
+		);
+	}, []);
 
 	const undoable = canUndo(history);
 	const value = useMemo<Editor>(
 		() => ({
-			paper,
 			dispatch,
+			getPaper,
 			editionId,
 			openEdition,
 			startEdition,
@@ -143,16 +166,27 @@ export function EditorProvider({ children }: { children: ReactNode }) {
 			select,
 			focusRequest,
 			layout,
-			setLayout,
+			reportLayout,
 			stageZoom,
 			setStageZoom,
 			dropTarget,
 			setDropTarget,
 		}),
-		[paper, editionId, openEdition, startEdition, showRandom, undoable, selectedId, select, focusRequest, layout, stageZoom, dropTarget],
+		[editionId, openEdition, startEdition, showRandom, undoable, selectedId, select, focusRequest, layout, reportLayout, stageZoom, dropTarget],
 	);
 
-	return <EditorContext.Provider value={value}>{children}</EditorContext.Provider>;
+	return (
+		<EditorContext.Provider value={value}>
+			<PaperContext.Provider value={paper}>{children}</PaperContext.Provider>
+		</EditorContext.Provider>
+	);
+}
+
+/** The paper being edited (always the latest; it changes with every keystroke). */
+export function usePaper() {
+	const paper = useContext(PaperContext);
+	if (!paper) throw new Error('usePaper must be used inside <EditorProvider>');
+	return paper;
 }
 
 export function useEditor() {

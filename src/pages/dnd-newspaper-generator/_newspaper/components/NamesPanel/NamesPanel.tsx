@@ -1,11 +1,12 @@
-import { useEditor } from '../../state/EditorContext';
+import { useEditor, usePaper } from '../../state/EditorContext';
 import { cleanKey } from '../../state/model';
 import { useEditSession } from '../../state/useEditSession';
 import './NamesPanel.css';
 
 /** The list of [NAME] placeholders and their values. */
 export function NamesPanel() {
-	const { paper, dispatch } = useEditor();
+	const paper = usePaper();
+	const { dispatch } = useEditor();
 	const session = useEditSession();
 
 	return (

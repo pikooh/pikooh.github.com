@@ -1,10 +1,12 @@
-import { useDeferredValue, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
-import { LEAD, useEditor } from '../../state/EditorContext';
+import { memo, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { LEAD, useEditor, usePaper } from '../../state/EditorContext';
 import { SHEET_WIDTH, sheetMetrics, type Paper as PaperData } from '../../state/model';
-import { PaperViewContext } from '../../state/PaperView';
+import { PaperView } from '../../state/PaperView';
 import { Sheet, type Segment } from '../Sheet/Sheet';
 import { fitByShrinking, measureOverflow } from './pagination';
 import './Paper.css';
+
+const NO_BREAKS: number[][] = [];
 
 /** Never lay out more pages than this (a runaway block can't make endless pages). */
 const MAX_PAGES = 20;
@@ -31,11 +33,12 @@ interface Flow {
  * layout effect, and if blocks stick out, move them to a new page and render again. All passes
  * happen before the browser paints, so there's no flicker.
  */
-export function Paper() {
-	const editor = useEditor();
-	const { setLayout, stageZoom, setStageZoom, selectedId } = editor;
+export const Paper = memo(function Paper() {
+	const { reportLayout, stageZoom, setStageZoom, selectedId } = useEditor();
 	// Render from a deferred copy: typing in the edit pane stays instant, the paper follows when idle.
-	const paper = useDeferredValue(editor.paper);
+	// (While you type, this component runs twice per key: first with the old copy, which redraws
+	// nothing below thanks to the memos, then with the new one.)
+	const paper = useDeferredValue(usePaper());
 	const stageRef = useRef<HTMLElement>(null);
 	const sheetsRef = useRef<HTMLDivElement>(null);
 	const shrink = paper.overflow === 'shrink';
@@ -68,17 +71,20 @@ export function Paper() {
 	// enough to know whether the layout is up to date. Selection and dragging aren't in the paper.
 	const [flow, setFlow] = useState<Flow>({ paper: null, fonts: 0, breaks: [], scale: 1, done: false });
 	const current = flow.paper === paper && flow.fonts === fontsLoaded;
-	const breaks = current && !shrink ? flow.breaks : [];
+	const breaks = current && !shrink ? flow.breaks : NO_BREAKS;
 	const scale = current && shrink ? flow.scale : 1;
 
-	const pageCount = 1 + Math.max(0, ...Array.from(breaks, (b) => b?.length ?? 0));
-	const pages: Segment[][] = Array.from({ length: pageCount }, (_, p) =>
-		paper.columns.map((blocks, col) => {
-			const b = breaks[col] ?? [];
-			const start = p === 0 ? 0 : (b[p - 1] ?? blocks.length);
-			return { col, start, end: b[p] ?? blocks.length };
-		}),
-	);
+	// Which blocks go on which page. Memoized, so the sheets (memo too) only redraw when it changes.
+	const pages: Segment[][] = useMemo(() => {
+		const pageCount = 1 + Math.max(0, ...Array.from(breaks, (b) => b?.length ?? 0));
+		return Array.from({ length: pageCount }, (_, p) =>
+			paper.columns.map((blocks, col) => {
+				const b = breaks[col] ?? [];
+				const start = p === 0 ? 0 : (b[p - 1] ?? blocks.length);
+				return { col, start, end: b[p] ?? blocks.length };
+			}),
+		);
+	}, [breaks, paper.columns]);
 
 	// Pagination / shrinking passes.
 	useLayoutEffect(() => {
@@ -99,9 +105,9 @@ export function Paper() {
 	// Once a layout is finished, report it (page count, scale, what spilled over) to the rest of the editor.
 	useEffect(() => {
 		if (!current || !flow.done || !fontsReady) return;
-		setLayout({
+		reportLayout({
 			paper,
-			pages: pageCount,
+			pages: pages.length,
 			shrinkScale: scale,
 			spilledIds: paper.columns.flatMap((blocks, c) => (breaks[c]?.length ? blocks.slice(breaks[c][0]).map((b) => b.id) : [])),
 		});
@@ -124,13 +130,13 @@ export function Paper() {
 				style={{ '--sheet-h': `${sheetHeight}px`, '--print-zoom': printZoom } as CSSProperties}
 			>
 				<div className="sheets" ref={sheetsRef} style={{ zoom: stageZoom }}>
-					<PaperViewContext.Provider value={paper}>
+					<PaperView paper={paper}>
 						{pages.map((segments, p) => (
 							<Sheet key={p} page={p + 1} segments={segments} scale={shrink ? scale : undefined} />
 						))}
-					</PaperViewContext.Provider>
+					</PaperView>
 				</div>
 			</div>
 		</main>
 	);
-}
+});

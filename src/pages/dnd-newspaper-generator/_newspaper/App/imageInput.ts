@@ -80,15 +80,15 @@ export function useImageInput() {
 
 		/** Without a better place: into the selected image block, or a new block after the selected one. */
 		const defaultPlace = (): Where => {
-			const { paper, selectedId } = latest.current;
-			const found = findBlock(paper, selectedId);
+			const { getPaper, selectedId } = latest.current;
+			const found = findBlock(getPaper(), selectedId);
 			if (!found) return {};
 			return found.block.type === 'image' ? { blockId: found.block.id } : { col: found.col, index: found.index + 1 };
 		};
 
 		const imageBlockAt = (el: Element | null) => {
 			const node = el?.closest<HTMLElement>('[data-block-id]');
-			const block = findBlock(latest.current.paper, node?.dataset.blockId ?? null)?.block;
+			const block = findBlock(latest.current.getPaper(), node?.dataset.blockId ?? null)?.block;
 			return block?.type === 'image' && node ? { block, node } : null;
 		};
 
