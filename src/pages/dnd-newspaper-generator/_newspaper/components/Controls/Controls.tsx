@@ -69,6 +69,7 @@ export function Controls() {
 
 	return (
 		<section className="panel controls" aria-label="Page settings">
+			<h2 className="ornament">Printing Press</h2>
 			<Segmented<2 | 3>
 				label="Columns"
 				value={paper.columnCount}
@@ -118,7 +119,7 @@ export function Controls() {
 					Clear page
 				</button>
 				<button type="button" onClick={() => window.print()}>
-					🖨 Print / PDF
+					Print / PDF
 				</button>
 				<button type="button" onClick={() => downloadPaper(paper)}>
 					Save file

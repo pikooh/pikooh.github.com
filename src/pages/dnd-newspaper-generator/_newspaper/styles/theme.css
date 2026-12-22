@@ -19,25 +19,32 @@
 }
 
 /* ════════════════════════════════════════════════════════════
-   EDITOR UI COLOURS (sidebar, pane, toast)
+   EDITOR UI ("midnight spellbook": sidebar, pane, toast, desk)
    ════════════════════════════════════════════════════════════ */
 
 :root {
-	--ui-bg: #26211c;
-	--ui-panel: #312a24;
-	--ui-field: #1d1915;
-	--ui-button: #3d352e;
-	--ui-button-hover: #4a4138;
-	--ui-text: #f1e8d6;
-	--ui-muted: #b8ab96;
-	--ui-accent: #d08a3a;
-	--ui-accent-ink: #1e140a;
-	--ui-border: #4a4036;
-	--ui-danger: #b03a2e;
-	--ui-ok: #a9c98f;
-	--ui-warn: #f0b36a;
-	--ui-font: system-ui, -apple-system, 'Segoe UI', sans-serif;
-	--select: #d0731c;
+	/* Night-ink panels, moon-silver text, wax-seal crimson. */
+	--ui-bg: #121726;
+	--ui-panel: #181f33;
+	--ui-field: #0c101b;
+	--ui-button: #1f2840;
+	--ui-button-hover: #2a3555;
+	--ui-text: #e9e2d0;
+	--ui-muted: #98a1b8;
+	--ui-accent: #b7a9ec; /* arcane violet: focus rings, kickers, highlights */
+	--ui-border: #34405f;
+	--ui-border-faint: #242d45;
+	--ui-seal: #8f2433; /* primary buttons */
+	--ui-seal-hover: #a52c3d;
+	--ui-parchment: #efe5cc;
+	--ui-ink: #1f1a14;
+	--ui-danger: #a52c3d;
+	--ui-ok: #8fc6a8;
+	--ui-warn: #e8b36a;
+	--ui-radius: 3px;
+	--ui-font: var(--font-ui), 'Alegreya Sans', system-ui, sans-serif;
+	--ui-font-display: var(--font-ui-display), 'Cinzel', Georgia, serif;
+	--select: #a3263a; /* selected block on the paper */
 	color-scheme: dark;
 }
 
@@ -48,8 +55,18 @@
 html,
 body {
 	margin: 0;
-	background: #5b4f43;
 	font-family: var(--ui-font);
+	/* A night desk: a faint candle glow behind the paper, a few stars, darkness at the edges. */
+	background:
+		radial-gradient(ellipse 60% 45% at 50% 30%, rgba(255, 196, 120, 0.07), transparent 70%),
+		radial-gradient(1px 1px at 12% 18%, rgba(233, 226, 208, 0.35), transparent),
+		radial-gradient(1px 1px at 78% 9%, rgba(233, 226, 208, 0.3), transparent),
+		radial-gradient(1px 1px at 63% 71%, rgba(233, 226, 208, 0.25), transparent),
+		radial-gradient(1.5px 1.5px at 33% 84%, rgba(183, 169, 236, 0.35), transparent),
+		radial-gradient(1px 1px at 91% 52%, rgba(233, 226, 208, 0.25), transparent),
+		radial-gradient(ellipse at center, #161c2e 0%, #0e1220 75%) fixed;
+	background-color: #0e1220;
+	background-attachment: fixed;
 }
 
 @media print {

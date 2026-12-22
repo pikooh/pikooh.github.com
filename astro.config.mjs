@@ -35,5 +35,23 @@ export default defineConfig({
             styles: ['normal', 'italic'],
             fallbacks: ['Georgia', 'serif'],
         },
+        {
+            // Editor headings and labels (/dnd-newspaper-generator)
+            provider: fontProviders.google(),
+            name: 'Cinzel',
+            cssVariable: '--font-ui-display',
+            weights: ['400 700'],
+            styles: ['normal'],
+            fallbacks: ['Georgia', 'serif'],
+        },
+        {
+            // Editor controls (/dnd-newspaper-generator)
+            provider: fontProviders.google(),
+            name: 'Alegreya Sans',
+            cssVariable: '--font-ui',
+            weights: [400, 500, 700],
+            styles: ['normal', 'italic'],
+            fallbacks: ['system-ui', 'sans-serif'],
+        },
     ],
 });

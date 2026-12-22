@@ -59,7 +59,7 @@ export function ImagePicker({ block }: { block: Block }) {
 					)}
 					<div className="image-picker-actions">
 						<button type="button" className={block.image ? undefined : 'primary'} onClick={() => fileInput.current?.click()}>
-							{block.image ? 'Replace…' : '⤒ Upload image…'}
+							{block.image ? 'Replace…' : 'Upload image…'}
 						</button>
 						{block.image && (
 							<button type="button" className="danger" onClick={() => dispatch({ type: 'setImage', id: block.id, image: null })}>

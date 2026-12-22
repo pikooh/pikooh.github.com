@@ -51,7 +51,7 @@ export function Library() {
 
 	return (
 		<section className="panel library" aria-label="Library">
-			<h2>Library</h2>
+			<h2 className="ornament">Library</h2>
 			<p className="muted">Drag onto the page, or click to add.</p>
 
 			<div className="library-chips">

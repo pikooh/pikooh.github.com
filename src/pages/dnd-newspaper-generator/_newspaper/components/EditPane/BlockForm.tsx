@@ -38,7 +38,7 @@ export function BlockForm({ block, onInsertName }: { block: Block; onInsertName:
 						toast('Duplicated. You are now editing the copy.', { undo: true });
 					}}
 				>
-					⧉ Duplicate
+					Duplicate
 				</button>
 				<button
 					type="button"
@@ -49,7 +49,7 @@ export function BlockForm({ block, onInsertName }: { block: Block; onInsertName:
 						toast(`${TYPE_LABELS[block.type]} removed.`, { undo: true });
 					}}
 				>
-					🗑 Remove
+					Remove
 				</button>
 			</div>
 
