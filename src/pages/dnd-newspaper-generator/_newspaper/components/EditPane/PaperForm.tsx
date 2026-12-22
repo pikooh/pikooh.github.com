@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { useEditor } from '../../state/EditorContext';
-import { MASTHEAD_FIELDS, type Masthead } from '../../state/model';
+import { MASTHEAD_FIELDS, type Masthead, type Theme } from '../../state/model';
 import { MASTHEAD_SUGGESTIONS, another, randomDate, randomIssue, randomPrice } from '../../state/suggestions';
 import { Dice } from './Dice';
 import { Field } from './Field';
@@ -12,16 +12,17 @@ export function PaperForm({ onInsertName }: { onInsertName: (key: string) => voi
 	const { paper, dispatch } = useEditor();
 	const set = (path: string) => (value: string) => dispatch({ type: 'setText', blockId: null, path, value });
 
-	// Another name for the paper. The motto comes along, unless the DM wrote their own.
+	// Another name for the paper, to suit its style. The motto comes along, unless the DM wrote their own.
 	const suggestName = () => {
 		const { name, tagline } = paper.masthead;
-		const options = MASTHEAD_SUGGESTIONS.filter((s) => s.name !== name);
+		const options = MASTHEAD_SUGGESTIONS[paper.theme].filter((s) => s.name !== name);
 		const pick = options[Math.floor(Math.random() * options.length)];
-		const ownMotto = tagline.trim() !== '' && !MASTHEAD_SUGGESTIONS.some((s) => s.tagline === tagline);
+		const ownMotto =
+			tagline.trim() !== '' && !Object.values(MASTHEAD_SUGGESTIONS).some((list) => list.some((s) => s.tagline === tagline));
 		dispatch({ type: 'setMasthead', masthead: ownMotto ? { name: pick.name } : pick });
 	};
-	const reroll = (key: keyof Masthead, make: () => string) => () =>
-		dispatch({ type: 'setMasthead', masthead: { [key]: another(make, paper.masthead[key]) } });
+	const reroll = (key: keyof Masthead, make: (theme: Theme) => string) => () =>
+		dispatch({ type: 'setMasthead', masthead: { [key]: another(() => make(paper.theme), paper.masthead[key]) } });
 
 	const dice: Partial<Record<keyof Masthead, ReactNode>> = {
 		name: <Dice title="Suggest another name" onClick={suggestName} />,

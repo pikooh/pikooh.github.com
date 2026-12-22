@@ -1,8 +1,9 @@
 /* ════════════════════════════════════════════════════════════
    NEWSPAPER THEMES
    Every visual property of the paper reads from these variables.
-   To add a style later: add a `.paper[data-theme='…']` block that
-   overrides them (plus any extra decoration), and offer it in a selector.
+   Other styles live in themes/: each is a `.paper[data-theme='…']`
+   block that overrides these (plus its own decoration), listed in
+   THEMES in state/model.ts. Their fonts are in astro.config.mjs.
    ════════════════════════════════════════════════════════════ */
 
 .paper[data-theme='classic'] {

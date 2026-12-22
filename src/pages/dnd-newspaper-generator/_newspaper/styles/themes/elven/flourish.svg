@@ -1,0 +1,10 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 32' fill='none' stroke='#7a6a35' stroke-width='1.3' stroke-linecap='round'>
+<g id='r'><path d='M104 16C116 16 121 8.5 131 8.5C139 8.5 142.5 14.5 139 17.5C136 20 131.5 17.5 133.5 14.5'/>
+<path d='M104 16C116 16 121 23.5 131 23.5C137.5 23.5 141 20 143.5 16L200 16'/>
+<path d='M116 12.5q5-7 11-6.5q-4 6-11 6.5z' fill='#7a6a35' stroke='none'/>
+<circle cx='152' cy='12.5' r='1.3' fill='#7a6a35' stroke='none'/></g>
+<use href='#r' transform='translate(200 0) scale(-1 1)'/>
+<path d='M100 7L104.5 16L100 25L95.5 16Z' fill='#7a6a35' stroke='none'/>
+<circle cx='100' cy='3.2' r='1.4' fill='#7a6a35' stroke='none'/>
+<circle cx='100' cy='28.8' r='1.4' fill='#7a6a35' stroke='none'/>
+</svg>

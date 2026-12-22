@@ -13,6 +13,7 @@ import {
 import { useEffect, useRef, useState } from 'react';
 import { BlockView } from '../components/Block/Block';
 import { EditPane } from '../components/EditPane/EditPane';
+import { ErrorBoundary } from '../components/ErrorBoundary/ErrorBoundary';
 import { Paper } from '../components/Paper/Paper';
 import { Sidebar } from '../components/Sidebar/Sidebar';
 import { Topbar } from '../components/Topbar/Topbar';
@@ -23,6 +24,8 @@ import { saveEdition, setCurrentEdition } from '../state/storage';
 import { collisionDetection, dropTargetFor, sameTarget, type DragData, type SegmentData } from './dnd';
 import { useImageInput } from './imageInput';
 import '../styles/theme.css';
+import '../styles/themes/elven.css';
+import '../styles/themes/rough.css';
 import '../styles/ui.css';
 import './App.css';
 
@@ -31,7 +34,10 @@ export default function App() {
 	return (
 		<EditorProvider>
 			<ToastProvider>
-				<Editor />
+				{/* Inside the providers, so the paper and its undo history survive a crash. */}
+				<ErrorBoundary>
+					<Editor />
+				</ErrorBoundary>
 			</ToastProvider>
 		</EditorProvider>
 	);

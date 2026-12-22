@@ -1,0 +1,168 @@
+/* ════════════════════════════════════════════════════════════
+   ROUGH RAG: for orc warbands, pirate crews and other rabble.
+   Grimy paper, hand-drawn lines, crooked headlines, ink splats.
+   Ornaments are SVGs next to this file.
+   ════════════════════════════════════════════════════════════ */
+
+.paper[data-theme='rough'] {
+	--np-bg: #e2cfa4;
+	--np-bg-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .08 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+	/* Grime at the edges, a mug ring and a few stains. */
+	--np-vignette:
+		radial-gradient(circle at 82% 63%, transparent 58px, rgba(105, 62, 20, 0.22) 61px, rgba(105, 62, 20, 0.1) 66px, transparent 70px),
+		radial-gradient(ellipse 140px 90px at 14% 88%, rgba(95, 60, 20, 0.16), transparent),
+		radial-gradient(ellipse 220px 160px at 70% 18%, rgba(110, 75, 25, 0.1), transparent),
+		radial-gradient(ellipse at center, transparent 45%, rgba(80, 48, 15, 0.38) 100%);
+	--np-ink: #1d140c;
+	--np-ink-soft: #4d3b27;
+	--np-rule: #22170e;
+	--np-red: #7d2414;
+	--np-shade: rgba(90, 55, 15, 0.13);
+	--np-font-masthead: var(--font-rough-masthead), 'Metal Mania', serif;
+	--np-font-head: var(--font-rough-head), 'Germania One', Impact, serif;
+	--np-font-body: var(--font-rough-body), 'IM Fell English', Georgia, serif;
+	font-synthesis-weight: none; /* these fonts have one weight: no smeared fake bold */
+}
+
+.paper[data-theme='rough'] .sheet {
+	/* Ink that bled a little into the paper. */
+	text-shadow: 0 0 0.6px rgba(29, 20, 12, 0.55);
+	isolation: isolate; /* so the splats below can sit behind the text */
+}
+/* Ink splats: one big one off the top right corner, a smaller one at the bottom. */
+.paper[data-theme='rough'] .sheet::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background:
+		url('./rough/splat.svg') right -128px top -112px / 240px 200px no-repeat,
+		url('./rough/splat.svg') left 38% bottom -56px / 110px 92px no-repeat;
+	opacity: 0.82;
+	pointer-events: none;
+}
+
+/* Hand-drawn rules instead of straight ones. */
+.paper[data-theme='rough'] :is(.masthead, .lead, .running-head) {
+	border-bottom: 0;
+	background: url('./rough/brush.svg') left bottom / 100% 10px no-repeat;
+}
+.paper[data-theme='rough'] .masthead {
+	padding-bottom: 16px;
+}
+.paper[data-theme='rough'] .lead {
+	padding-bottom: 24px;
+}
+.paper[data-theme='rough'] .running-head {
+	padding-bottom: 14px;
+}
+.paper[data-theme='rough'] .masthead-meta {
+	border: 0;
+	padding: 6px 2px;
+	background:
+		url('./rough/line-h.svg') left top / 100% 5px no-repeat,
+		url('./rough/line-h.svg') left bottom / 100% 5px no-repeat;
+	font-size: 13px;
+}
+.paper[data-theme='rough'] .column + .column {
+	border-left: 0;
+	background: url('./rough/line-v.svg') left top / 5px 100% no-repeat;
+}
+.paper[data-theme='rough'] .block + .block {
+	border-top: 0;
+}
+.paper[data-theme='rough'] .block + .block.variant--plain {
+	background: url('./rough/line-h.svg') left top / 100% 5px no-repeat;
+}
+.paper[data-theme='rough'] .block.variant--boxed {
+	border: 0;
+	padding: 12px 14px;
+	background: url('./rough/box.svg') 0 0 / 100% 100% no-repeat;
+	rotate: -0.5deg;
+}
+.paper[data-theme='rough'] .block.variant--shaded {
+	border: 0;
+	background:
+		url('./rough/box.svg') 0 0 / 100% 100% no-repeat,
+		var(--np-shade);
+	rotate: 0.4deg;
+}
+.paper[data-theme='rough'] .lead-body {
+	column-rule: 1.5px dashed color-mix(in srgb, var(--np-rule) 70%, transparent);
+	font-size: 15.5px;
+}
+.paper[data-theme='rough'] .block--ad .footer {
+	border-top: 0;
+	background: url('./rough/line-h.svg') left top / 100% 4px no-repeat;
+}
+
+/* Crooked lettering, slapped on by hand. */
+.paper[data-theme='rough'] .masthead-name {
+	font-size: 92px;
+	line-height: 1;
+	rotate: -1.2deg;
+	margin-top: 12px;
+}
+.paper[data-theme='rough'] .running-name {
+	font-size: 26px;
+}
+.paper[data-theme='rough'] .masthead-tagline {
+	font-size: 16px;
+	rotate: 0.6deg;
+}
+.paper[data-theme='rough'] .lead-kicker {
+	font-weight: 400;
+	font-size: 15px;
+	color: var(--np-red);
+	letter-spacing: 0.2em;
+}
+.paper[data-theme='rough'] .lead-headline {
+	font-weight: 400;
+	font-size: 62px;
+	line-height: 0.96;
+	letter-spacing: 0.01em;
+	rotate: 0.7deg;
+}
+.paper[data-theme='rough'] .lead-subhead {
+	rotate: -0.5deg;
+}
+.paper[data-theme='rough'] .block .title {
+	font-weight: 400;
+	font-size: 22px;
+	line-height: 1.05;
+	letter-spacing: 0.01em;
+	rotate: -0.9deg;
+}
+.paper[data-theme='rough'] .column:nth-child(even) .block:nth-child(odd) .title,
+.paper[data-theme='rough'] .column:nth-child(odd) .block:nth-child(even) .title {
+	rotate: 0.8deg;
+}
+.paper[data-theme='rough'] .block--notice .title {
+	font-size: 16px;
+}
+.paper[data-theme='rough'] .block .kicker {
+	color: var(--np-red);
+}
+.paper[data-theme='rough'] .block--ad .title {
+	font-weight: 400;
+	font-variant: normal;
+	font-size: 25px;
+}
+.paper[data-theme='rough'] .block--wanted .kicker {
+	font-family: var(--np-font-masthead);
+	font-weight: 400;
+	color: var(--np-red);
+	rotate: -1.5deg;
+}
+.paper[data-theme='rough'] .block--wanted .footer {
+	font-weight: 400;
+	color: var(--np-red);
+	font-size: 17px;
+}
+
+/* Blood-red initials. */
+.paper[data-theme='rough'] .drop-cap {
+	font-family: var(--np-font-masthead) !important;
+	font-weight: 400 !important;
+	color: var(--np-red);
+}

@@ -30,10 +30,15 @@ export function Paper() {
 	const sheetsRef = useRef<HTMLDivElement>(null);
 	const shrink = paper.overflow === 'shrink';
 
-	// Layout changes once web fonts arrive, so wait for them before trusting measurements.
-	const [fontsReady, setFontsReady] = useState(false);
+	// Layout changes once web fonts arrive, so wait for them before trusting measurements, and
+	// measure again whenever more arrive (each style loads its fonts the first time it's used).
+	const [fontsLoaded, setFontsLoaded] = useState(0);
+	const fontsReady = fontsLoaded > 0;
 	useEffect(() => {
-		document.fonts.ready.then(() => setFontsReady(true));
+		const bump = () => setFontsLoaded((n) => n + 1);
+		document.fonts.ready.then(bump);
+		document.fonts.addEventListener('loadingdone', bump);
+		return () => document.fonts.removeEventListener('loadingdone', bump);
 	}, []);
 
 	// Zoom the sheets to fit the stage on smaller screens.
@@ -52,15 +57,15 @@ export function Paper() {
 	// Everything that can change the layout. Selection and dragging don't.
 	const contentKey = useMemo(
 		() =>
-			JSON.stringify([paper.columns, paper.names, paper.lead, paper.masthead, paper.columnCount, paper.pageSize, paper.overflow, fontsReady]),
-		[paper, fontsReady],
+			JSON.stringify([paper.columns, paper.names, paper.lead, paper.masthead, paper.columnCount, paper.pageSize, paper.overflow, paper.theme, fontsLoaded]),
+		[paper, fontsLoaded],
 	);
 	const [flow, setFlow] = useState<Flow>({ key: '', breaks: [], scale: 1, done: false });
 	const current = flow.key === contentKey;
 	const breaks = current && !shrink ? flow.breaks : [];
 	const scale = current && shrink ? flow.scale : 1;
 
-	const pageCount = 1 + Math.max(0, ...breaks.map((b) => b.length));
+	const pageCount = 1 + Math.max(0, ...Array.from(breaks, (b) => b?.length ?? 0));
 	const pages: Segment[][] = Array.from({ length: pageCount }, (_, p) =>
 		paper.columns.map((blocks, col) => {
 			const b = breaks[col] ?? [];

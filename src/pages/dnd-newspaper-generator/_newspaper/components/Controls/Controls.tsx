@@ -1,9 +1,10 @@
 import { useRef, useState } from 'react';
 import { exportPages } from '../../App/exportImage';
 import { useEditor } from '../../state/EditorContext';
-import { PAGES, randomPaper } from '../../state/model';
+import { PAGES } from '../../state/model';
 import { findUnfilled } from '../../state/names';
 import { downloadPaper, fileBaseName, readPaperFile } from '../../state/storage';
+import { randomEdition } from '../../state/suggestions';
 import { useToast } from '../Toast/Toast';
 import './Controls.css';
 
@@ -54,12 +55,12 @@ export function Controls() {
 					type="button"
 					className="primary"
 					onClick={() => {
-						dispatch({ type: 'replace', paper: randomPaper(paper) });
+						dispatch({ type: 'replace', paper: randomEdition(paper) });
 						setTrimPending(true);
 						select(null);
-						toast('Everything replaced with random stories.', { undo: true });
+						toast('A whole new paper: name, style and stories.', { undo: true });
 					}}
-					title="Replace everything on this edition with random stories (you can undo it)"
+					title="A whole new paper for this edition: name, date, style, columns and stories. Print size and your names stay. (You can undo it.)"
 				>
 					🎲 Randomize
 				</button>

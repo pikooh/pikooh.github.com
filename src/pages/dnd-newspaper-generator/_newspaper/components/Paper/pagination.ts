@@ -10,10 +10,13 @@ import { SHEET_CONTENT_WIDTH } from '../Sheet/Sheet';
  */
 export function measureOverflow(sheet: HTMLElement, pageIndex: number, breaks: number[][]): number[][] | null {
 	const limit = sheet.querySelector('.columns')!.getBoundingClientRect().bottom + 0.5;
-	const next = breaks.map((b) => [...b]);
+	const columns = sheet.querySelectorAll<HTMLElement>('.column');
+	// One entry per column, even for columns that never spill: a gap in this array would make
+	// Paper's page count NaN (and render no pages at all).
+	const next = Array.from({ length: Math.max(columns.length, breaks.length) }, (_, c) => [...(breaks[c] ?? [])]);
 	let overflow = false;
 
-	sheet.querySelectorAll<HTMLElement>('.column').forEach((colEl) => {
+	columns.forEach((colEl) => {
 		const col = Number(colEl.dataset.col);
 		const blocks = [...colEl.querySelectorAll<HTMLElement>(':scope > .block')];
 		let k = blocks.findIndex((b) => b.getBoundingClientRect().bottom > limit);
@@ -21,8 +24,8 @@ export function measureOverflow(sheet: HTMLElement, pageIndex: number, breaks: n
 		// A block taller than a whole page stays put (it gets clipped) rather than looping forever.
 		if (k === 0 && pageIndex > 0) k = 1;
 		if (k >= blocks.length) return;
-		const segmentStart = pageIndex === 0 ? 0 : breaks[col][pageIndex - 1];
-		(next[col] ??= [])[pageIndex] = segmentStart + k;
+		const segmentStart = pageIndex === 0 ? 0 : (breaks[col]?.[pageIndex - 1] ?? 0);
+		next[col][pageIndex] = segmentStart + k;
 		overflow = true;
 	});
 	return overflow ? next : null;

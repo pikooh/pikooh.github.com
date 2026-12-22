@@ -34,10 +34,18 @@ export type Masthead = typeof MASTHEAD_DEFAULT;
 export type PageSize = 'a4' | 'letter';
 export type Overflow = 'pages' | 'shrink';
 
+/** Newspaper styles. Each one is a `.paper[data-theme='…']` block in styles/ (theme.css, themes/). */
+export const THEMES = [
+	{ id: 'classic', label: 'Classic', hint: 'An old-timey broadsheet' },
+	{ id: 'elven', label: 'Elven', hint: 'Elegant, with flourishes and gilded initials' },
+	{ id: 'rough', label: 'Rough', hint: 'Hand-made and grubby: for orcs, pirates and other rabble' },
+] as const;
+export type Theme = (typeof THEMES)[number]['id'];
+
 export interface Paper {
 	version: 2;
-	/** Visual style. Only "classic" exists for now; see styles/theme.css. */
-	theme: string;
+	/** Visual style: see THEMES and styles/themes/. */
+	theme: Theme;
 	columnCount: 2 | 3;
 	pageSize: PageSize;
 	/** What to do when content is longer than one page. */
@@ -283,7 +291,7 @@ export function normalizePaper(raw: any): Paper {
 
 	return {
 		version: 2,
-		theme: str(raw.theme, 'classic'),
+		theme: THEMES.some((t) => t.id === raw.theme) ? (raw.theme as Theme) : 'classic',
 		columnCount,
 		pageSize: raw.pageSize === 'letter' ? 'letter' : 'a4',
 		overflow: raw.overflow === 'shrink' ? 'shrink' : 'pages',

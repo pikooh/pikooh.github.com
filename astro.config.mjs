@@ -53,5 +53,47 @@ export default defineConfig({
             styles: ['normal', 'italic'],
             fallbacks: ['system-ui', 'sans-serif'],
         },
+        // Elven style (styles/themes/elven.css)
+        {
+            provider: fontProviders.google(),
+            name: 'Cinzel Decorative',
+            cssVariable: '--font-elven-masthead',
+            weights: [700],
+            styles: ['normal'],
+            fallbacks: ['serif'],
+        },
+        {
+            provider: fontProviders.google(),
+            name: 'Cormorant Garamond',
+            cssVariable: '--font-elven',
+            weights: ['400 700'],
+            styles: ['normal', 'italic'],
+            fallbacks: ['Georgia', 'serif'],
+        },
+        // Rough style (styles/themes/rough.css)
+        {
+            provider: fontProviders.google(),
+            name: 'Metal Mania',
+            cssVariable: '--font-rough-masthead',
+            weights: [400],
+            styles: ['normal'],
+            fallbacks: ['serif'],
+        },
+        {
+            provider: fontProviders.google(),
+            name: 'Germania One',
+            cssVariable: '--font-rough-head',
+            weights: [400],
+            styles: ['normal'],
+            fallbacks: ['Impact', 'serif'],
+        },
+        {
+            provider: fontProviders.google(),
+            name: 'IM Fell English',
+            cssVariable: '--font-rough-body',
+            weights: [400],
+            styles: ['normal', 'italic'],
+            fallbacks: ['Georgia', 'serif'],
+        },
     ],
 });

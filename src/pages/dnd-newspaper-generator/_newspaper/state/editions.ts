@@ -1,7 +1,7 @@
 // Turning one issue of the paper into the next.
 
 import type { Paper } from './model';
-import { MONTHS } from './suggestions';
+import { CALENDARS } from './suggestions';
 
 /** "Vol. CCXIV — No. 17" → "Vol. CCXIV — No. 18" (the last number goes up by one). */
 export function nextIssueNumber(issue: string): string {
@@ -20,7 +20,7 @@ const ordinal = (n: number) => {
 /**
  * One week later (it's a weekly paper; the weekday stays the same): "Fireday, the 3rd of Harvestmoon"
  * → "Fireday, the 10th of Harvestmoon". Months have 28 days; after the last month, a "Year N" goes up.
- * Dates it can't read are left alone.
+ * Months come from any style's calendar. Dates it can't read are left alone.
  */
 export function nextWeekDate(date: string): string {
 	const day = date.match(/\b(\d{1,2})(st|nd|rd|th)\b/i);
@@ -29,11 +29,14 @@ export function nextWeekDate(date: string): string {
 	let result = date;
 	if (n > 28) {
 		n -= 28;
-		const monthIndex = MONTHS.findIndex((m) => new RegExp(`\\b${m}\\b`).test(date));
-		if (monthIndex !== -1) {
-			const next = MONTHS[(monthIndex + 1) % MONTHS.length];
-			result = result.replace(new RegExp(`\\b${MONTHS[monthIndex]}\\b`), next);
-			if (monthIndex === MONTHS.length - 1) result = result.replace(/\bYear (\d+)/, (_, y) => `Year ${Number(y) + 1}`);
+		const months = Object.values(CALENDARS)
+			.map((c) => c.months)
+			.find((list) => list.some((m) => new RegExp(`\\b${m}\\b`).test(date)));
+		const monthIndex = months?.findIndex((m) => new RegExp(`\\b${m}\\b`).test(date)) ?? -1;
+		if (months && monthIndex !== -1) {
+			const next = months[(monthIndex + 1) % months.length];
+			result = result.replace(new RegExp(`\\b${months[monthIndex]}\\b`), next);
+			if (monthIndex === months.length - 1) result = result.replace(/\bYear (\d+)/, (_, y) => `Year ${Number(y) + 1}`);
 		}
 	}
 	return result.replace(day[0], ordinal(n));

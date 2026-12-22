@@ -15,6 +15,7 @@ import {
 	type PageSize,
 	type Paper,
 	type Template,
+	type Theme,
 	type Variant,
 } from './model';
 
@@ -40,7 +41,7 @@ export type Action =
 	| { type: 'startTyping' }
 	| { type: 'stopTyping' }
 	| { type: 'undo' }
-	| { type: 'setSetting'; columnCount?: 2 | 3; pageSize?: PageSize; overflow?: Overflow }
+	| { type: 'setSetting'; columnCount?: 2 | 3; pageSize?: PageSize; overflow?: Overflow; theme?: Theme }
 	| { type: 'setLead'; lead: LeadContent }
 	| { type: 'setMasthead'; masthead: Partial<Masthead> }
 	| { type: 'clear' }
@@ -147,6 +148,7 @@ export function reducer(h: History, action: Action): History {
 
 		case 'setSetting':
 			return edit(h, (p) => {
+				if (action.theme) p.theme = action.theme;
 				if (action.pageSize) p.pageSize = action.pageSize;
 				if (action.overflow) p.overflow = action.overflow;
 				const n = action.columnCount;
