@@ -15,10 +15,6 @@
 	background: transparent;
 }
 
-.ui .library-browse {
-	width: 100%;
-}
-
 .library-cards {
 	display: flex;
 	flex-direction: column;

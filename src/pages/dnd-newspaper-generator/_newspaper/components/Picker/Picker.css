@@ -30,7 +30,8 @@
 	display: flex;
 	align-items: center;
 	gap: 16px;
-	padding: 18px 22px 12px;
+	padding: 18px 22px 14px;
+	border-bottom: 1px solid var(--ui-border-faint);
 }
 .picker-title {
 	flex: 1;
@@ -43,14 +44,6 @@
 }
 .ui .picker-search {
 	width: 260px;
-}
-
-.picker-groups {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 5px;
-	padding: 0 22px 12px;
-	border-bottom: 1px solid var(--ui-border-faint);
 }
 
 .picker-grid {

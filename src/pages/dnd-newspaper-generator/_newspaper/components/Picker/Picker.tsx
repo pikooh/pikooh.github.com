@@ -4,8 +4,6 @@ import './Picker.css';
 
 export interface PickerItem {
 	key: string;
-	/** For the filter chips (see `groups`). */
-	group?: string;
 	/** Everything the search box should match. */
 	text: string;
 	/** A small label on the card, e.g. "In use". */
@@ -18,21 +16,18 @@ interface PickerProps {
 	title: string;
 	hint?: string;
 	items: PickerItem[];
-	/** Filter chips: [group, label]. Leave out for a single kind of thing. */
-	groups?: [string, string][];
 	onPick: (key: string) => void;
 	onClose: () => void;
 }
 
 /**
- * A modal to browse and pick pre-made content: search, optional filter chips, and a grid of previews.
+ * A modal to browse and pick pre-made content: a search box and a grid of previews.
  * Uses a native <dialog>, so focus stays inside and Esc closes it. Rendered into <body>, so the styles of
  * wherever it was opened from (e.g. the edit pane's headings) don't leak into the previews.
  */
-export function Picker({ title, hint, items, groups, onPick, onClose }: PickerProps) {
+export function Picker({ title, hint, items, onPick, onClose }: PickerProps) {
 	const dialog = useRef<HTMLDialogElement>(null);
 	const [query, setQuery] = useState('');
-	const [group, setGroup] = useState<string | null>(null);
 
 	useEffect(() => {
 		const el = dialog.current!;
@@ -42,8 +37,8 @@ export function Picker({ title, hint, items, groups, onPick, onClose }: PickerPr
 
 	const shown = useMemo(() => {
 		const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-		return items.filter((item) => (!group || item.group === group) && words.every((w) => item.text.toLowerCase().includes(w)));
-	}, [items, query, group]);
+		return items.filter((item) => words.every((w) => item.text.toLowerCase().includes(w)));
+	}, [items, query]);
 
 	return createPortal(
 		<dialog
@@ -79,19 +74,6 @@ export function Picker({ title, hint, items, groups, onPick, onClose }: PickerPr
 						✕
 					</button>
 				</header>
-
-				{groups && (
-					<div className="picker-groups">
-						<button type="button" className="chip" aria-pressed={group === null} onClick={() => setGroup(null)}>
-							All
-						</button>
-						{groups.map(([key, label]) => (
-							<button key={key} type="button" className="chip" aria-pressed={group === key} onClick={() => setGroup(key)}>
-								{label}
-							</button>
-						))}
-					</div>
-				)}
 
 				<div className="picker-grid">
 					{shown.map((item) => (

@@ -11,17 +11,16 @@ const textOf = (content: Template | LeadContent) =>
 		.flatMap((v) => (typeof v === 'string' ? [v] : Array.isArray(v) ? v.flatMap((i) => [i.label, i.text]) : []))
 		.join(' ');
 
-/** Library blocks, optionally of one type. Keys are indexes into BLOCKS. */
-export function blockItems(theme: string, type?: BlockType, badge?: (tpl: Template) => string | undefined): PickerItem[] {
+/** Pre-made blocks of one type, with `current` marked. Keys are indexes into BLOCKS. */
+export function blockItems(theme: string, type: BlockType, current: string): PickerItem[] {
 	return BLOCKS.flatMap((tpl, i) =>
-		type && tpl.type !== type
+		tpl.type !== type
 			? []
 			: [
 					{
 						key: String(i),
-						group: tpl.type,
 						text: textOf(tpl),
-						badge: badge?.(tpl),
+						badge: tpl.title === current ? 'In use' : undefined,
 						content: (
 							<div className="paper picker-preview" data-theme={theme}>
 								<BlockView block={materialize(tpl)} />

@@ -4,6 +4,7 @@ import { useEditor } from '../../state/EditorContext';
 import { FIELDS, TYPE_LABELS, type Block, type FieldKey } from '../../state/model';
 import { pasteShortcut } from '../ImagePicker/ImagePicker';
 import { NamedText } from '../NamedText/NamedText';
+import { useToast } from '../Toast/Toast';
 import './Block.css';
 
 interface ViewProps extends HTMLAttributes<HTMLElement> {
@@ -11,8 +12,8 @@ interface ViewProps extends HTMLAttributes<HTMLElement> {
 	ref?: Ref<HTMLElement>;
 }
 
-/** How a block looks on the paper. Pure rendering; also used for the drag preview. */
-export function BlockView({ block, className = '', ref, ...rest }: ViewProps) {
+/** How a block looks on the paper. Pure rendering; also used for the drag preview. `children` go first (controls). */
+export function BlockView({ block, className = '', ref, children, ...rest }: ViewProps) {
 	const items = (block.items ?? [])
 		.map((item, i) => ({ item, i }))
 		.filter(({ item }) => item.label.trim() || item.text.trim());
@@ -24,6 +25,7 @@ export function BlockView({ block, className = '', ref, ...rest }: ViewProps) {
 
 	return (
 		<article ref={ref} className={`block block--${block.type} variant--${block.variant} ${className}`} {...rest}>
+			{children}
 			{isEmpty && <p className="empty-hint">Empty {TYPE_LABELS[block.type].toLowerCase()}: click to edit</p>}
 			{field('kicker', 'p')}
 			{isImage &&
@@ -61,7 +63,8 @@ export function BlockView({ block, className = '', ref, ...rest }: ViewProps) {
 
 /** A block on the paper: click to edit, drag to move. (Columns are the drop targets, see Sheet.) */
 export function PaperBlock({ block }: { block: Block }) {
-	const { selectedId, select } = useEditor();
+	const { selectedId, select, dispatch } = useEditor();
+	const toast = useToast();
 	const drag = useDraggable({ id: block.id, data: { kind: 'block', blockId: block.id } });
 
 	const open = (target: EventTarget | null) => {
@@ -82,6 +85,25 @@ export function PaperBlock({ block }: { block: Block }) {
 			onKeyDown={(e) => {
 				if (e.key === 'Enter') open(null);
 			}}
-		/>
+		>
+			<button
+				type="button"
+				className="block-remove"
+				title="Remove"
+				aria-label={`Remove ${TYPE_LABELS[block.type].toLowerCase()}`}
+				// Keep the press away from the block: no drag, no select.
+				onMouseDown={(e) => e.stopPropagation()}
+				onTouchStart={(e) => e.stopPropagation()}
+				onKeyDown={(e) => e.stopPropagation()}
+				onClick={(e) => {
+					e.stopPropagation();
+					dispatch({ type: 'removeBlocks', ids: [block.id] });
+					if (block.id === selectedId) select(null);
+					toast(`${TYPE_LABELS[block.type]} removed.`, { undo: true });
+				}}
+			>
+				✕
+			</button>
+		</BlockView>
 	);
 }

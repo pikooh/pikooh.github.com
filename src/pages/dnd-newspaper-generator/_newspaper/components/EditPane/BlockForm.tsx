@@ -80,7 +80,7 @@ export function BlockForm({ block, onInsertName }: { block: Block; onInsertName:
 				<Picker
 					title={`Choose ${TYPE_NOUNS[block.type]}`}
 					hint="Replaces the text of the selected block. It keeps its place on the page and its frame."
-					items={blockItems(paper.theme, block.type, (t) => (t.title === block.title ? 'In use' : undefined))}
+					items={blockItems(paper.theme, block.type, block.title)}
 					onClose={() => setBrowsing(false)}
 					onPick={(key) => {
 						setBrowsing(false);
