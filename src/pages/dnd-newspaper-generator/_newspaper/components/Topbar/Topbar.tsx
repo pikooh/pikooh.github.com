@@ -1,0 +1,35 @@
+import { useLayoutEffect, useRef } from 'react';
+import { Controls } from '../Controls/Controls';
+import './Topbar.css';
+
+/** Header bar across the top: title plus the page settings and main actions. */
+export function Topbar() {
+	const ref = useRef<HTMLElement>(null);
+
+	// The side columns stick below the bar, so they need to know how tall it is (it wraps on narrow screens).
+	useLayoutEffect(() => {
+		const el = ref.current!;
+		const root = document.documentElement;
+		const update = () => root.style.setProperty('--topbar-h', `${el.offsetHeight}px`);
+		update();
+		const observer = new ResizeObserver(update);
+		observer.observe(el);
+		return () => {
+			observer.disconnect();
+			root.style.removeProperty('--topbar-h');
+		};
+	}, []);
+
+	return (
+		<header ref={ref} className="topbar ui">
+			<div className="topbar-brand">
+				<p className="topbar-kicker">The Scribe’s Desk</p>
+				<h1>Fantasy Newspaper Generator</h1>
+			</div>
+			<span className="topbar-divider" aria-hidden="true">
+				✦
+			</span>
+			<Controls />
+		</header>
+	);
+}

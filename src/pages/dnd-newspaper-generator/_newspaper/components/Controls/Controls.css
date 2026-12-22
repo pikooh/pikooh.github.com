@@ -1,20 +1,40 @@
+/* Page settings, fit status and actions, in a row in the Topbar. */
+
+.controls {
+	display: flex;
+	align-items: center;
+	gap: 18px;
+	flex-wrap: wrap;
+	flex: 1;
+	min-width: 0;
+}
+
+.controls-settings {
+	display: flex;
+	gap: 14px;
+}
 .controls-row {
 	display: flex;
-	gap: 8px;
-	align-items: center;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 3px;
 }
 .controls-label {
-	flex: 1;
 	font-family: var(--ui-font-display);
 	font-weight: 600;
-	font-size: 13px;
-	letter-spacing: 0.03em;
+	font-size: 11px;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--ui-muted);
 }
 
 .fit-status {
+	flex: 1;
+	min-width: 160px;
+	max-width: 300px;
 	margin: 0;
 	font-style: italic;
-	font-size: 13.5px;
+	font-size: 13px;
 	line-height: 1.4;
 	color: var(--ui-ok);
 }
@@ -23,11 +43,11 @@
 }
 
 .button-grid {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
+	display: flex;
+	flex-wrap: wrap;
 	gap: 6px;
+	margin-left: auto;
 }
-.button-grid .wide {
-	grid-column: 1 / -1;
-	padding: 10px;
+.button-grid .primary {
+	padding: 6px 14px;
 }

@@ -1,7 +1,7 @@
 .sidebar {
 	position: sticky;
-	top: 0;
-	height: 100vh;
+	top: var(--topbar-h, 0px);
+	height: calc(100vh - var(--topbar-h, 0px));
 	overflow-y: auto;
 	background: linear-gradient(180deg, var(--ui-bg), #0f1322);
 	border-right: 1px solid var(--ui-border-faint);
@@ -10,42 +10,6 @@
 	display: flex;
 	flex-direction: column;
 	gap: 16px;
-}
-
-.sidebar-header {
-	text-align: center;
-}
-.sidebar-kicker {
-	margin: 0 0 4px;
-	font-family: var(--ui-font-display);
-	font-size: 11.5px;
-	letter-spacing: 0.3em;
-	text-transform: uppercase;
-	color: var(--ui-accent);
-}
-.sidebar-header h1 {
-	margin: 0;
-	font-size: 21px;
-	line-height: 1.2;
-	font-weight: 700;
-}
-.sidebar-flourish {
-	display: flex;
-	align-items: center;
-	gap: 10px;
-	margin: 8px 0 10px;
-	font-size: 11px;
-	color: var(--ui-seal-hover);
-}
-.sidebar-flourish::before,
-.sidebar-flourish::after {
-	content: '';
-	flex: 1;
-	height: 1px;
-	background: linear-gradient(90deg, transparent, var(--ui-border));
-}
-.sidebar-flourish::after {
-	background: linear-gradient(90deg, var(--ui-border), transparent);
 }
 
 @media (max-width: 760px) {

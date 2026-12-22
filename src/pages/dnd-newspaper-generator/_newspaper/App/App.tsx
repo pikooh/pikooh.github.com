@@ -15,6 +15,7 @@ import { BlockView } from '../components/Block/Block';
 import { EditPane } from '../components/EditPane/EditPane';
 import { Paper } from '../components/Paper/Paper';
 import { Sidebar } from '../components/Sidebar/Sidebar';
+import { Topbar } from '../components/Topbar/Topbar';
 import { ToastProvider, useToast } from '../components/Toast/Toast';
 import { EditorProvider, useEditor } from '../state/EditorContext';
 import { PAGES, PAGE_MARGIN_MM, TYPE_LABELS, findBlock, materialize, type Block } from '../state/model';
@@ -119,6 +120,7 @@ function Editor() {
 		>
 			<style>{`@page { size: ${PAGES[paper.pageSize].css}; margin: ${PAGE_MARGIN_MM}mm; }`}</style>
 			<div className="app">
+				<Topbar />
 				<Sidebar />
 				<Paper />
 				<EditPane />

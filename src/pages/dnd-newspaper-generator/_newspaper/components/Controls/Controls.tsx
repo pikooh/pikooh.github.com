@@ -31,7 +31,7 @@ function Segmented<T extends string | number>({
 	);
 }
 
-/** Page settings, fit status and the main actions. */
+/** Page settings, fit status and the main actions, laid out as a horizontal bar (see Topbar). */
 export function Controls() {
 	const { paper, dispatch, canUndo, layout, select, setTrimPending } = useEditor();
 	const toast = useToast();
@@ -68,26 +68,27 @@ export function Controls() {
 	};
 
 	return (
-		<section className="panel controls" aria-label="Page settings">
-			<h2 className="ornament">Printing Press</h2>
-			<Segmented<2 | 3>
-				label="Columns"
-				value={paper.columnCount}
-				options={[[2, '2'], [3, '3']]}
-				onChange={(columnCount) => dispatch({ type: 'setSetting', columnCount })}
-			/>
-			<Segmented<PageSize>
-				label="Print size"
-				value={paper.pageSize}
-				options={[['a4', 'A4'], ['letter', 'Letter']]}
-				onChange={(pageSize) => dispatch({ type: 'setSetting', pageSize })}
-			/>
-			<Segmented<Overflow>
-				label="Too long?"
-				value={paper.overflow}
-				options={[['pages', 'New page'], ['shrink', 'Shrink to fit']]}
-				onChange={(overflow) => dispatch({ type: 'setSetting', overflow })}
-			/>
+		<section className="controls" aria-label="Page settings">
+			<div className="controls-settings">
+				<Segmented<2 | 3>
+					label="Columns"
+					value={paper.columnCount}
+					options={[[2, '2'], [3, '3']]}
+					onChange={(columnCount) => dispatch({ type: 'setSetting', columnCount })}
+				/>
+				<Segmented<PageSize>
+					label="Print size"
+					value={paper.pageSize}
+					options={[['a4', 'A4'], ['letter', 'Letter']]}
+					onChange={(pageSize) => dispatch({ type: 'setSetting', pageSize })}
+				/>
+				<Segmented<Overflow>
+					label="Too long?"
+					value={paper.overflow}
+					options={[['pages', 'New page'], ['shrink', 'Shrink to fit']]}
+					onChange={(overflow) => dispatch({ type: 'setSetting', overflow })}
+				/>
+			</div>
 			<p className={`fit-status${warn ? ' is-warn' : ''}`} role="status">
 				{status}
 			</p>
@@ -95,7 +96,7 @@ export function Controls() {
 			<div className="button-grid">
 				<button
 					type="button"
-					className="primary wide"
+					className="primary"
 					onClick={() => {
 						dispatch({ type: 'replace', paper: randomPaper(paper) });
 						setTrimPending(true);
