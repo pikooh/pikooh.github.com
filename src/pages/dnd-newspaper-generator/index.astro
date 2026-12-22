@@ -1,0 +1,97 @@
+---
+// Fantasy newspaper generator, served at /dnd-newspaper-generator.
+// Self-contained: delete this whole folder (and the `fonts` entry in astro.config.mjs) to remove it.
+import { Font } from 'astro:assets';
+import './_styles.css';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<title>Fantasy Newspaper Generator</title>
+		<meta name="description" content="Build an in-world newspaper for your tabletop RPG campaign." />
+		<Font cssVariable="--font-blackletter" preload />
+		<Font cssVariable="--font-headline" preload />
+		<Font cssVariable="--font-body" preload />
+		<style is:inline id="page-size">@page { size: A4; margin: 6mm; }</style>
+	</head>
+	<body>
+		<div class="app">
+			<aside class="sidebar">
+				<header class="sidebar-header">
+					<h1>Fantasy Newspaper Generator</h1>
+					<p>Click anything on the paper to edit it on the right. Drag blocks to move them.</p>
+				</header>
+
+				<section class="panel controls" aria-label="Page settings">
+					<div class="row">
+						<span class="label">Columns</span>
+						<div class="segmented" role="group" aria-label="Number of columns">
+							<button type="button" data-cols="2">2</button>
+							<button type="button" data-cols="3">3</button>
+						</div>
+					</div>
+					<div class="row">
+						<span class="label">Print size</span>
+						<div class="segmented" role="group" aria-label="Paper size">
+							<button type="button" data-page="a4">A4</button>
+							<button type="button" data-page="letter">Letter</button>
+						</div>
+					</div>
+					<div class="row">
+						<span class="label">Too long?</span>
+						<div class="segmented" role="group" aria-label="When content is longer than one page">
+							<button type="button" data-overflow="pages">New page</button>
+							<button type="button" data-overflow="shrink">Shrink to fit</button>
+						</div>
+					</div>
+					<p class="fit-status" id="fit-status" role="status"></p>
+
+					<div class="button-grid">
+						<button type="button" id="random" class="primary">🎲 Random edition</button>
+						<button type="button" id="undo" disabled>↶ Undo</button>
+						<button type="button" id="clear">Clear page</button>
+						<button type="button" id="print">🖨 Print / PDF</button>
+						<button type="button" id="export">Save file</button>
+						<button type="button" id="import">Open file</button>
+					</div>
+					<input type="file" id="import-file" accept="application/json,.json" hidden />
+				</section>
+
+				<section class="panel" aria-label="Names">
+					<h2>Names</h2>
+					<p class="hint">
+						Write <code>[TOWN]</code> (or any name below) in any text. Change it here and the whole paper updates.
+					</p>
+					<div id="names" class="names"></div>
+					<button type="button" id="add-name" class="add">+ Add name</button>
+				</section>
+
+				<section class="panel library" aria-label="Library">
+					<h2>Library</h2>
+					<p class="hint">Drag onto the page, or click to add.</p>
+					<div class="chips" id="lib-filter"></div>
+					<div class="blanks" id="lib-blanks"></div>
+					<div class="cards" id="lib-cards"></div>
+				</section>
+			</aside>
+
+			<main class="stage">
+				<div class="paper" id="paper" data-theme="classic">
+					<div class="sheets" id="sheets"></div>
+				</div>
+			</main>
+
+			<aside class="pane" id="pane" aria-label="Edit"></aside>
+		</div>
+
+		<div class="toast" id="toast" role="status" hidden></div>
+
+		<script>
+			import './_newspaper.ts';
+		</script>
+	</body>
+</html>
