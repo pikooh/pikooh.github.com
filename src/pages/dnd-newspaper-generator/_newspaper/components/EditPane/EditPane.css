@@ -96,6 +96,19 @@
 	rotate: 20deg;
 }
 
+/* Paper settings: label on the left, choices on the right. */
+.settings {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+.setting-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
 .pane-field label,
 .pane-label,
 .pane-items-label {

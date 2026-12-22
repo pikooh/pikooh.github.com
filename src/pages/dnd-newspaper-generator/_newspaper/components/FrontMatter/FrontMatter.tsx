@@ -1,5 +1,5 @@
 import type { ElementType, MouseEvent } from 'react';
-import { useEditor } from '../../state/EditorContext';
+import { LEAD, useEditor } from '../../state/EditorContext';
 import { usePaperView } from '../../state/PaperView';
 import { NamedText } from '../NamedText/NamedText';
 import './FrontMatter.css';
@@ -19,12 +19,19 @@ function Text({ path, as = 'p', className, hint }: { path: string; as?: ElementT
 	);
 }
 
-/** Clicking any front-page text opens the front page in the edit pane with that field focused. */
+/**
+ * Clicking front-page text opens it in the edit pane with that field focused: the lead story in its
+ * own pane (anywhere in it counts), the masthead in the paper settings.
+ */
 function useOpenField() {
 	const { select } = useEditor();
 	return (e: MouseEvent) => {
-		const path = (e.target as HTMLElement).closest<HTMLElement>('[data-field]')?.dataset.field;
-		if (path) {
+		const target = e.target as HTMLElement;
+		const path = target.closest<HTMLElement>('[data-field]')?.dataset.field;
+		if (path?.startsWith('lead.') || (!path && target.closest('.lead'))) {
+			e.stopPropagation();
+			select(LEAD, path ?? 'lead.headline');
+		} else if (path) {
 			e.stopPropagation();
 			select(null, path);
 		}
@@ -34,6 +41,7 @@ function useOpenField() {
 /** Masthead and lead story at the top of page 1. */
 export function FrontMatter() {
 	const open = useOpenField();
+	const { selectedId } = useEditor();
 	return (
 		<div onClick={open}>
 			<header className="masthead">
@@ -51,7 +59,7 @@ export function FrontMatter() {
 				<Text path="masthead.name" as="h1" className="masthead-name" hint="Name of the paper" />
 				<Text path="masthead.tagline" className="masthead-tagline" />
 			</header>
-			<section className="lead">
+			<section className={selectedId === LEAD ? 'lead is-selected' : 'lead'}>
 				<Text path="lead.kicker" className="lead-kicker" />
 				<Text path="lead.headline" as="h2" className="lead-headline" hint="Lead headline: click to edit" />
 				<Text path="lead.subhead" className="lead-subhead" />

@@ -53,6 +53,27 @@ export const TYPE_LABELS: Record<BlockType, string> = {
 	image: 'Image',
 };
 
+export const TYPE_PLURALS: Record<BlockType, string> = {
+	article: 'Articles',
+	notice: 'Notices',
+	ad: 'Adverts',
+	horoscope: 'Horoscopes',
+	forecast: 'Forecasts',
+	wanted: 'Wanted posters',
+	image: 'Images',
+};
+
+/** "a notice", "an advert": for sentences like "Choose an advert". */
+export const TYPE_NOUNS: Record<BlockType, string> = {
+	article: 'an article',
+	notice: 'a notice',
+	ad: 'an advert',
+	horoscope: 'a horoscope',
+	forecast: 'a forecast',
+	wanted: 'a wanted poster',
+	image: 'an image',
+};
+
 export const BLOCK_TYPES = Object.keys(TYPE_LABELS) as BlockType[];
 
 export const BLANKS: Record<BlockType, Template> = {

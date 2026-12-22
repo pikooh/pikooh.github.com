@@ -106,6 +106,12 @@
 .lead > * {
 	margin: 0;
 }
+.lead {
+	cursor: pointer;
+}
+.lead.is-selected {
+	box-shadow: 0 0 0 3px var(--select);
+}
 .lead-kicker {
 	font-family: var(--np-font-head);
 	text-transform: uppercase;
@@ -163,5 +169,8 @@
 	.masthead .empty-hint,
 	.lead .empty-hint {
 		display: none;
+	}
+	.lead.is-selected {
+		box-shadow: none;
 	}
 }

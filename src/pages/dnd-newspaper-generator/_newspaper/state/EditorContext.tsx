@@ -5,6 +5,9 @@ import { defaultPaper, findBlock, randomPaper, type Paper } from './model';
 import { canUndo, reducer, type Action } from './reducer';
 import { loadPaper } from './storage';
 
+/** Selection id of the lead story (block ids are UUIDs, so this can't clash). */
+export const LEAD = 'lead';
+
 /** What the paper reports after laying itself out. */
 export interface LayoutInfo {
 	/** Identifies the paper content this layout belongs to. */
@@ -29,7 +32,7 @@ interface Editor {
 	paper: Paper;
 	dispatch: (action: Action) => void;
 	canUndo: boolean;
-	/** The block open in the edit pane; null means the front page. */
+	/** What's open in the edit pane: a block id, LEAD for the lead story, or null for the paper itself. */
 	selectedId: string | null;
 	select: (id: string | null, focusPath?: string) => void;
 	/** Asks the edit pane to focus a field; `n` changes on every request. */
@@ -64,8 +67,8 @@ export function EditorProvider({ children }: { children: ReactNode }) {
 	const [draggingId, setDraggingId] = useState<string | null>(null);
 
 	const paper = history.present;
-	// A selection that no longer exists (deleted, undone) falls back to the front page.
-	const selectedId = findBlock(paper, selected) ? selected : null;
+	// A selection that no longer exists (deleted, undone) falls back to the paper settings.
+	const selectedId = selected === LEAD || findBlock(paper, selected) ? selected : null;
 
 	const select = useCallback((id: string | null, focusPath?: string) => {
 		setSelected(id);

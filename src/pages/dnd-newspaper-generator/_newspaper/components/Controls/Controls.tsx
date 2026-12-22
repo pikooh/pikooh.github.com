@@ -1,37 +1,12 @@
 import { useRef } from 'react';
 import { useEditor } from '../../state/EditorContext';
-import { PAGES, randomPaper, type Overflow, type PageSize } from '../../state/model';
+import { PAGES, randomPaper } from '../../state/model';
 import { findUnfilled } from '../../state/names';
 import { downloadPaper, readPaperFile } from '../../state/storage';
 import { useToast } from '../Toast/Toast';
 import './Controls.css';
 
-function Segmented<T extends string | number>({
-	label,
-	value,
-	options,
-	onChange,
-}: {
-	label: string;
-	value: T;
-	options: [T, string][];
-	onChange: (v: T) => void;
-}) {
-	return (
-		<div className="controls-row">
-			<span className="controls-label">{label}</span>
-			<div className="segmented" role="group" aria-label={label}>
-				{options.map(([v, text]) => (
-					<button key={v} type="button" aria-pressed={v === value} onClick={() => onChange(v)}>
-						{text}
-					</button>
-				))}
-			</div>
-		</div>
-	);
-}
-
-/** Page settings, fit status and the main actions, laid out as a horizontal bar (see Topbar). */
+/** Fit status and the main actions, as a row in the Topbar. (Page settings are in the edit pane.) */
 export function Controls() {
 	const { paper, dispatch, canUndo, layout, select, setTrimPending } = useEditor();
 	const toast = useToast();
@@ -68,27 +43,7 @@ export function Controls() {
 	};
 
 	return (
-		<section className="controls" aria-label="Page settings">
-			<div className="controls-settings">
-				<Segmented<2 | 3>
-					label="Columns"
-					value={paper.columnCount}
-					options={[[2, '2'], [3, '3']]}
-					onChange={(columnCount) => dispatch({ type: 'setSetting', columnCount })}
-				/>
-				<Segmented<PageSize>
-					label="Print size"
-					value={paper.pageSize}
-					options={[['a4', 'A4'], ['letter', 'Letter']]}
-					onChange={(pageSize) => dispatch({ type: 'setSetting', pageSize })}
-				/>
-				<Segmented<Overflow>
-					label="Too long?"
-					value={paper.overflow}
-					options={[['pages', 'New page'], ['shrink', 'Shrink to fit']]}
-					onChange={(overflow) => dispatch({ type: 'setSetting', overflow })}
-				/>
-			</div>
+		<section className="controls" aria-label="Paper actions">
 			<p className={`fit-status${warn ? ' is-warn' : ''}`} role="status">
 				{status}
 			</p>

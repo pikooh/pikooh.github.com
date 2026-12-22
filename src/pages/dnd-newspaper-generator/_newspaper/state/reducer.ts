@@ -3,6 +3,7 @@
 import {
 	BLANK_LEAD,
 	findBlock,
+	materialize,
 	normalizeBlock,
 	shortestColumn,
 	type Block,
@@ -13,6 +14,7 @@ import {
 	type Overflow,
 	type PageSize,
 	type Paper,
+	type Template,
 	type Variant,
 } from './model';
 
@@ -48,6 +50,8 @@ export type Action =
 	| { type: 'removeBlocks'; ids: string[]; history?: boolean }
 	| { type: 'duplicateBlock'; id: string; newId: string }
 	| { type: 'setVariant'; id: string; variant: Variant }
+	/** Swap a block's content for a template's, keeping its place and frame. */
+	| { type: 'replaceContent'; id: string; template: Template }
 	/** Image blocks: set or remove (null) the picture, or change how it's printed. */
 	| { type: 'setImage'; id: string; image?: BlockImage | null; tone?: ImageTone }
 	| { type: 'addItem'; id: string }
@@ -112,6 +116,14 @@ export function reducer(h: History, action: Action): History {
 
 		case 'setMasthead':
 			return edit(h, (p) => Object.assign(p.masthead, action.masthead));
+
+		case 'replaceContent':
+			return edit(h, (p) => {
+				const found = findBlock(p, action.id);
+				if (!found) return;
+				const fresh = materialize(action.template);
+				p.columns[found.col][found.index] = { ...fresh, id: found.block.id, variant: found.block.variant };
+			});
 
 		case 'setImage':
 			return edit(h, (p) => {

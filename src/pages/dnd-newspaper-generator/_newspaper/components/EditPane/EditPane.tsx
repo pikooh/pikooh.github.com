@@ -1,15 +1,16 @@
 import { useEffect, useRef } from 'react';
-import { useEditor } from '../../state/EditorContext';
+import { LEAD, useEditor } from '../../state/EditorContext';
 import { findBlock } from '../../state/model';
 import { useEditSession } from '../../state/useEditSession';
 import { BlockForm } from './BlockForm';
 import { setFieldValue } from './Field';
-import { FrontPageForm } from './FrontPageForm';
+import { LeadForm } from './LeadForm';
+import { PaperForm } from './PaperForm';
 import './EditPane.css';
 
 type TextField = HTMLInputElement | HTMLTextAreaElement;
 
-/** Right column: edits the selected block, or the front page when nothing is selected. */
+/** Right column: edits the selected block, the lead story, or the paper itself when nothing is selected. */
 export function EditPane() {
 	const { paper, selectedId, focusRequest } = useEditor();
 	const session = useEditSession();
@@ -50,7 +51,13 @@ export function EditPane() {
 			}}
 			onBlur={session.onBlur}
 		>
-			{block ? <BlockForm key={block.id} block={block} onInsertName={insertName} /> : <FrontPageForm onInsertName={insertName} />}
+			{selectedId === LEAD ? (
+				<LeadForm onInsertName={insertName} />
+			) : block ? (
+				<BlockForm key={block.id} block={block} onInsertName={insertName} />
+			) : (
+				<PaperForm onInsertName={insertName} />
+			)}
 		</aside>
 	);
 }

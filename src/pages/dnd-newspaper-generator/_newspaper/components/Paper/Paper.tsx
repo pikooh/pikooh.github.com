@@ -1,5 +1,5 @@
 import { useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
-import { useEditor } from '../../state/EditorContext';
+import { LEAD, useEditor } from '../../state/EditorContext';
 import { SHEET_WIDTH, sheetMetrics } from '../../state/model';
 import { PaperViewContext } from '../../state/PaperView';
 import { Sheet, type Segment } from '../Sheet/Sheet';
@@ -100,7 +100,8 @@ export function Paper() {
 	// Bring a newly selected block into view (e.g. one just added from the library).
 	useEffect(() => {
 		if (!selectedId) return;
-		sheetsRef.current?.querySelector(`[data-block-id="${selectedId}"]`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+		const selector = selectedId === LEAD ? '.lead' : `[data-block-id="${selectedId}"]`;
+		sheetsRef.current?.querySelector(selector)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 	}, [selectedId]);
 
 	const { sheetHeight, printZoom } = sheetMetrics(paper.pageSize);

@@ -15,16 +15,18 @@ interface FieldProps {
 /**
  * A labelled text input; multiline fields grow with their content.
  *
- * While focused, the field owns its text (a local draft), so a re-render can never overwrite
- * characters that were just typed. Outside changes (undo, another field) arrive when it isn't focused.
- * To change a focused field programmatically, use `setFieldValue`.
+ * The field keeps its own draft of the text, so a re-render can never overwrite characters that were
+ * just typed: while it's focused, a new `value` that is only an echo of recent typing is ignored.
+ * Any other change (a 🎲, undo, a random lead story) replaces the draft.
+ * To type into a field programmatically, use `setFieldValue`.
  */
 export function Field({ path, label, value, multiline, tall, action, onChange }: FieldProps) {
 	const id = `field-${path.replace(/\./g, '-')}`;
 	const [draft, setDraft] = useState(value);
 	const focused = useRef(false);
+	const typed = useRef<string[]>([]); // recent values sent by typing here
 	useEffect(() => {
-		if (!focused.current) setDraft(value);
+		if (!focused.current || !typed.current.includes(value)) setDraft(value);
 	}, [value]);
 
 	const props = {
@@ -34,9 +36,11 @@ export function Field({ path, label, value, multiline, tall, action, onChange }:
 		onFocus: () => (focused.current = true),
 		onBlur: () => {
 			focused.current = false;
+			typed.current = [];
 			setDraft(value);
 		},
 		onChange: (e: { target: { value: string } }) => {
+			typed.current = [...typed.current.slice(-19), e.target.value];
 			setDraft(e.target.value);
 			onChange(e.target.value);
 		},

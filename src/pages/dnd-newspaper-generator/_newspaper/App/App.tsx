@@ -153,7 +153,7 @@ function useAutosave() {
 	}, [paper, toast]);
 }
 
-/** Esc: back to the front page. Del: remove the selected block. Cmd/Ctrl+Z: undo (outside text fields). */
+/** Esc: back to the paper settings. Del: remove the selected block. Cmd/Ctrl+Z: undo (outside text fields). */
 function useKeyboardShortcuts() {
 	const { paper, dispatch, selectedId, select } = useEditor();
 	const toast = useToast();
@@ -171,12 +171,13 @@ function useKeyboardShortcuts() {
 			if ((e.metaKey || e.ctrlKey) && !e.shiftKey && e.key.toLowerCase() === 'z') {
 				e.preventDefault();
 				dispatch({ type: 'undo' });
-			} else if ((e.key === 'Delete' || e.key === 'Backspace') && selectedId) {
+			} else if (e.key === 'Delete' || e.key === 'Backspace') {
+				const block = findBlock(paper, selectedId)?.block; // the lead story can't be removed
+				if (!block) return;
 				e.preventDefault();
-				const block = findBlock(paper, selectedId)?.block;
-				dispatch({ type: 'removeBlocks', ids: [selectedId] });
+				dispatch({ type: 'removeBlocks', ids: [block.id] });
 				select(null);
-				if (block) toast(`${TYPE_LABELS[block.type]} removed.`, { undo: true });
+				toast(`${TYPE_LABELS[block.type]} removed.`, { undo: true });
 			}
 		};
 		document.addEventListener('keydown', onKey);

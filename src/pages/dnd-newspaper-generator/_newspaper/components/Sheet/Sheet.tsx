@@ -32,7 +32,7 @@ export function Sheet({ page, segments, scale }: SheetProps) {
 			className="sheet"
 			data-page={page}
 			onClick={(e) => {
-				// Clicking empty paper goes back to editing the front page.
+				// Clicking empty paper goes back to the paper settings.
 				if (!(e.target as HTMLElement).closest('.block, [data-field]')) select(null);
 			}}
 		>

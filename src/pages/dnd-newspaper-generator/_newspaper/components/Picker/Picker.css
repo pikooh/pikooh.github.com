@@ -1,0 +1,179 @@
+/* The browse modal: a spellbook page full of clippings. */
+
+.picker {
+	width: min(1120px, 94vw);
+	height: min(88vh, 920px);
+	max-width: none;
+	max-height: none;
+	padding: 0;
+	border: 1px solid var(--ui-border);
+	border-radius: var(--ui-radius);
+	background: var(--ui-bg);
+	color: var(--ui-text);
+	box-shadow:
+		inset 0 0 0 3px var(--ui-bg),
+		inset 0 0 0 4px var(--ui-border-faint),
+		0 30px 80px rgba(0, 0, 0, 0.6);
+}
+.picker::backdrop {
+	background: rgba(5, 7, 14, 0.72);
+	backdrop-filter: blur(2px);
+}
+
+.picker-inner {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+}
+
+.picker-header {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	padding: 18px 22px 12px;
+}
+.picker-title {
+	flex: 1;
+	min-width: 0;
+}
+.picker-title h2 {
+	margin: 0 0 2px;
+	font-size: 20px;
+	font-weight: 700;
+}
+.ui .picker-search {
+	width: 260px;
+}
+
+.picker-groups {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 5px;
+	padding: 0 22px 12px;
+	border-bottom: 1px solid var(--ui-border-faint);
+}
+
+.picker-grid {
+	flex: 1;
+	overflow-y: auto;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+	grid-auto-rows: max-content; /* cards hide their overflow, so rows would otherwise shrink to nothing */
+	align-content: start;
+	align-items: start;
+	gap: 18px;
+	padding: 18px 22px 28px;
+	scrollbar-width: thin;
+	scrollbar-color: var(--ui-border) transparent;
+}
+.picker-empty {
+	grid-column: 1 / -1;
+	text-align: center;
+	padding: 40px 0;
+}
+
+/* A clipping: parchment, cut off at the bottom when long. */
+.ui .picker-card {
+	position: relative;
+	display: block;
+	width: 100%;
+	max-height: 320px;
+	overflow: hidden;
+	padding: 0;
+	text-align: left;
+	color: var(--ui-ink);
+	background: var(--ui-parchment);
+	border: 1px solid #c9b994;
+	border-radius: 2px;
+	box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+	transition:
+		translate 0.12s,
+		box-shadow 0.12s;
+}
+.ui .picker-card::after {
+	content: '';
+	position: absolute;
+	inset: auto 0 0;
+	height: 36px;
+	background: linear-gradient(transparent, var(--ui-parchment));
+	pointer-events: none;
+}
+.ui .picker-card:hover:not(:disabled),
+.ui .picker-card:focus-visible {
+	background: var(--ui-parchment);
+	border-color: #b9a77d;
+	translate: 0 -2px;
+	box-shadow:
+		0 0 0 2px var(--ui-accent),
+		0 10px 22px rgba(0, 0, 0, 0.5);
+}
+
+.ui .picker-card.has-badge {
+	padding-top: 20px;
+}
+.picker-badge {
+	position: absolute;
+	top: 5px;
+	right: 6px;
+	z-index: 1;
+	padding: 1px 7px;
+	font-family: var(--ui-font-display);
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: #f6e9e0;
+	background: var(--ui-seal);
+	border-radius: 2px;
+}
+
+/* A block, rendered exactly as on the paper. */
+.picker-preview {
+	padding: 4px 14px;
+	font-family: var(--np-font-body);
+	font-size: 14.5px;
+	line-height: 1.4;
+	color: var(--np-ink);
+	pointer-events: none;
+}
+.picker-preview .block:hover {
+	box-shadow: none;
+}
+
+/* A lead story, in miniature. */
+.picker-lead {
+	padding: 14px 16px 18px;
+	text-align: center;
+	font-family: var(--np-font-body);
+	color: var(--np-ink);
+}
+.picker-lead > * {
+	margin: 0;
+}
+.picker-lead-kicker {
+	font-family: var(--np-font-head);
+	font-size: 10.5px;
+	text-transform: uppercase;
+	letter-spacing: 0.22em;
+}
+.picker-lead h3 {
+	margin: 4px 0 6px;
+	font-family: var(--np-font-head);
+	font-size: 21px;
+	font-weight: 900;
+	line-height: 1.05;
+	text-transform: uppercase;
+}
+.picker-lead-sub {
+	font-family: var(--np-font-head);
+	font-style: italic;
+	font-size: 14px;
+	line-height: 1.25;
+	margin-bottom: 8px;
+}
+.picker-lead-body {
+	font-size: 13px;
+	line-height: 1.4;
+	text-align: justify;
+	hyphens: auto;
+}

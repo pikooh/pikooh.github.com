@@ -15,6 +15,10 @@
 	background: transparent;
 }
 
+.ui .library-browse {
+	width: 100%;
+}
+
 .library-cards {
 	display: flex;
 	flex-direction: column;
@@ -44,10 +48,6 @@
 	border-color: #b9a77d;
 	translate: 0 -1px;
 	box-shadow: 0 5px 12px rgba(0, 0, 0, 0.45);
-}
-.ui .card--lead {
-	cursor: pointer;
-	border-left-color: var(--ui-seal);
 }
 .ui :is(.card--ad, .card--wanted) {
 	border-left-color: #2f6b5e;

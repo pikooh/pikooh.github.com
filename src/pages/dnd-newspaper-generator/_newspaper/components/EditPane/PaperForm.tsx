@@ -1,12 +1,14 @@
 import type { ReactNode } from 'react';
 import { useEditor } from '../../state/EditorContext';
-import { LEAD_FIELDS, MASTHEAD_FIELDS, type Masthead } from '../../state/model';
+import { MASTHEAD_FIELDS, type Masthead } from '../../state/model';
 import { MASTHEAD_SUGGESTIONS, another, randomDate, randomIssue, randomPrice } from '../../state/suggestions';
+import { Dice } from './Dice';
 import { Field } from './Field';
 import { NameChips } from './NameChips';
+import { PaperSettings } from './PaperSettings';
 
-/** Edits the masthead and the lead story (shown when no block is selected). */
-export function FrontPageForm({ onInsertName }: { onInsertName: (key: string) => void }) {
+/** The paper as a whole: layout settings and the masthead (shown when nothing is selected). */
+export function PaperForm({ onInsertName }: { onInsertName: (key: string) => void }) {
 	const { paper, dispatch } = useEditor();
 	const set = (path: string) => (value: string) => dispatch({ type: 'setText', blockId: null, path, value });
 
@@ -33,13 +35,16 @@ export function FrontPageForm({ onInsertName }: { onInsertName: (key: string) =>
 			<header className="pane-header">
 				<div>
 					<span className="pane-kicker">Editing</span>
-					<h2>Front page</h2>
+					<h2>The paper</h2>
 				</div>
 			</header>
-			<p className="muted">Click any block on the paper to edit it here. Pick a lead story from the library to replace this one.</p>
-			<NameChips onInsert={onInsertName} />
+			<p className="muted">Click the lead story or any block on the paper to edit it here.</p>
+
+			<h3>Layout</h3>
+			<PaperSettings />
 
 			<h3>Masthead</h3>
+			<NameChips onInsert={onInsertName} />
 			{MASTHEAD_FIELDS.map((f) => (
 				<Field
 					key={f.key}
@@ -50,27 +55,6 @@ export function FrontPageForm({ onInsertName }: { onInsertName: (key: string) =>
 					onChange={set(`masthead.${f.key}`)}
 				/>
 			))}
-
-			<h3>Lead story</h3>
-			{LEAD_FIELDS.map((f) => (
-				<Field
-					key={f.key}
-					path={`lead.${f.key}`}
-					label={f.label}
-					value={paper.lead[f.key]}
-					multiline={f.multiline}
-					tall={f.tall}
-					onChange={set(`lead.${f.key}`)}
-				/>
-			))}
 		</>
-	);
-}
-
-function Dice({ title, onClick }: { title: string; onClick: () => void }) {
-	return (
-		<button type="button" className="icon field-action" title={title} aria-label={title} onClick={onClick}>
-			🎲
-		</button>
 	);
 }
