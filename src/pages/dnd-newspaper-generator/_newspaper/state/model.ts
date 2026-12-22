@@ -169,7 +169,7 @@ export function defaultPaper(): Paper {
 		columnCount: 3,
 		pageSize: 'a4',
 		overflow: 'pages',
-		names: [{ key: 'TOWN', value: '' }],
+		names: [{ key: 'TOWN', value: 'Waterdeep' }],
 		masthead: { ...MASTHEAD_DEFAULT },
 		lead: { ...BLANK_LEAD },
 		columns: [[], [], []],
