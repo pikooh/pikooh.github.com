@@ -431,7 +431,7 @@ export const BLOCKS: Template[] = [
 		items: [
 			{ label: 'The Serpent', text: 'Your luck changes on Thursday. It does not say in which direction.' },
 			{ label: 'The Chalice', text: 'Drink deeply, but not from the silver cup.' },
-			{ label: 'The Raven', text: 'A message arrives by unusual means. Reply quickly.' },
+			{ label: 'The Raven', text: 'A message arrives by unusual means. A swift reply is needed.' },
 			{ label: 'The Anvil', text: 'Hard work pays off. Soft work pays better. Choose wisely.' },
 			{ label: 'The Crown', text: 'Someone close to you is not who they seem. They might be two halflings in a coat.' },
 			{ label: 'The Mimic', text: 'Avoid chests, doors and suspiciously convenient furniture.' },

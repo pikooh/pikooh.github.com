@@ -12,7 +12,7 @@ const FILTERS: [Filter, string][] = [
 	...TEMPLATE_TYPES.map((t): [Filter, string] => [t, TYPE_PLURALS[t]]),
 ];
 
-const snippet = (text = '', max = 90) => (text.length > max ? text.slice(0, max).trimEnd() + '…' : text);
+const snippet = (text = '', max = 60) => (text.length > max ? text.slice(0, max).trimEnd() + '…' : text);
 
 /** Something from the library that can be dragged onto the paper, or clicked to add. */
 function DraggableTemplate({
@@ -55,16 +55,9 @@ export function Library() {
 		<section className="panel library" aria-label="Library">
 			<h2 className="ornament">Library</h2>
 			<p className="muted">Drag onto the page, or click to add.</p>
-			<div className="library-chips">
-				{FILTERS.map(([key, text]) => (
-					<button key={key} type="button" className="chip" aria-pressed={filter === key} onClick={() => setFilter(key)}>
-						{text}
-					</button>
-				))}
-			</div>
 
 			<div className="library-chips">
-				<span className="library-chips-label">New blank:</span>
+				<span className="library-chips-label">Blank</span>
 				{BLOCK_TYPES.map((t) => (
 					<DraggableTemplate key={t} id={`blank:${t}`} template={BLANKS[t]} onAdd={add} className="chip blank" title={`Drag or click to add an empty ${TYPE_LABELS[t].toLowerCase()}`}>
 						{TYPE_LABELS[t]}
@@ -72,6 +65,14 @@ export function Library() {
 				))}
 			</div>
 
+			<div className="library-chips">
+				<span className="library-chips-label">Ready-made</span>
+				{FILTERS.map(([key, text]) => (
+					<button key={key} type="button" className="chip" aria-pressed={filter === key} onClick={() => setFilter(key)}>
+						{text}
+					</button>
+				))}
+			</div>
 			<div className="library-cards">
 				{BLOCKS.map((tpl, i) =>
 					filter === 'all' || filter === tpl.type ? (

@@ -92,7 +92,6 @@ export function BlockForm({ block, onInsertName }: { block: Block; onInsertName:
 			))}
 			{block.type in ITEM_LABELS && <ItemRows block={block} />}
 
-			<p className="muted small">Tip: drag the block on the paper to move it. Del removes it, Esc goes back to the paper settings.</p>
 		</>
 	);
 }

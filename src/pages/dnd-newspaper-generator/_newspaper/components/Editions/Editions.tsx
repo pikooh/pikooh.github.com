@@ -83,7 +83,7 @@ export function Editions() {
 				</header>
 				<div className="editions-actions">
 					<button type="button" className="primary" onClick={startNextIssue}>
-						Next issue →
+						Next issue
 					</button>
 					<button type="button" onClick={startNew}>
 						🎲 New edition
@@ -104,8 +104,9 @@ export function Editions() {
 									}}
 								>
 									<span className="edition-name">{info.name || 'Untitled'}</span>
-									<span className="edition-meta">
-										{[info.issue, info.date].filter(Boolean).join(' · ')}
+									<span className="edition-meta edition-issue-date">
+										{info.issue && <span>{info.issue}</span>}
+										{info.date && <span>{info.date}</span>}
 									</span>
 									{info.headline && <span className="edition-headline">{info.headline}</span>}
 									<span className="edition-meta">{current ? 'Open now' : `Edited ${ago(info.updated)}`}</span>

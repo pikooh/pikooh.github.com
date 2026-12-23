@@ -24,7 +24,7 @@ export function Controls() {
 		if (layout.shrinkScale < 0.995) {
 			status = `Shrunk to ${Math.round(layout.shrinkScale * 100)}% to fit one ${label} page.`;
 		} else if (layout.pages === 1) {
-			status = `✓ Fits on one ${label} page.`;
+			status = `Fits on one ${label} page.`;
 		} else {
 			status = `${layout.pages} ${label} pages. Choose “Shrink to fit” to keep it on one.`;
 			warn = true;
@@ -64,7 +64,7 @@ export function Controls() {
 					🎲 Randomize
 				</button>
 				<button type="button" disabled={!canUndo} onClick={() => dispatch({ type: 'undo' })}>
-					↶ Undo
+					Undo
 				</button>
 				<button
 					type="button"

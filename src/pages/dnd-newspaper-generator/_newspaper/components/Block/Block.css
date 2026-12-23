@@ -210,46 +210,38 @@
 	letter-spacing: 0.05em;
 }
 
-/* Horoscope + forecast lines */
+/* Horoscope + forecast lines: one grid for the whole list. The label column is as wide as the
+   longest label (at most 40%). Each row (.item) spans both columns and lines up with them via subgrid,
+   so a row can still have its own border (the forecast's dotted lines). */
 
 .block .items {
-	display: flex;
-	flex-direction: column;
-	gap: 5px;
+	display: grid;
+	grid-template-columns: fit-content(40%) 1fr;
+	gap: 5px 12px;
 	font-size: 13.5px;
 	margin: 0;
 }
+.block .item {
+	grid-column: 1 / -1;
+	display: grid;
+	grid-template-columns: subgrid;
+}
+.block .item dt {
+	font-weight: 700;
+	font-variant: small-caps;
+}
 .block .items dd {
 	margin: 0;
-}
-.block--horoscope .item dt {
-	font-variant: small-caps;
-	font-weight: 700;
-	display: inline;
-}
-.block--horoscope .item dt:not(:empty)::after {
-	content: ' — ';
-	font-weight: 400;
-}
-.block--horoscope .item dd {
-	display: inline;
 }
 .block--horoscope .title {
 	font-style: italic;
 }
 .block--forecast .item {
-	display: grid;
-	grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
-	gap: 8px;
 	border-bottom: 1px dotted var(--np-rule);
 	padding-bottom: 4px;
 }
 .block--forecast .item:last-child {
 	border-bottom: 0;
-}
-.block--forecast .item dt {
-	font-weight: 700;
-	font-variant: small-caps;
 }
 
 @media print {

@@ -26,9 +26,19 @@
 .controls-buttons {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 6px;
+	gap: 4px;
 	margin-left: auto;
 }
 .controls-buttons .primary {
-	padding: 6px 14px;
+	padding: 6px 16px;
+	margin-right: 6px;
+}
+/* Everything but Randomize stays quiet until you point at it. */
+.ui .controls-buttons button:not(.primary) {
+	background: transparent;
+	border-color: transparent;
+}
+.ui .controls-buttons button:not(.primary):hover:not(:disabled) {
+	background: var(--ui-button);
+	border-color: var(--ui-border);
 }

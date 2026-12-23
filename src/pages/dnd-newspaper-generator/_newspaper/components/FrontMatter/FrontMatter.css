@@ -10,7 +10,7 @@
 .lead [data-field]:hover,
 .running-head [data-field]:hover {
 	outline: 1px dashed rgba(28, 24, 20, 0.35);
-	outline-offset: 2px;
+	outline-offset: 5px;
 }
 .masthead .empty-hint,
 .lead .empty-hint {
@@ -107,10 +107,20 @@
 	margin: 0;
 }
 .lead {
+	position: relative;
 	cursor: pointer;
 }
+/* The selection ring sits a bit wider than the text (into the sheet's margin) instead of touching it.
+   It's set as --ring, so print and image export can switch it off (see App.css). */
 .lead.is-selected {
-	box-shadow: 0 0 0 3px var(--select);
+	--ring: 0 0 0 3px var(--select);
+}
+.lead::after {
+	content: '';
+	position: absolute;
+	inset: -6px -12px 0;
+	pointer-events: none;
+	box-shadow: var(--ring, none);
 }
 .lead-kicker {
 	font-family: var(--np-font-head);

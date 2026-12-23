@@ -26,13 +26,7 @@ export const Topbar = memo(function Topbar({ libraryOpen, onToggleLibrary }: { l
 			<button type="button" className="topbar-library" aria-expanded={libraryOpen} aria-controls="sidebar" onClick={onToggleLibrary}>
 				☰ Library
 			</button>
-			<div className="topbar-brand">
-				<p className="topbar-kicker">The Scribe’s Desk</p>
-				<h1>Fantasy Newspaper Generator</h1>
-			</div>
-			<span className="topbar-divider" aria-hidden="true">
-				✦
-			</span>
+			<h1 className="topbar-title">Fantasy Newspaper Generator</h1>
 			<Editions />
 			<Controls />
 		</header>

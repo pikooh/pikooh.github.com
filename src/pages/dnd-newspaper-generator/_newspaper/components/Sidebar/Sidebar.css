@@ -3,10 +3,9 @@
 	top: var(--topbar-h, 0px);
 	height: calc(100vh - var(--topbar-h, 0px));
 	overflow-y: auto;
-	background: linear-gradient(180deg, var(--ui-bg), #0f1322);
+	background: var(--ui-bg);
 	border-right: 1px solid var(--ui-border-faint);
-	box-shadow: inset -3px 0 0 #0b0e18;
-	padding: 22px 16px 40px;
+	padding: 16px 8px;
 	display: flex;
 	flex-direction: column;
 	gap: 16px;

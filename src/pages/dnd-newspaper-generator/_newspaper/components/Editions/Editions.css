@@ -2,10 +2,9 @@
 
 .ui .editions-toggle {
 	display: flex;
-	flex-direction: column;
-	align-items: flex-start;
-	gap: 1px;
-	padding: 4px 26px 5px 10px;
+	align-items: baseline;
+	gap: 8px;
+	padding: 6px 32px 6px 12px;
 	position: relative;
 	max-width: 220px;
 	text-align: left;
@@ -15,14 +14,10 @@
 	right: 9px;
 	top: 50%;
 	translate: 0 -50%;
-	font-size: 11px;
+	font-size: 15px;
 	color: var(--ui-muted);
 }
 .editions-toggle-label {
-	font-family: var(--ui-font-display);
-	font-size: 10.5px;
-	letter-spacing: 0.12em;
-	text-transform: uppercase;
 	color: var(--ui-muted);
 }
 .editions-toggle-issue {
@@ -30,7 +25,6 @@
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
-	font-size: 14px;
 }
 
 /* The menu itself: a native popover, positioned under the button by Editions.tsx. */
@@ -94,15 +88,21 @@
 .edition-name {
 	font-family: var(--ui-font-display);
 	font-weight: 700;
-	font-size: 14px;
+	font-size: 15px;
 }
 .edition-meta {
-	font-size: 12.5px;
+	font-size: 14px;
 	color: var(--ui-muted);
+}
+/* Issue and date side by side, kept apart by space alone. */
+.edition-issue-date {
+	display: flex;
+	flex-wrap: wrap;
+	column-gap: 14px;
 }
 .edition-headline {
 	font-style: italic;
-	font-size: 13.5px;
+	font-size: 15px;
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;

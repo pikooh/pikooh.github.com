@@ -3,32 +3,24 @@
 	top: var(--topbar-h, 0px);
 	height: calc(100vh - var(--topbar-h, 0px));
 	overflow-y: auto;
-	background: linear-gradient(180deg, var(--ui-bg), #0f1322);
+	background: var(--ui-bg);
 	border-left: 1px solid var(--ui-border-faint);
-	box-shadow: inset 3px 0 0 #0b0e18;
-	padding: 22px 18px 40px;
+	padding: 16px 8px;
 	display: flex;
 	flex-direction: column;
-	gap: 12px;
+	gap: 14px;
 }
 
 .pane-header {
 	display: flex;
 	justify-content: space-between;
-	align-items: flex-start;
+	align-items: center;
 	gap: 8px;
 }
 .pane-header h2 {
 	margin: 0;
 	font-size: 22px;
 	font-weight: 700;
-}
-.pane-kicker {
-	font-family: var(--ui-font-display);
-	font-size: 11.5px;
-	text-transform: uppercase;
-	letter-spacing: 0.3em;
-	color: var(--ui-accent);
 }
 /* Section headings (Layout, Masthead): the lines on both sides come from .ornament in ui.css. */
 .edit-pane h3 {
@@ -37,10 +29,6 @@
 	text-transform: uppercase;
 	letter-spacing: 0.16em;
 	color: var(--ui-text);
-}
-.edit-pane .muted.small {
-	font-size: 12px;
-	margin-top: 6px;
 }
 
 .pane-actions {
@@ -99,6 +87,13 @@
 	align-items: center;
 	justify-content: space-between;
 	gap: 8px;
+}
+.setting-row .pane-label {
+	font-size: 15px;
+}
+.ui .setting-row .segmented button {
+	font-size: 15px;
+	padding: 5px 12px;
 }
 
 .pane-field label,
