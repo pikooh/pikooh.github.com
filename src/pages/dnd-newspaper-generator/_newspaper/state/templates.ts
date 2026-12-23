@@ -276,7 +276,12 @@ export const BLOCKS: Template[] = [
 	{
 		type: 'notice',
 		title: 'Erratum',
-		body: 'Yesterday’s horoscope was meant for today’s edition. The astrologer responsible not see it coming. We regret the error.',
+		body: 'Yesterday’s horoscope was meant for today’s edition. The astrologer responsible did not see it coming. We regret the error.',
+	},
+	{
+		type: 'notice',
+		title: 'No Bell prize',
+		body: 'The Jesters Association will hold its annual Knock-Knock Joke competition in the market square today.',
 	},
 	{
 		type: 'notice',
