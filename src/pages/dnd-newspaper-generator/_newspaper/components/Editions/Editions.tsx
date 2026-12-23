@@ -48,9 +48,8 @@ export function Editions() {
 
 	const startNextIssue = () => {
 		const next = nextIssue(paper);
-		startEdition(next);
 		close();
-		toast(`${next.masthead.issue}, copied from the last issue.`);
+		if (startEdition(next)) toast(`${next.masthead.issue}, copied from the last issue.`);
 	};
 
 	const startNew = () => {

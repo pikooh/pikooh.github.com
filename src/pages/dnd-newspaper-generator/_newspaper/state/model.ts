@@ -243,10 +243,10 @@ const str = (v: unknown, fallback = '') => (typeof v === 'string' ? v : fallback
 const optStr = (v: unknown) => (typeof v === 'string' ? v : undefined);
 export const cleanKey = (key: string) => key.toUpperCase().replace(/[^A-Z0-9 _'-]/g, '').slice(0, 30);
 
-export function normalizeBlock(raw: any, keepId = false): Block | null {
+export function normalizeBlock(raw: any): Block | null {
 	if (!raw || typeof raw !== 'object' || !BLOCK_TYPES.includes(raw.type)) return null;
 	const block: Block = {
-		id: keepId && typeof raw.id === 'string' ? raw.id : uid(),
+		id: typeof raw.id === 'string' && raw.id ? raw.id : uid(), // kept, so a loaded paper is the same paper (see normalizePaper)
 		type: raw.type,
 		variant: VARIANTS.includes(raw.variant) ? raw.variant : 'plain',
 		title: str(raw.title),
@@ -283,6 +283,12 @@ export function normalizePaper(raw: any): Paper {
 		.map((col: unknown) =>
 			Array.isArray(col) ? col.map((b) => normalizeBlock(b)).filter((b): b is Block => b !== null) : [],
 		);
+	// Two blocks with the same id (a damaged file) would confuse selection and dragging: give the second a new one.
+	const seen = new Set<string>();
+	for (const block of columns.flat()) {
+		if (seen.has(block.id)) block.id = uid();
+		seen.add(block.id);
+	}
 	while (columns.length < columnCount) columns.push([]);
 	if (columns.length > columnCount) columns[columnCount - 1].push(...columns.splice(columnCount).flat());
 

@@ -15,7 +15,7 @@ export function mailLink(subject: string, body?: string): string {
 }
 
 // The last few changes to the paper, for bug reports. Only the kind of change ("addBlock",
-// "setField"...) and when, never any text from the paper.
+// "setText"...) and when, never any text from the paper.
 const recent: { type: string; at: number }[] = [];
 
 /** Called for every change (see EditorContext). */
@@ -24,7 +24,7 @@ export function rememberAction(action: Action) {
 	if (recent.length > 30) recent.shift();
 }
 
-/** "setField x14 (3s ago)": the recent changes, oldest first, with repeats (like typing) counted once. */
+/** "setText x14 (3s ago)": the recent changes, oldest first, with repeats (like typing) counted once. */
 function describeRecent(): string {
 	const runs: { type: string; count: number; at: number }[] = [];
 	for (const { type, at } of recent) {

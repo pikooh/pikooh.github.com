@@ -49,7 +49,7 @@ function Column({ page, segment }: { page: number; segment: Segment }) {
 	const { dropTarget } = useEditor();
 	const paper = usePaperView();
 	const { col, start, end } = segment;
-	const { setNodeRef } = useDroppable({ id: `seg:${col}:${page}`, data: { kind: 'segment', col, start, page } });
+	const { setNodeRef } = useDroppable({ id: `seg:${col}:${page}`, data: { kind: 'segment', col, page } });
 
 	const target = dropTarget && dropTarget.page === page && dropTarget.col === col ? dropTarget : null;
 

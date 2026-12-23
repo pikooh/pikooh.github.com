@@ -24,22 +24,31 @@ export interface EditionInfo {
 	updated: number;
 }
 
-const read = (key: string): unknown => {
+// The browser's storage can refuse (full, or disabled in some private windows), so every access
+// goes through these: they return null / false instead of throwing.
+const getText = (key: string): string | null => {
 	try {
-		const raw = localStorage.getItem(key);
-		return raw ? JSON.parse(raw) : null;
+		return localStorage.getItem(key);
 	} catch {
 		return null;
 	}
 };
-const write = (key: string, value: unknown): boolean => {
+const setText = (key: string, text: string): boolean => {
 	try {
-		localStorage.setItem(key, JSON.stringify(value));
+		localStorage.setItem(key, text);
 		return true;
 	} catch {
 		return false; // storage full (big images?) or disabled
 	}
 };
+const read = (key: string): unknown => {
+	try {
+		return JSON.parse(getText(key) ?? 'null');
+	} catch {
+		return null;
+	}
+};
+const write = (key: string, value: unknown): boolean => setText(key, JSON.stringify(value));
 
 const infoOf = (id: string, paper: Paper): EditionInfo => ({
 	id,
@@ -50,22 +59,45 @@ const infoOf = (id: string, paper: Paper): EditionInfo => ({
 	updated: Date.now(),
 });
 
-/** All editions, most recently edited first. */
+/** All editions, most recently edited first. Damaged entries are skipped (a broken list mustn't break the page). */
 export function listEditions(): EditionInfo[] {
 	const index = read(INDEX_KEY);
-	return Array.isArray(index) ? [...(index as EditionInfo[])].sort((a, b) => b.updated - a.updated) : [];
+	if (!Array.isArray(index)) return [];
+	return index
+		.filter((e): e is EditionInfo => !!e && typeof e === 'object' && typeof e.id === 'string')
+		.sort((a, b) => (Number(b.updated) || 0) - (Number(a.updated) || 0));
 }
 
 export function loadEdition(id: string): Paper | null {
 	const raw = read(paperKey(id));
-	return raw ? normalizePaper(raw) : null;
+	try {
+		return raw ? normalizePaper(raw) : null;
+	} catch {
+		return null; // too damaged to read
+	}
 }
+
+/**
+ * Whether a saved paper has the same content as `paper`. Both are tidied up first (normalizePaper),
+ * so fields stored in a different order don't count as a change.
+ */
+const sameContent = (saved: unknown, paper: Paper) =>
+	!!saved && JSON.stringify(normalizePaper(saved)) === JSON.stringify(normalizePaper(paper));
 
 /** Saves an edition (new or existing). Returns false if the browser refused (usually: storage full). */
 export function saveEdition(id: string, paper: Paper): boolean {
-	if (!write(paperKey(id), paper)) return false;
-	const others = listEditions().filter((e) => e.id !== id);
-	return write(INDEX_KEY, [infoOf(id, paper), ...others]);
+	const json = JSON.stringify(paper);
+	const editions = listEditions();
+	const listed = editions.some((e) => e.id === id);
+	// Unchanged (e.g. just opened): nothing to do, and its "edited" time stays as it was.
+	if (listed && sameContent(read(paperKey(id)), paper)) return true;
+
+	if (!setText(paperKey(id), json)) return false;
+	if (write(INDEX_KEY, [infoOf(id, paper), ...editions.filter((e) => e.id !== id)])) return true;
+	// The paper was saved but couldn't be added to the list: a new one would be stored but never shown
+	// (taking up space for nothing), so take it out again.
+	if (!listed) localStorage.removeItem(paperKey(id));
+	return false;
 }
 
 export function deleteEdition(id: string) {
@@ -91,12 +123,13 @@ export function storageUsage(): { editions: number; totalChars: number } {
 /** The edition to open on page load: the last one open, or the most recent. Migrates the pre-editions paper. */
 export function loadCurrentEdition(): { id: string; paper: Paper } | null {
 	const legacy = read(LEGACY_KEY);
-	if (legacy && !listEditions().length) {
+	if (legacy) {
 		const id = uid();
-		if (saveEdition(id, normalizePaper(legacy))) {
-			setCurrentEdition(id);
-			localStorage.removeItem(LEGACY_KEY);
-		}
+		const paper = normalizePaper(legacy);
+		// Storage full: open it from memory instead (autosave will say the browser is full).
+		if (!saveEdition(id, paper)) return { id, paper };
+		setCurrentEdition(id);
+		localStorage.removeItem(LEGACY_KEY);
 	}
 	const current = read(CURRENT_KEY);
 	const ids = [typeof current === 'string' ? current : '', ...listEditions().map((e) => e.id)];

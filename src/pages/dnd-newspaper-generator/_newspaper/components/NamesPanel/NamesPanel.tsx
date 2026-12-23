@@ -26,7 +26,14 @@ export function NamesPanel() {
 							aria-label="Placeholder"
 							autoComplete="off"
 							autoFocus={!n.key && i === paper.names.length - 1}
-							onChange={(e) => dispatch({ type: 'setName', index: i, part: 'key', value: cleanKey(e.target.value) })}
+							onChange={(e) => {
+								// cleanKey upper-cases what you type, which makes React put the cursor at the end;
+								// put it back where it was (e.g. when fixing a letter in the middle).
+								const input = e.target;
+								const cursor = input.selectionStart;
+								dispatch({ type: 'setName', index: i, part: 'key', value: cleanKey(input.value) });
+								requestAnimationFrame(() => input.setSelectionRange(cursor, cursor));
+							}}
 						/>
 						<span className="bracket">]</span>
 						<input

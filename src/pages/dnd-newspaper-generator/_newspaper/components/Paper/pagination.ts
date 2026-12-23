@@ -47,9 +47,10 @@ export function measureFill(sheet: HTMLElement): number {
 /**
  * "Shrink to fit": finds the zoom at which the sheet's content fills exactly one page.
  * The content is laid out wider as it shrinks, so the page width stays filled.
- * Applies the result to the DOM and returns it (Paper then renders the same value).
+ * Applies the result to the DOM and returns it (Paper then renders the same value). `clipped`: even
+ * the smallest size (35%) doesn't fit, so the bottom is cut off.
  */
-export function fitByShrinking(sheet: HTMLElement): number {
+export function fitByShrinking(sheet: HTMLElement): { scale: number; clipped: boolean } {
 	const inner = sheet.querySelector<HTMLElement>('.sheet-inner')!;
 	const cs = getComputedStyle(sheet);
 	const sheetRect = sheet.getBoundingClientRect();
@@ -68,5 +69,5 @@ export function fitByShrinking(sheet: HTMLElement): number {
 		apply(s);
 	}
 	for (let i = 0; i < 12 && ratio() > 1 && s > 0.35; i++) apply((s *= 0.98));
-	return s;
+	return { scale: s, clipped: ratio() > 1.005 };
 }

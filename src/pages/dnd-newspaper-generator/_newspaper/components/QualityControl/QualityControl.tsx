@@ -3,11 +3,14 @@ import { PAGES } from '../../state/model';
 import { findUnfilled } from '../../state/names';
 import './QualityControl.css';
 
-/** True when a check below needs attention: the paper runs onto more pages, or a [NAME] isn't filled in. */
+/**
+ * True when a check below needs attention: the paper runs onto more pages, is cut off even when
+ * shrunk, or a [NAME] isn't filled in.
+ */
 export function useNeedsAttention(): boolean {
 	const paper = usePaper();
 	const { layout } = useEditor();
-	return (layout !== null && layout.pages > 1) || findUnfilled(paper).length > 0;
+	return (layout !== null && (layout.pages > 1 || layout.clipped)) || findUnfilled(paper).length > 0;
 }
 
 /**
@@ -19,7 +22,8 @@ export function QualityControl() {
 	const { dispatch, layout } = useEditor();
 	const unfilled = findUnfilled(paper);
 	const runsOver = layout !== null && layout.pages > 1;
-	if (!runsOver && unfilled.length === 0) return null;
+	const clipped = layout !== null && layout.clipped;
+	if (!runsOver && !clipped && unfilled.length === 0) return null;
 
 	// How full the last page is, rounded to 5% (a rough figure is all that's needed).
 	const fill = runsOver ? Math.max(5, Math.round(layout.lastPageFill * 20) * 5) : 0;
@@ -42,6 +46,15 @@ export function QualityControl() {
 					</p>
 					<button type="button" onClick={() => dispatch({ type: 'setSetting', overflow: 'shrink' })}>
 						Shrink to fit one page
+					</button>
+				</div>
+			)}
+
+			{clipped && (
+				<div className="qc-check">
+					<p className="qc-warn">Too long to fit even when shrunk: the bottom of the page is cut off.</p>
+					<button type="button" onClick={() => dispatch({ type: 'setSetting', overflow: 'pages' })}>
+						Use more pages instead
 					</button>
 				</div>
 			)}

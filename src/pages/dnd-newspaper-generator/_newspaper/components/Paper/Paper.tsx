@@ -25,8 +25,9 @@ interface Flow {
 	 * of that column on page i + 2 (page 1 always starts at block 0).
 	 */
 	breaks: number[][];
-	/** "Shrink to fit": how much the content is scaled down. */
+	/** "Shrink to fit": how much the content is scaled down, and whether it still doesn't fit. */
 	scale: number;
+	clipped: boolean;
 	done: boolean;
 }
 
@@ -49,8 +50,10 @@ export const Paper = memo(function Paper() {
 
 	// Layout changes once web fonts arrive, so wait for them before trusting measurements, and
 	// measure again whenever more arrive (each style loads its fonts the first time it's used).
+	// fontsDone() is checked after measuring: a style's fonts only start loading once the page is
+	// laid out with them, so before that the browser can't know they're missing.
 	const [fontsLoaded, setFontsLoaded] = useState(0);
-	const fontsReady = fontsLoaded > 0;
+	const fontsDone = () => fontsLoaded > 0 && document.fonts.status === 'loaded';
 	useEffect(() => {
 		const bump = () => setFontsLoaded((n) => n + 1);
 		document.fonts.ready.then(bump);
@@ -73,7 +76,7 @@ export const Paper = memo(function Paper() {
 
 	// Every change to the paper makes a new paper object (see reducer.ts), so comparing objects is
 	// enough to know whether the layout is up to date. Selection and dragging aren't in the paper.
-	const [flow, setFlow] = useState<Flow>({ paper: null, fonts: 0, breaks: [], scale: 1, done: false });
+	const [flow, setFlow] = useState<Flow>({ paper: null, fonts: 0, breaks: [], scale: 1, clipped: false, done: false });
 	const current = flow.paper === paper && flow.fonts === fontsLoaded;
 	const breaks = current && !shrink ? flow.breaks : NO_BREAKS;
 	const scale = current && shrink ? flow.scale : 1;
@@ -97,38 +100,48 @@ export const Paper = memo(function Paper() {
 
 		const base = { paper, fonts: fontsLoaded };
 		if (shrink) {
-			setFlow({ ...base, breaks: [], scale: fitByShrinking(sheets[0]), done: true });
+			setFlow({ ...base, breaks: [], ...fitByShrinking(sheets[0]), done: true });
 			return;
 		}
 		const last = sheets.length - 1;
 		const next = measureOverflow(sheets[last], last, breaks);
 		// A fresh random paper keeps only what fits on page 1: trim it now, instead of adding a page 2
 		// that would flash up and vanish again. (Only once the fonts are in: measurements before that aren't reliable.)
-		if (next && last === 0 && fontsReady && trimRandom(spilledIds(paper, next))) {
-			setFlow({ ...base, breaks: [], scale: 1, done: true });
+		if (next && last === 0 && fontsDone() && trimRandom(paper, spilledIds(paper, next))) {
+			setFlow({ ...base, breaks: [], scale: 1, clipped: false, done: true });
 			return;
 		}
-		if (next && sheets.length < MAX_PAGES) setFlow({ ...base, breaks: next, scale: 1, done: false });
-		else setFlow({ ...base, breaks, scale: 1, done: true });
+		if (next && sheets.length < MAX_PAGES) setFlow({ ...base, breaks: next, scale: 1, clipped: false, done: false });
+		else setFlow({ ...base, breaks, scale: 1, clipped: false, done: true });
 	});
 
-	// Once a layout is finished, report it (page count, scale, what spilled over) to the rest of the editor.
+	// Once a layout is finished, report it (page count, how full the last page is) to the rest of the editor.
 	useEffect(() => {
-		if (!current || !flow.done || !fontsReady) return;
+		if (!current || !flow.done || !fontsDone()) return;
 		reportLayout({
 			paper,
 			pages: pages.length,
 			lastPageFill: measureFill([...sheetsRef.current!.querySelectorAll<HTMLElement>('.sheet')].at(-1)!),
+			clipped: shrink && flow.clipped,
 		});
 		// eslint-disable-next-line react-hooks/exhaustive-deps -- only when a layout pass finishes
-	}, [flow, fontsReady]);
+	}, [flow, fontsLoaded]);
 
-	// Bring a newly selected block into view (e.g. one just added from the library).
+	// Bring a newly selected block into view (e.g. one just added from the library). It may not be on
+	// the paper yet (the paper is drawn a moment later, see useDeferredValue above) or still move to
+	// another page, so wait until the layout is finished.
+	const scrollTo = useRef<string | null>(null);
 	useEffect(() => {
-		if (!selectedId) return;
-		const selector = selectedId === LEAD ? '.lead' : `[data-block-id="${selectedId}"]`;
-		sheetsRef.current?.querySelector(selector)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+		scrollTo.current = selectedId;
 	}, [selectedId]);
+	useEffect(() => {
+		if (!scrollTo.current || !current || !flow.done) return;
+		const selector = scrollTo.current === LEAD ? '.lead' : `[data-block-id="${scrollTo.current}"]`;
+		const el = sheetsRef.current?.querySelector(selector);
+		if (!el) return; // not drawn yet: try again after the next render
+		el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+		scrollTo.current = null;
+	});
 
 	const { sheetHeight, printZoom } = sheetMetrics(paper.pageSize);
 	return (

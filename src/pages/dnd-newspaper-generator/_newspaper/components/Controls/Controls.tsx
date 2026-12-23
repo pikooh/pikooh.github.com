@@ -17,8 +17,7 @@ export function Controls() {
 	const openFile = async (file: File | undefined) => {
 		if (!file) return;
 		try {
-			startEdition(await readPaperFile(file));
-			toast(`Opened "${file.name}" as a new edition.`);
+			if (startEdition(await readPaperFile(file))) toast(`Opened "${file.name}" as a new edition.`);
 		} catch {
 			toast("Couldn't read that file. Is it a newspaper export (.json)?");
 		}

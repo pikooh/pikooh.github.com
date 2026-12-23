@@ -44,9 +44,14 @@ function DraggableTemplate({
 }
 
 /** Pre-made blocks: drag onto the paper, or click to add. (Lead stories are picked in the lead story's pane.) */
-export function Library() {
+export function Library({ onAdded }: { onAdded?: () => void }) {
 	const [filter, setFilter] = useState<Filter>('all');
-	const { add } = useBlockActions(); // click to add: at the end of the emptiest column
+	const { add: addBlock } = useBlockActions();
+	// Click to add: at the end of the emptiest column. Then `onAdded` (closes the drawer on small screens).
+	const add = (template: Template) => {
+		addBlock(template);
+		onAdded?.();
+	};
 
 	return (
 		<section className="panel library" aria-label="Library">

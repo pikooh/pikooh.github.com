@@ -153,25 +153,43 @@ function PrintPageSize() {
 	return <style>{`@page { size: ${PAGES[pageSize].css}; margin: ${PAGE_MARGIN_MM}mm; }`}</style>;
 }
 
-/** Saves to the browser shortly after every change, and says so (once) when the browser is full. */
+/**
+ * Saves to the browser shortly after every change, and says so (once) when the browser is full.
+ * When the tab is closed or hidden (switching apps on a phone), it saves right away instead of waiting.
+ */
 function Autosave() {
 	const paper = usePaper();
 	const { editionId } = useEditor();
 	const toast = useToast();
 	const warned = useRef(false);
+	const pending = useRef<(() => void) | null>(null); // the save that's waiting, if any
+
 	useEffect(() => {
-		const timer = setTimeout(() => {
+		const save = () => {
+			pending.current = null;
 			if (saveEdition(editionId, paper)) {
 				setCurrentEdition(editionId);
 				warned.current = false;
-			}
-			else if (!warned.current) {
+			} else if (!warned.current) {
 				warned.current = true;
 				toast('Browser storage is full (big images?). Use "Save file" to keep your changes.');
 			}
-		}, 250);
+		};
+		pending.current = save;
+		const timer = setTimeout(save, 250);
 		return () => clearTimeout(timer);
 	}, [paper, editionId, toast]);
+
+	useEffect(() => {
+		const saveNow = () => pending.current?.();
+		const onVisibility = () => document.visibilityState === 'hidden' && saveNow();
+		window.addEventListener('pagehide', saveNow);
+		document.addEventListener('visibilitychange', onVisibility);
+		return () => {
+			window.removeEventListener('pagehide', saveNow);
+			document.removeEventListener('visibilitychange', onVisibility);
+		};
+	}, []);
 	return null;
 }
 

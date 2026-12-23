@@ -11,7 +11,6 @@ export type DragData = { kind: 'block'; blockId: string } | { kind: 'template'; 
 export interface SegmentData {
 	kind: 'segment';
 	col: number;
-	start: number;
 	page: number;
 }
 

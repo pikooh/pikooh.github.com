@@ -25,7 +25,7 @@ export const Sidebar = memo(function Sidebar({ open, onClose }: { open: boolean;
 			</button>
 			<QualityControl />
 			<NamesPanel />
-			<Library />
+			<Library onAdded={onClose} />
 		</aside>
 	);
 });
