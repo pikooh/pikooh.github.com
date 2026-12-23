@@ -6,8 +6,9 @@ import { useToast } from '../Toast/Toast';
 import { Segmented } from '../EditPane/Segmented';
 import './ImagePicker.css';
 
-export const pasteShortcut =
-	typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.userAgent) ? '⌘V' : 'Ctrl+V';
+/** The shortcut key as people know it on their computer: "⌘" on a Mac, "Ctrl+" elsewhere. */
+export const modKey = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.userAgent) ? '⌘' : 'Ctrl+';
+export const pasteShortcut = `${modKey}V`;
 
 /** Edit pane section of an image block: upload / drop / paste a picture, and pick how it's printed. */
 export function ImagePicker({ block }: { block: Block }) {
