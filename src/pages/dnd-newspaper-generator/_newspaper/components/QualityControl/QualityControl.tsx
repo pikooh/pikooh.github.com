@@ -46,12 +46,12 @@ export function QualityControl() {
 							<div className="qc-list">
 								{layout.spilledIds.map((id) => {
 									const block = findBlock(paper, id)?.block;
+									if (!block) return null;
+									const name = block.title || `Empty ${TYPE_LABELS[block.type].toLowerCase()}`;
 									return (
-										block && (
-											<button key={id} type="button" className="qc-item" title="Select this block" onClick={() => select(id)}>
-												{block.title || `Empty ${TYPE_LABELS[block.type].toLowerCase()}`}
-											</button>
-										)
+										<button key={id} type="button" className="qc-item" title={`Select “${name}”`} onClick={() => select(id)}>
+											{name}
+										</button>
 									);
 								})}
 							</div>

@@ -18,11 +18,13 @@
 }
 
 .qc-list {
+	align-self: stretch; /* as wide as the card, not as wide as the longest title */
 	display: flex;
 	flex-wrap: wrap;
 	gap: 6px;
 }
-/* A block that ran over: its title, click to select it. */
+/* A block that ran over: its title, click to select it. A long title ends in "…" at the card's edge
+   (the full title is in the tooltip). */
 .ui .qc-item {
 	max-width: 100%;
 	padding: 4px 10px;
