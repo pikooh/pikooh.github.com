@@ -353,7 +353,7 @@ export const BLOCKS: Template[] = [
 	{
 		type: 'ad',
 		title: 'Madame Zora',
-		body: 'Fortunes Told · Curses Lifted · Curses Also Placed. Discretion guaranteed.',
+		body: 'Fortunes Told, Curses Lifted, Curses Also Placed. Discretion guaranteed.',
 		footer: 'Look for the purple tent',
 	},
 	{

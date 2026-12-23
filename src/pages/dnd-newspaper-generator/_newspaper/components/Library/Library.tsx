@@ -75,7 +75,7 @@ export function Library() {
 						<DraggableTemplate key={i} id={`tpl:${i}`} template={tpl} onAdd={add} className="card">
 							<span className="card-type">{TYPE_LABELS[tpl.type]}</span>
 							<strong>{tpl.title}</strong>
-							<span className="card-snippet">{snippet(tpl.body ?? tpl.items?.map((it) => it.label).join(' · '))}</span>
+							<span className="card-snippet">{snippet(tpl.body ?? tpl.items?.map((it) => it.label).join(' / '))}</span>
 						</DraggableTemplate>
 					) : null,
 				)}
