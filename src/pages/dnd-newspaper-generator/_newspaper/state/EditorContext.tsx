@@ -5,6 +5,7 @@
 
 import { createContext, useCallback, useContext, useMemo, useReducer, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react';
 import { defaultPaper, findBlock, randomPaper, uid, type Paper } from './model';
+import { rememberAction } from './feedback';
 import { canUndo, reducer, type Action } from './reducer';
 import { loadCurrentEdition, loadEdition, saveEdition, setCurrentEdition } from './storage';
 
@@ -77,7 +78,12 @@ export function EditorProvider({ children }: { children: ReactNode }) {
 		return saved ? { ...saved, firstVisit: false } : { id: uid(), paper: randomPaper(defaultPaper()), firstVisit: true };
 	});
 	const [editionId, setEditionId] = useState(initial.id);
-	const [history, dispatch] = useReducer(reducer, { present: initial.paper, past: [], typingFrom: null });
+	const [history, dispatchRaw] = useReducer(reducer, { present: initial.paper, past: [], typingFrom: null });
+	// Every change, also noted (just its kind) for bug reports: see feedback.ts.
+	const dispatch = useCallback((action: Action) => {
+		rememberAction(action);
+		dispatchRaw(action);
+	}, []);
 	const [selected, setSelected] = useState<string | null>(null);
 	const [focusRequest, setFocusRequest] = useState<Editor['focusRequest']>(null);
 	const [layout, setLayout] = useState<LayoutInfo | null>(null);

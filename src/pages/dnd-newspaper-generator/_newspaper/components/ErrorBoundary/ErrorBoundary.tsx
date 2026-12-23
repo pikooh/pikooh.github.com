@@ -1,7 +1,10 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
 import { useEditor, usePaper } from '../../state/EditorContext';
+import { bugReport, mailLink } from '../../state/feedback';
 import { downloadPaper } from '../../state/storage';
 import './ErrorBoundary.css';
+
+const REPORT_SUBJECT = 'Bug report: Fantasy Newspaper Generator';
 
 /**
  * Catches a crash anywhere in the editor and shows a way out instead of a blank page.
@@ -27,7 +30,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, { error: E
 
 function CrashScreen({ error, onRetry }: { error: Error; onRetry: () => void }) {
 	const paper = usePaper();
-	const { dispatch, canUndo, select } = useEditor();
+	const { dispatch, canUndo, select, layout } = useEditor();
 
 	// The last change is the most likely culprit: take it back and draw the paper again.
 	const undoAndRetry = () => {
@@ -38,11 +41,10 @@ function CrashScreen({ error, onRetry }: { error: Error; onRetry: () => void }) 
 
 	return (
 		<div className="crash ui" role="alert">
-			<p className="crash-kicker">Stop the press!</p>
+			<p className="crash-kicker">Error</p>
 			<h1>The printing press jammed</h1>
-			<p className="muted">
-				Something went wrong while drawing the paper. Your edition is saved in this browser up to the last
-				change, so reloading is safe. To be sure, save a copy first.
+			<p className="crash-report">
+				Uh oh! Something went wrong. Your newspaper is saved locally, so reloading <strong>should</strong> be safe. You can also save a copy first to import later again.
 			</p>
 			<div className="crash-actions">
 				{canUndo && (
@@ -57,6 +59,12 @@ function CrashScreen({ error, onRetry }: { error: Error; onRetry: () => void }) 
 					Save file
 				</button>
 			</div>
+			<p className="crash-report">
+				Does this keep happening?{' '}
+				<a href={mailLink(REPORT_SUBJECT, bugReport(error, paper, layout?.pages))}>Send me a bug report</a>
+				. It
+				opens an e-mail with the details already filled in. The more you tell me the easier it is to fix, ideally with a saved version of your paper, but I understand if that's a bit <i>too</i> personal.
+			</p>
 			<details>
 				<summary>What happened (for bug reports)</summary>
 				<pre>{error.stack ?? String(error)}</pre>

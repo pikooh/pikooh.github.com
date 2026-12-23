@@ -1,9 +1,9 @@
 import { useRef } from 'react';
+import { mailLink } from '../../state/feedback';
 import { modKey, pasteShortcut } from '../ImagePicker/ImagePicker';
 import './HowTo.css';
 
-const FEEDBACK_EMAIL = ['philipp.christen+dnd-newspaper', 'gmail.com'].join('@');
-const FEEDBACK_LINK = `mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent('Fantasy Newspaper Generator')}`;
+const FEEDBACK_LINK = mailLink('Fantasy Newspaper Generator');
 
 /** "Help?!" in the Topbar: what this is for, a short guide in a modal, and a way to send feedback. */
 export function HowTo() {

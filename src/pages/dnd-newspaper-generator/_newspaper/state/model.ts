@@ -40,7 +40,7 @@ export type Overflow = 'pages' | 'shrink';
 export const THEMES = [
 	{ id: 'classic', label: 'Classic', hint: 'An old-timey broadsheet' },
 	{ id: 'elven', label: 'Elven', hint: 'Elegant, with flourishes and gilded initials' },
-	{ id: 'rough', label: 'Rough', hint: 'Hand-made and grubby: for orcs, pirates and other rabble' },
+	{ id: 'rough', label: 'Rough', hint: 'Hand-made feel, for orcs, pirates and other rabble' },
 ] as const;
 export type Theme = (typeof THEMES)[number]['id'];
 

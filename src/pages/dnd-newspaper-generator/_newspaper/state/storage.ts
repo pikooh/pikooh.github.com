@@ -75,6 +75,19 @@ export function deleteEdition(id: string) {
 
 export const setCurrentEdition = (id: string) => write(CURRENT_KEY, id);
 
+/**
+ * How much this tool keeps in the browser, for bug reports ("storage full" is a likely cause).
+ * Sizes are in characters, which is what the browser's limit counts (usually about 5 million).
+ */
+export function storageUsage(): { editions: number; totalChars: number } {
+	let totalChars = 0;
+	for (let i = 0; i < localStorage.length; i++) {
+		const key = localStorage.key(i)!;
+		if (key.startsWith('dnd-newspaper:')) totalChars += key.length + (localStorage.getItem(key)?.length ?? 0);
+	}
+	return { editions: listEditions().length, totalChars };
+}
+
 /** The edition to open on page load: the last one open, or the most recent. Migrates the pre-editions paper. */
 export function loadCurrentEdition(): { id: string; paper: Paper } | null {
 	const legacy = read(LEGACY_KEY);

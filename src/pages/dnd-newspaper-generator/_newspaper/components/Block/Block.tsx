@@ -49,7 +49,7 @@ export function BlockView({ block, className = '', ref, children, ...rest }: Vie
 			{isSpace && (
 				// Left blank on purpose. The hint only shows in the editor, never in print or image export.
 				<div className="space" style={{ height: block.height }}>
-					<span className="space-hint editor-only">Empty space: stays blank when printed</span>
+					<span className="space-hint editor-only">Empty space (stays blank when printed)</span>
 				</div>
 			)}
 			{field('body', 'p')}

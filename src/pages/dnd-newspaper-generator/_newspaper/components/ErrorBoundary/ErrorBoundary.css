@@ -30,6 +30,12 @@
 	flex-wrap: wrap;
 	gap: 8px;
 }
+.crash-report {
+	margin: 0;
+}
+.crash-report a {
+	color: var(--ui-accent);
+}
 .crash details {
 	font-size: 12.5px;
 	color: var(--ui-muted);
