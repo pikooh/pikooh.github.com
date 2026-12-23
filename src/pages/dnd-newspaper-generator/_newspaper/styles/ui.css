@@ -180,3 +180,26 @@
 	padding: 0 4px;
 	border-radius: var(--ui-radius);
 }
+
+/* Text for screen readers only (e.g. what a coloured dot means). */
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* An emoji next to a button's text (e.g. 🎲 Randomize). The emoji font reaches higher than the
+   UI font, which would push the text down a little in a shared line. As separate, centred flex
+   items, the text sits exactly where it does in buttons without an emoji. */
+.ui button:has(> .emoji) {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.4em;
+}
+.ui .emoji {
+	line-height: 1;
+}

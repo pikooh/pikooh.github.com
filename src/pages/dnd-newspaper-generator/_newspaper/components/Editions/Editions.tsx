@@ -86,7 +86,7 @@ export function Editions() {
 						Next issue
 					</button>
 					<button type="button" onClick={startNew}>
-						🎲 New edition
+						<span className="emoji" aria-hidden="true">🎲</span> New edition
 					</button>
 				</div>
 				<ul className="editions-list">

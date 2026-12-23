@@ -32,7 +32,17 @@ export function BlockForm({ block, onInsertName }: { block: Block; onInsertName:
 		<>
 			<PaneHeader title={TYPE_LABELS[block.type]} />
 
+			{/* Swap the content first, then the block itself: on one line (phones) Remove comes last. */}
 			<div className="pane-actions">
+				{templates.length > 1 && (
+					<ReplaceActions
+						what={TYPE_LABELS[block.type]}
+						pickerTitle={`Choose ${TYPE_NOUNS[block.type]}`}
+						pickerHint="Replaces the text of the selected block. It keeps its place on the page and its frame, and you can still edit every word afterwards."
+						items={() => blockItems(paper.theme, block.type, block.title)}
+						onReplace={replaceContent}
+					/>
+				)}
 				<button
 					type="button"
 					onClick={() => {
@@ -48,16 +58,6 @@ export function BlockForm({ block, onInsertName }: { block: Block; onInsertName:
 					Remove
 				</button>
 			</div>
-
-			{templates.length > 1 && (
-				<ReplaceActions
-					what={TYPE_LABELS[block.type]}
-					pickerTitle={`Choose ${TYPE_NOUNS[block.type]}`}
-					pickerHint="Replaces the text of the selected block. It keeps its place on the page and its frame, and you can still edit every word afterwards."
-					items={() => blockItems(paper.theme, block.type, block.title)}
-					onReplace={replaceContent}
-				/>
-			)}
 
 			<div className="pane-row">
 				<Segmented

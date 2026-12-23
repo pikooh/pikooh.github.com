@@ -64,7 +64,8 @@ export type Action =
 	| { type: 'removeItem'; id: string; index: number }
 	| { type: 'moveItem'; id: string; index: number; dir: -1 | 1 }
 	| { type: 'setName'; index: number; part: 'key' | 'value'; value: string }
-	| { type: 'addName' }
+	/** Adds a name to the list, empty or with `key` (e.g. one used in the text but missing from the list). */
+	| { type: 'addName'; key?: string }
 	| { type: 'removeName'; index: number };
 
 const MAX_HISTORY = 100;
@@ -261,7 +262,7 @@ export function reducer(h: History, action: Action): History {
 			return edit(h, (p) => void (p.names[action.index] && (p.names[action.index][action.part] = action.value)), false);
 
 		case 'addName':
-			return edit(h, (p) => void p.names.push({ key: '', value: '' }));
+			return edit(h, (p) => void p.names.push({ key: action.key ?? '', value: '' }));
 
 		case 'removeName':
 			return edit(h, (p) => void p.names.splice(action.index, 1));

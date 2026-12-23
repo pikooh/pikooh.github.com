@@ -1,39 +1,18 @@
 import { useRef, useState } from 'react';
 import { exportPages } from '../../App/exportImage';
 import { useEditor, usePaper } from '../../state/EditorContext';
-import { PAGES } from '../../state/model';
-import { findUnfilled } from '../../state/names';
 import { downloadPaper, fileBaseName, readPaperFile } from '../../state/storage';
 import { randomEdition } from '../../state/suggestions';
 import { useToast } from '../Toast/Toast';
 import './Controls.css';
 
-/** Fit status and the main actions, as a row in the Topbar. (Page settings are in the edit pane.) */
+/** The main actions, as a row in the Topbar. (Page settings are in the edit pane; fit and name checks in QualityControl.) */
 export function Controls() {
 	const paper = usePaper();
-	const { dispatch, canUndo, layout, showRandom, startEdition } = useEditor();
+	const { dispatch, canUndo, showRandom, startEdition } = useEditor();
 	const toast = useToast();
 	const fileInput = useRef<HTMLInputElement>(null);
 	const [exporting, setExporting] = useState(false);
-
-	const label = PAGES[paper.pageSize].label;
-	const unfilled = findUnfilled(paper);
-	let status = '';
-	let warn = false;
-	if (layout) {
-		if (layout.shrinkScale < 0.995) {
-			status = `Shrunk to ${Math.round(layout.shrinkScale * 100)}% to fit one ${label} page.`;
-		} else if (layout.pages === 1) {
-			status = `Fits on one ${label} page.`;
-		} else {
-			status = `${layout.pages} ${label} pages. Choose “Shrink to fit” to keep it on one.`;
-			warn = true;
-		}
-	}
-	if (unfilled.length) {
-		status += ` Not filled in: ${unfilled.map((t) => `[${t}]`).join(', ')}.`;
-		warn = true;
-	}
 
 	const openFile = async (file: File | undefined) => {
 		if (!file) return;
@@ -47,10 +26,6 @@ export function Controls() {
 
 	return (
 		<section className="controls" aria-label="Paper actions">
-			<p className={`fit-status${warn ? ' is-warn' : ''}`} role="status">
-				{status}
-			</p>
-
 			<div className="controls-buttons">
 				<button
 					type="button"
@@ -61,7 +36,7 @@ export function Controls() {
 					}}
 					title="A whole new paper for this edition: name, date, style, columns and stories. Print size and your names stay. (You can undo it.)"
 				>
-					🎲 Randomize
+					<span className="emoji" aria-hidden="true">🎲</span> Randomize
 				</button>
 				<button type="button" disabled={!canUndo} onClick={() => dispatch({ type: 'undo' })}>
 					Undo

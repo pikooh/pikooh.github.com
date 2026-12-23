@@ -19,13 +19,15 @@ export function LeadForm({ onInsertName }: { onInsertName: (key: string) => void
 	return (
 		<>
 			<PaneHeader title="Lead story" />
-			<ReplaceActions
-				what="Lead story"
-				pickerTitle="Choose a lead story"
-				pickerHint="Replaces the current lead story. You can still edit every word afterwards."
-				items={() => leadItems(paper.theme, paper.lead)}
-				onReplace={replaceLead}
-			/>
+			<div className="pane-actions">
+				<ReplaceActions
+					what="Lead story"
+					pickerTitle="Choose a lead story"
+					pickerHint="Replaces the current lead story. You can still edit every word afterwards."
+					items={() => leadItems(paper.theme, paper.lead)}
+					onReplace={replaceLead}
+				/>
+			</div>
 
 			<NameChips onInsert={onInsertName} />
 			{LEAD_FIELDS.map((f) => (

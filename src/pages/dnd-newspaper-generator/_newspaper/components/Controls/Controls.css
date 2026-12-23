@@ -1,33 +1,19 @@
-/* Fit status and actions, in a row in the Topbar. */
+/* The main actions, in a row in the Topbar. */
 
+/* The row asks for its full width (max-content). If that doesn't fit next to the title and the
+   edition button, the whole row moves below them (the Topbar wraps) instead of squeezing in. Only
+   when even a row of its own is too narrow (phones) do the buttons wrap among themselves. */
 .controls {
+	flex: 1 0 max-content;
+	max-width: 100%;
 	display: flex;
-	align-items: center;
-	gap: 18px;
-	flex-wrap: wrap;
-	flex: 1;
-	min-width: 0;
-}
-
-.fit-status {
-	flex: 1;
-	min-width: 160px;
-	max-width: 420px;
-	margin: 0;
-	font-style: italic;
-	font-size: 13px;
-	line-height: 1.4;
-	color: var(--ui-ok);
-}
-.fit-status.is-warn {
-	color: var(--ui-warn);
+	justify-content: flex-end;
 }
 
 .controls-buttons {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 4px;
-	margin-left: auto;
 }
 .controls-buttons .primary {
 	padding: 6px 16px;

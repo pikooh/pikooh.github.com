@@ -1,7 +1,7 @@
 /* The stage in the middle of the editor, holding the stack of sheets. */
 
 .stage {
-	padding: 32px 24px 80px;
+	padding: 16px 16px 40px;
 	min-width: 0;
 }
 .sheets {
@@ -14,7 +14,7 @@
 
 @media (max-width: 760px) {
 	.stage {
-		padding: 16px 8px 40px;
+		padding: 8px 8px 24px;
 	}
 }
 

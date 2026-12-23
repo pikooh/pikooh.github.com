@@ -1,0 +1,40 @@
+/* Checks before printing, at the top of the left column. */
+
+.qc-check {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 8px;
+}
+.qc-check p {
+	margin: 0;
+	line-height: 1.4;
+}
+.qc-ok {
+	color: var(--ui-ok);
+}
+.qc-warn {
+	color: var(--ui-warn);
+}
+
+.qc-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+/* A block that ran over: its title, click to select it. */
+.ui .qc-item {
+	max-width: 100%;
+	padding: 4px 10px;
+	font-size: 14px;
+	text-align: left;
+	background: transparent;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.ui .quality-control .chip {
+	font-family: var(--ui-font-display);
+	font-weight: 600;
+	letter-spacing: 0.04em;
+}

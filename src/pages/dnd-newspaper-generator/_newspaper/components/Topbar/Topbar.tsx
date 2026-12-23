@@ -1,6 +1,7 @@
 import { memo, useLayoutEffect, useRef } from 'react';
 import { Controls } from '../Controls/Controls';
 import { Editions } from '../Editions/Editions';
+import { useNeedsAttention } from '../QualityControl/QualityControl';
 import './Topbar.css';
 
 /** Header bar across the top: title, editions, fit status and the main actions. */
@@ -23,12 +24,28 @@ export const Topbar = memo(function Topbar({ libraryOpen, onToggleLibrary }: { l
 
 	return (
 		<header ref={ref} className="topbar ui">
-			<button type="button" className="topbar-library" aria-expanded={libraryOpen} aria-controls="sidebar" onClick={onToggleLibrary}>
-				☰ Library
-			</button>
+			<LibraryToggle open={libraryOpen} onToggle={onToggleLibrary} />
 			<h1 className="topbar-title">Fantasy Newspaper Generator</h1>
 			<Editions />
 			<Controls />
 		</header>
 	);
 });
+
+/**
+ * Opens the left column on smaller screens (where it's a drawer). A dot shows when Quality Control
+ * (in that drawer) has something to say. Its own component, so only this button redraws while you type.
+ */
+function LibraryToggle({ open, onToggle }: { open: boolean; onToggle: () => void }) {
+	const needsAttention = useNeedsAttention();
+	return (
+		<button type="button" className="topbar-library" aria-expanded={open} aria-controls="sidebar" onClick={onToggle}>
+			☰ Library
+			{needsAttention && (
+				<span className="attention-dot" title="Quality Control has something to check">
+					<span className="visually-hidden"> (Quality Control has something to check)</span>
+				</span>
+			)}
+		</button>
+	);
+}

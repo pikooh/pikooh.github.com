@@ -31,12 +31,23 @@
 	color: var(--ui-text);
 }
 
+/* Random, Browse…, Duplicate, Remove: two per row in the side column, all on one row when the pane
+   is full width (phones, see below). `> button`, so buttons inside the Browse… dialog aren't affected. */
 .pane-actions {
 	display: flex;
+	flex-wrap: wrap;
 	gap: 6px;
 }
-.pane-actions button {
-	flex: 1;
+.pane-actions > button {
+	flex: 1 1 calc(50% - 3px);
+	/* A fixed height with the content centred: otherwise the 🎲 (another font) makes its button taller. */
+	height: 34px;
+	padding-block: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	white-space: nowrap;
 }
 .pane-row {
 	display: flex;
@@ -158,6 +169,9 @@
 
 /* Phones: below the paper. */
 @media (max-width: 760px) {
+	.pane-actions > button {
+		flex-basis: 0;
+	}
 	.edit-pane {
 		grid-column: 1 / -1;
 		position: static;

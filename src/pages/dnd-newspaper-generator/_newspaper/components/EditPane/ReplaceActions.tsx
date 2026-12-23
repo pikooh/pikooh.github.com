@@ -5,6 +5,7 @@ import { useToast } from '../Toast/Toast';
 /**
  * "🎲 Random" and "Browse…" for the lead story or a block: swaps in pre-made content.
  * `onReplace(key)` gets a Picker item key, or null for a random one. Says so with an Undo toast.
+ * Just the two buttons: put them in a `.pane-actions` row (together with other buttons, if any).
  */
 export function ReplaceActions({
 	what,
@@ -31,14 +32,12 @@ export function ReplaceActions({
 
 	return (
 		<>
-			<div className="pane-actions">
-				<button type="button" onClick={() => replace(null)} title="Replace with another random one">
-					🎲 Random
-				</button>
-				<button type="button" onClick={() => setBrowsing(true)} title={pickerTitle}>
-					Browse…
-				</button>
-			</div>
+			<button type="button" onClick={() => replace(null)} title="Replace with another random one">
+				<span className="emoji" aria-hidden="true">🎲</span> Random
+			</button>
+			<button type="button" onClick={() => setBrowsing(true)} title={pickerTitle}>
+				Browse…
+			</button>
 			{browsing && <Picker title={pickerTitle} hint={pickerHint} items={items()} onClose={() => setBrowsing(false)} onPick={replace} />}
 		</>
 	);
