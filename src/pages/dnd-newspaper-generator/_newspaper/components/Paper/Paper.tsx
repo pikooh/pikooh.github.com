@@ -11,6 +11,10 @@ const NO_BREAKS: number[][] = [];
 /** Never lay out more pages than this (a runaway block can't make endless pages). */
 const MAX_PAGES = 20;
 
+/** The blocks that don't start on page 1: every block from a column's first break on. */
+const spilledIds = (paper: PaperData, breaks: number[][]) =>
+	paper.columns.flatMap((blocks, c) => (breaks[c]?.length ? blocks.slice(breaks[c][0]).map((b) => b.id) : []));
+
 /** The layout worked out so far, for one version of the paper. */
 interface Flow {
 	/** The paper (and fonts) it was worked out for: anything else means "start again". */
@@ -34,7 +38,7 @@ interface Flow {
  * happen before the browser paints, so there's no flicker.
  */
 export const Paper = memo(function Paper() {
-	const { reportLayout, stageZoom, setStageZoom, selectedId } = useEditor();
+	const { reportLayout, trimRandom, stageZoom, setStageZoom, selectedId } = useEditor();
 	// Render from a deferred copy: typing in the edit pane stays instant, the paper follows when idle.
 	// (While you type, this component runs twice per key: first with the old copy, which redraws
 	// nothing below thanks to the memos, then with the new one.)
@@ -98,6 +102,12 @@ export const Paper = memo(function Paper() {
 		}
 		const last = sheets.length - 1;
 		const next = measureOverflow(sheets[last], last, breaks);
+		// A fresh random paper keeps only what fits on page 1: trim it now, instead of adding a page 2
+		// that would flash up and vanish again. (Only once the fonts are in: measurements before that aren't reliable.)
+		if (next && last === 0 && fontsReady && trimRandom(spilledIds(paper, next))) {
+			setFlow({ ...base, breaks: [], scale: 1, done: true });
+			return;
+		}
 		if (next && sheets.length < MAX_PAGES) setFlow({ ...base, breaks: next, scale: 1, done: false });
 		else setFlow({ ...base, breaks, scale: 1, done: true });
 	});
@@ -109,7 +119,7 @@ export const Paper = memo(function Paper() {
 			paper,
 			pages: pages.length,
 			shrinkScale: scale,
-			spilledIds: paper.columns.flatMap((blocks, c) => (breaks[c]?.length ? blocks.slice(breaks[c][0]).map((b) => b.id) : [])),
+			spilledIds: spilledIds(paper, breaks),
 		});
 		// eslint-disable-next-line react-hooks/exhaustive-deps -- only when a layout pass finishes
 	}, [flow, fontsReady]);

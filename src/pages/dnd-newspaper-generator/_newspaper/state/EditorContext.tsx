@@ -58,6 +58,11 @@ interface Editor {
 	layout: LayoutInfo | null;
 	/** Called by Paper whenever it has finished laying out. */
 	reportLayout: (info: LayoutInfo) => void;
+	/**
+	 * Called by Paper when page 1 of a paper overflows: if it's a fresh random paper (see showRandom),
+	 * removes the blocks that didn't fit and returns true. Otherwise does nothing and returns false.
+	 */
+	trimRandom: (spilledIds: string[]) => boolean;
 	stageZoom: number;
 	setStageZoom: (z: number) => void;
 	dropTarget: DropTarget | null;
@@ -135,15 +140,18 @@ export function EditorProvider({ children }: { children: ReactNode }) {
 		[startEdition],
 	);
 
+	// Paper calls this while it lays out page 1, before anything is painted, so the blocks that get
+	// dropped are never shown on a page 2 (which would appear and vanish again).
+	const trimRandom = useCallback((spilledIds: string[]) => {
+		if (!trimPending.current) return false;
+		trimPending.current = false;
+		dispatch({ type: 'removeBlocks', ids: spilledIds, history: false });
+		return true;
+	}, []);
+
 	const reportLayout = useCallback((info: LayoutInfo) => {
 		if (info.paper !== latest.current.paper) return; // an old layout: the paper has changed since
-		if (trimPending.current) {
-			trimPending.current = false;
-			if (info.paper.overflow === 'pages' && info.spilledIds.length) {
-				dispatch({ type: 'removeBlocks', ids: info.spilledIds, history: false });
-				return; // it will be laid out (and reported) again
-			}
-		}
+		trimPending.current = false; // it fitted (or is shrunk to fit): nothing to trim
 		// Only store it if something changed, so the rest of the editor doesn't redraw for nothing.
 		setLayout((prev) =>
 			prev && prev.pages === info.pages && prev.shrinkScale === info.shrinkScale && prev.spilledIds.join() === info.spilledIds.join()
@@ -167,12 +175,13 @@ export function EditorProvider({ children }: { children: ReactNode }) {
 			focusRequest,
 			layout,
 			reportLayout,
+			trimRandom,
 			stageZoom,
 			setStageZoom,
 			dropTarget,
 			setDropTarget,
 		}),
-		[editionId, openEdition, startEdition, showRandom, undoable, selectedId, select, focusRequest, layout, reportLayout, stageZoom, dropTarget],
+		[editionId, openEdition, startEdition, showRandom, undoable, selectedId, select, focusRequest, layout, reportLayout, trimRandom, stageZoom, dropTarget],
 	);
 
 	return (
