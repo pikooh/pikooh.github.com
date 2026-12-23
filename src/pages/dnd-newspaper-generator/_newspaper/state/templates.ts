@@ -204,6 +204,24 @@ export const BLOCKS: Template[] = [
 	},
 	{
 		type: 'article',
+		kicker: 'Curiosities',
+		title: 'Horse Dispute Settled After Three Years, Two Tails',
+		body: 'A long-running quarrel between a local wizard and a retired fighter ended this week. The pair, who each own a horse, had been unable to tell the animals apart. The wizard’s solution, removing his horse’s tail, held until the fighter’s horse lost its own tail in an unrelated cart accident. Desperate, the two finally consulted a passing barbarian. “You’re a right pair of fools,” he told them. “Anyone can see the black one is three inches taller than the white one.” Both men have declined to comment.',
+	},
+	{
+		type: 'article',
+		kicker: 'City Watch',
+		title: 'Warehouse Raid Nets One Barbarian, No Potatoes',
+		body: 'Three suspects fleeing the City Guard on Tuesday took refuge in an abandoned warehouse by the docks. Captain Walker’s search found three large sacks on the floor. A physical inspection of the first two sacks produced barking and meowing, respectively. Both were recorded as stray animals and left undisturbed. Upon inspection of the third sack, its contents identified themselves as “Potatoes!” A barbarian is now in custody. The dog and the cat remain at large.',
+	},
+	{
+		type: 'article',
+		kicker: 'Nature',
+		title: 'City in Bloom After Druid’s Midnight Sowing',
+		body: 'Residents woke this week to find [TOWN] overgrown with flowers. Poppies line the gutters, roses climb the guildhalls, and wild onions have sprouted between the cobbles of the market square. The blooms are blamed on an unknown druid seen scattering seeds. The local chapter of the Emerald Enclave called it “a gift to the city.” The Carters’ Guild disagrees: deliveries are running days behind, as horses stop at every flowerbed to eat. “I haven’t moved a cart in three hours,” said one driver. “And the horse smells of onions.”',
+	},
+	{
+		type: 'article',
 		kicker: 'Arts & Culture',
 		title: 'Local Bard Banned From Every Tavern in [TOWN]',
 		body: 'Famed lute-player Jasper Silvertongue has been banned from all nineteen taverns in town after his new ballad, “The Mayor’s Secret,” caused three brawls and one resignation. Jasper insists every word is true and has promised a second verse.',
@@ -305,6 +323,11 @@ export const BLOCKS: Template[] = [
 	},
 	{
 		type: 'notice',
+		title: 'From the Gilded Lantern Theatre',
+		body: 'To the young wizards and sorcerers attending our late-night performances with conjured beards and magically deepened voices: we see you. The theatre has installed a ward that detects underage patrons and alerts their parents and their academy at once. We will not say how it works. Please do not test it.',
+	},
+	{
+		type: 'notice',
 		title: 'Position Vacant',
 		body: 'Town Crier wanted. Must have a loud voice, a strong stomach and no relatives. Previous crier departed suddenly.',
 	},
@@ -320,6 +343,12 @@ export const BLOCKS: Template[] = [
 		title: 'Grimble’s Gently Used Gear',
 		body: 'Swords, shields & backpacks at bargain prices! The previous owners won’t be needing them!',
 		footer: 'Behind the Adventurers’ Guild',
+	},
+	{
+		type: 'ad',
+		title: 'Granny’s Loving Childcare',
+		body: 'Gentle old lady offers babysitting. Warm hearth, gingerbread, and plenty of food provided. Children of all sizes welcome.',
+		footer: 'The old hut in the bog. Please do not litter in the woods.',
 	},
 	{
 		type: 'ad',
