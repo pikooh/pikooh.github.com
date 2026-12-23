@@ -94,6 +94,8 @@ export function sheetMetrics(size: PageSize) {
 }
 
 export const BLANK_LEAD: LeadContent = { kicker: '', headline: '', subhead: '', byline: '', body: '' };
+/** The masthead after "Clear page": every text empty (the paper shows hints where they go). */
+export const BLANK_MASTHEAD: Masthead = { name: '', tagline: '', issue: '', date: '', price: '' };
 
 export type FieldKey = 'kicker' | 'title' | 'body' | 'footer';
 interface FieldDef {

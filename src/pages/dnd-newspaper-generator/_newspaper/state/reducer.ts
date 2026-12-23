@@ -3,6 +3,7 @@
 import { current, produce } from 'immer';
 import {
 	BLANK_LEAD,
+	BLANK_MASTHEAD,
 	findBlock,
 	materialize,
 	normalizeBlock,
@@ -180,6 +181,7 @@ export function reducer(h: History, action: Action): History {
 
 		case 'clear':
 			return edit(h, (p) => {
+				p.masthead = { ...BLANK_MASTHEAD };
 				p.lead = { ...BLANK_LEAD };
 				p.columns = p.columns.map(() => []);
 			});

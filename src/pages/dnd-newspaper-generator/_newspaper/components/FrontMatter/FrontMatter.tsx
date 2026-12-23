@@ -47,17 +47,17 @@ export function FrontMatter() {
 			<header className="masthead">
 				<div className="masthead-meta">
 					<span>
-						<Text path="masthead.issue" as="span" className="meta" />
+						<Text path="masthead.issue" as="span" className="meta" hint="Issue" />
 					</span>
 					<span>
-						<Text path="masthead.date" as="span" className="meta" />
+						<Text path="masthead.date" as="span" className="meta" hint="Date" />
 					</span>
 					<span>
-						<Text path="masthead.price" as="span" className="meta" />
+						<Text path="masthead.price" as="span" className="meta" hint="Price" />
 					</span>
 				</div>
 				<Text path="masthead.name" as="h1" className="masthead-name" hint="Name of the paper" />
-				<Text path="masthead.tagline" className="masthead-tagline" />
+				<Text path="masthead.tagline" className="masthead-tagline" hint="Motto" />
 			</header>
 			<section className={selectedId === LEAD ? 'lead is-selected' : 'lead'}>
 				<Text path="lead.kicker" className="lead-kicker" />
