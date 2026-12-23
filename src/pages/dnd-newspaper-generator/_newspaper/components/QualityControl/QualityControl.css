@@ -10,30 +10,15 @@
 	margin: 0;
 	line-height: 1.4;
 }
-.qc-ok {
-	color: var(--ui-ok);
-}
 .qc-warn {
 	color: var(--ui-warn);
 }
 
 .qc-list {
-	align-self: stretch; /* as wide as the card, not as wide as the longest title */
+	align-self: stretch; /* as wide as the card, so the chips wrap inside it */
 	display: flex;
 	flex-wrap: wrap;
 	gap: 6px;
-}
-/* A block that ran over: its title, click to select it. A long title ends in "..." at the card's edge
-   (the full title is in the tooltip). */
-.ui .qc-item {
-	max-width: 100%;
-	padding: 4px 10px;
-	font-size: 14px;
-	text-align: left;
-	background: transparent;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: nowrap;
 }
 .ui .quality-control .chip {
 	font-family: var(--ui-font-display);

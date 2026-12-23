@@ -50,13 +50,12 @@ export function Editions() {
 		const next = nextIssue(paper);
 		startEdition(next);
 		close();
-		toast(`${next.masthead.issue} started as a copy of the last issue. Swap the stories with 🎲 or Browse.`);
+		toast(`${next.masthead.issue}, copied from the last issue.`);
 	};
 
 	const startNew = () => {
 		showRandom(randomPaper(nextIssue(paper)), 'new edition');
 		close();
-		toast('New edition started. The previous one is under "Editions".');
 	};
 
 	const remove = (info: EditionInfo) => {
@@ -70,7 +69,7 @@ export function Editions() {
 
 	return (
 		<>
-			<button ref={button} type="button" className="editions-toggle" popoverTarget={MENU_ID} title="Your editions">
+			<button ref={button} type="button" className="editions-toggle" popoverTarget={MENU_ID}>
 				<span className="editions-toggle-label">Edition</span>
 				<span className="editions-toggle-issue">{paper.masthead.issue || 'Untitled'}</span>
 				<span aria-hidden="true">▾</span>

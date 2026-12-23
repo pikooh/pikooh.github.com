@@ -3,7 +3,7 @@ import { LEAD, useEditor, usePaper } from '../../state/EditorContext';
 import { SHEET_WIDTH, sheetMetrics, type Paper as PaperData } from '../../state/model';
 import { PaperView } from '../../state/PaperView';
 import { Sheet, type Segment } from '../Sheet/Sheet';
-import { fitByShrinking, measureOverflow } from './pagination';
+import { fitByShrinking, measureFill, measureOverflow } from './pagination';
 import './Paper.css';
 
 const NO_BREAKS: number[][] = [];
@@ -11,7 +11,7 @@ const NO_BREAKS: number[][] = [];
 /** Never lay out more pages than this (a runaway block can't make endless pages). */
 const MAX_PAGES = 20;
 
-/** The blocks that don't start on page 1: every block from a column's first break on. */
+/** The blocks that don't fit on page 1: every block from a column's first break on. */
 const spilledIds = (paper: PaperData, breaks: number[][]) =>
 	paper.columns.flatMap((blocks, c) => (breaks[c]?.length ? blocks.slice(breaks[c][0]).map((b) => b.id) : []));
 
@@ -118,8 +118,7 @@ export const Paper = memo(function Paper() {
 		reportLayout({
 			paper,
 			pages: pages.length,
-			shrinkScale: scale,
-			spilledIds: spilledIds(paper, breaks),
+			lastPageFill: measureFill([...sheetsRef.current!.querySelectorAll<HTMLElement>('.sheet')].at(-1)!),
 		});
 		// eslint-disable-next-line react-hooks/exhaustive-deps -- only when a layout pass finishes
 	}, [flow, fontsReady]);

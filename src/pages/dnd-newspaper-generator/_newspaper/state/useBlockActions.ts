@@ -4,7 +4,7 @@ import { TYPE_LABELS, materialize, type Block, type Template } from './model';
 
 /**
  * Adding and removing blocks, the same way everywhere (library click, drag & drop, ✕, Remove button,
- * Delete key): do it, open or close it in the edit pane, and say so with an Undo toast.
+ * Delete key): do it, open or close it in the edit pane, and an Undo toast after removing.
  */
 export function useBlockActions() {
 	const { dispatch, select, selectedId } = useEditor();
@@ -15,7 +15,6 @@ export function useBlockActions() {
 			const block = materialize(template);
 			dispatch({ type: 'addBlock', block, ...where });
 			select(block.id, template.title ? undefined : 'title'); // a blank one: start typing its title
-			toast(`${TYPE_LABELS[block.type]} added.`, { undo: true });
 		},
 		remove(block: Block) {
 			dispatch({ type: 'removeBlocks', ids: [block.id] });

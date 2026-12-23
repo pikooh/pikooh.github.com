@@ -1,5 +1,5 @@
 import { useEditor, usePaper } from '../../state/EditorContext';
-import { PAGES, TYPE_LABELS, findBlock } from '../../state/model';
+import { PAGES } from '../../state/model';
 import { findUnfilled } from '../../state/names';
 import './QualityControl.css';
 
@@ -12,13 +12,17 @@ export function useNeedsAttention(): boolean {
 
 /**
  * Checks before printing: does the paper fit on one page, and is every [NAME] filled in?
- * Each problem comes with a way to fix it (shrink to fit, jump to a block or a name).
+ * Only shown when one of them fails, with a way to fix it (shrink to fit, jump to the name).
  */
 export function QualityControl() {
 	const paper = usePaper();
-	const { dispatch, layout, select } = useEditor();
-	const page = PAGES[paper.pageSize].label;
+	const { dispatch, layout } = useEditor();
 	const unfilled = findUnfilled(paper);
+	const runsOver = layout !== null && layout.pages > 1;
+	if (!runsOver && unfilled.length === 0) return null;
+
+	// How full the last page is, rounded to 5% (a rough figure is all that's needed).
+	const fill = runsOver ? Math.max(5, Math.round(layout.lastPageFill * 20) * 5) : 0;
 
 	// Jumps to the name's value field in the Names panel, adding the name to the list first if needed.
 	const fillIn = (key: string) => {
@@ -27,58 +31,33 @@ export function QualityControl() {
 	};
 
 	return (
-		<section className="panel quality-control" aria-label="Quality control">
-			<h2 className="ornament">Quality Control</h2>
+		<section className="panel quality-control" aria-label="Quality Control">
+			<h2>Quality Control</h2>
 
-			{layout && (
+			{runsOver && (
 				<div className="qc-check">
-					{layout.shrinkScale < 0.995 ? (
-						<p className="qc-ok">
-							Shrunk to {Math.round(layout.shrinkScale * 100)}% to fit one {page} page.
-						</p>
-					) : layout.pages === 1 ? (
-						<p className="qc-ok">Fits on one {page} page.</p>
-					) : (
-						<>
-							<p className="qc-warn">
-								Runs onto {layout.pages} {page} pages. These moved to page 2 or later:
-							</p>
-							<div className="qc-list">
-								{layout.spilledIds.map((id) => {
-									const block = findBlock(paper, id)?.block;
-									if (!block) return null;
-									const name = block.title || `Empty ${TYPE_LABELS[block.type].toLowerCase()}`;
-									return (
-										<button key={id} type="button" className="qc-item" title={`Select "${name}"`} onClick={() => select(id)}>
-											{name}
-										</button>
-									);
-								})}
-							</div>
-							<button type="button" onClick={() => dispatch({ type: 'setSetting', overflow: 'shrink' })}>
-								Shrink to fit one page
-							</button>
-						</>
-					)}
+					<p className="qc-warn">
+						Runs onto {layout.pages} {PAGES[paper.pageSize].label} pages. Page {layout.pages} is{fill < 50 ? ' only' : ''} about{' '}
+						{fill}% full.
+					</p>
+					<button type="button" onClick={() => dispatch({ type: 'setSetting', overflow: 'shrink' })}>
+						Shrink to fit one page
+					</button>
 				</div>
 			)}
 
-			<div className="qc-check">
-				{unfilled.length === 0 ? (
-					<p className="qc-ok">All names are filled in.</p>
-				) : (
-					<>
-						<p className="qc-warn">Used in the text, but not filled in:</p>
-						<div className="qc-list">
-							{unfilled.map((key) => (
-								<button key={key} type="button" className="chip" title={`Fill in [${key}]`} onClick={() => fillIn(key)}>
-									[{key}]
-								</button>
-							))}
-						</div>
-					</>
-				)}
-			</div>
+			{unfilled.length > 0 && (
+				<div className="qc-check">
+					<p className="qc-warn">Used in the text, but not filled in:</p>
+					<div className="qc-list">
+						{unfilled.map((key) => (
+							<button key={key} type="button" className="chip" onClick={() => fillIn(key)}>
+								[{key}]
+							</button>
+						))}
+					</div>
+				</div>
+			)}
 		</section>
 	);
 }

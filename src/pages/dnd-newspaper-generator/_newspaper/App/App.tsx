@@ -167,7 +167,7 @@ function Autosave() {
 			}
 			else if (!warned.current) {
 				warned.current = true;
-				toast(`Browser storage is full (big images?), so changes aren't kept here. Use "Save file".`);
+				toast('Browser storage is full (big images?). Use "Save file" to keep your changes.');
 			}
 		}, 250);
 		return () => clearTimeout(timer);

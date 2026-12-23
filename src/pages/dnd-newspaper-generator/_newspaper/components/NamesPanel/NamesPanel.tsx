@@ -11,9 +11,9 @@ export function NamesPanel() {
 
 	return (
 		<section className="panel names-panel" aria-label="Names" {...session}>
-			<h2 className="ornament">Names</h2>
+			<h2>Names</h2>
 			<p className="muted">
-				Write <code>[TOWN]</code> (or any name below) in any text. Change it here and the whole paper updates.
+				Use <code>[TOWN]</code> in any text, and fill it in here.
 			</p>
 			<div className="names">
 				{paper.names.map((n, i) => (

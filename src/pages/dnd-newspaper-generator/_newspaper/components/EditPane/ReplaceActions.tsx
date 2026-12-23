@@ -32,10 +32,10 @@ export function ReplaceActions({
 
 	return (
 		<>
-			<button type="button" onClick={() => replace(null)} title="Replace with another random one">
+			<button type="button" onClick={() => replace(null)}>
 				<span className="emoji" aria-hidden="true">🎲</span> Random
 			</button>
-			<button type="button" onClick={() => setBrowsing(true)} title={pickerTitle}>
+			<button type="button" onClick={() => setBrowsing(true)}>
 				Browse...
 			</button>
 			{browsing && <Picker title={pickerTitle} hint={pickerHint} items={items()} onClose={() => setBrowsing(false)} onPick={replace} />}

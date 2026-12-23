@@ -31,6 +31,20 @@ export function measureOverflow(sheet: HTMLElement, pageIndex: number, breaks: n
 }
 
 /**
+ * How much of the sheet's column space is used: 0 (empty) to 1 (full). Each column counts down to
+ * its last block, so one short article in one of three columns is only a few percent.
+ */
+export function measureFill(sheet: HTMLElement): number {
+	const area = sheet.querySelector('.columns')!.getBoundingClientRect();
+	const columns = [...sheet.querySelectorAll('.column')];
+	const used = columns.map((col) => {
+		const last = col.querySelector(':scope > .block:last-child');
+		return last ? Math.min(area.height, last.getBoundingClientRect().bottom - area.top) : 0;
+	});
+	return used.reduce((sum, h) => sum + h, 0) / (columns.length * area.height);
+}
+
+/**
  * "Shrink to fit": finds the zoom at which the sheet's content fills exactly one page.
  * The content is laid out wider as it shrinks, so the page width stays filled.
  * Applies the result to the DOM and returns it (Paper then renders the same value).

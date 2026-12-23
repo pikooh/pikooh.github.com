@@ -18,7 +18,7 @@ export function Controls() {
 		if (!file) return;
 		try {
 			startEdition(await readPaperFile(file));
-			toast(`Opened "${file.name}" as a new edition. The previous one is under "Editions".`);
+			toast(`Opened "${file.name}" as a new edition.`);
 		} catch {
 			toast("Couldn't read that file. Is it a newspaper export (.json)?");
 		}
@@ -32,9 +32,8 @@ export function Controls() {
 					className="primary"
 					onClick={() => {
 						showRandom(randomEdition(paper), 'this edition');
-						toast('A whole new paper: name, style and stories.', { undo: true });
+						toast('New paper.', { undo: true });
 					}}
-					title="A whole new paper for this edition: name, date, style, columns and stories. Print size and your names stay. (You can undo it.)"
 				>
 					<span className="emoji" aria-hidden="true">🎲</span> Randomize
 				</button>
@@ -56,12 +55,10 @@ export function Controls() {
 				<button
 					type="button"
 					disabled={exporting}
-					title="Download the paper as images (JPEG, one per page), e.g. for a virtual tabletop or chat"
 					onClick={async () => {
 						setExporting(true);
 						try {
-							const pages = await exportPages(fileBaseName(paper));
-							toast(pages === 1 ? 'Image downloaded.' : `${pages} images downloaded, one per page.`);
+							await exportPages(fileBaseName(paper));
 						} catch {
 							toast("Sorry, the image couldn't be made. Try Print / PDF instead.");
 						} finally {

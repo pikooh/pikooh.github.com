@@ -133,7 +133,7 @@
 	border-radius: 0 var(--ui-radius) var(--ui-radius) 0;
 }
 
-/* Panels: a page of the spellbook, with a centred, ornamented heading. */
+/* Panels: the cards in the side columns. */
 .ui .panel {
 	position: relative;
 	background: var(--ui-panel);
@@ -146,26 +146,11 @@
 }
 .ui .panel h2 {
 	margin: 0;
-	font-size: 14px;
-	text-transform: uppercase;
-	letter-spacing: 0.16em;
+	font-family: var(--ui-font); /* plain, not the display capitals: there are many of these */
+	letter-spacing: 0;
+	font-size: 16px;
+	font-weight: 700;
 	color: var(--ui-text);
-}
-.ui .ornament {
-	display: flex;
-	align-items: center;
-	gap: 10px;
-	text-align: center;
-}
-.ui .ornament::before,
-.ui .ornament::after {
-	content: '';
-	flex: 1;
-	height: 1px;
-	background: linear-gradient(90deg, transparent, var(--ui-border));
-}
-.ui .ornament::after {
-	background: linear-gradient(90deg, var(--ui-border), transparent);
 }
 
 .ui .muted {

@@ -16,9 +16,8 @@ interface LayoutInfo {
 	/** The paper that was measured. */
 	paper: Paper;
 	pages: number;
-	shrinkScale: number;
-	/** Blocks that ended up on page 2 or later. */
-	spilledIds: string[];
+	/** How far down the last page the content reaches: 0 (empty) to 1 (full). */
+	lastPageFill: number;
 }
 
 /** Where a dragged block would land. `index` counts in the logical column, before removing the dragged block. */
@@ -154,7 +153,7 @@ export function EditorProvider({ children }: { children: ReactNode }) {
 		trimPending.current = false; // it fitted (or is shrunk to fit): nothing to trim
 		// Only store it if something changed, so the rest of the editor doesn't redraw for nothing.
 		setLayout((prev) =>
-			prev && prev.pages === info.pages && prev.shrinkScale === info.shrinkScale && prev.spilledIds.join() === info.spilledIds.join()
+			prev && prev.pages === info.pages && prev.lastPageFill === info.lastPageFill
 				? prev
 				: info,
 		);

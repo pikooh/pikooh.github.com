@@ -22,12 +22,13 @@
 	font-size: 22px;
 	font-weight: 700;
 }
-/* Section headings (Layout, Masthead): the lines on both sides come from .ornament in ui.css. */
-.edit-pane h3 {
+/* Section headings (Layout, Masthead). `.ui` so this wins over the display font in ui.css. */
+.edit-pane.ui h3 {
 	margin: 10px 0 0;
-	font-size: 13px;
-	text-transform: uppercase;
-	letter-spacing: 0.16em;
+	font-family: var(--ui-font); /* plain, like the side column's headings (ui.css) */
+	letter-spacing: 0;
+	font-size: 16px;
+	font-weight: 700;
 	color: var(--ui-text);
 }
 

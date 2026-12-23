@@ -27,12 +27,11 @@ export function PaperForm({ onInsertName }: { onInsertName: (key: string) => voi
 	return (
 		<>
 			<PaneHeader title="The paper" closable={false} />
-			<p className="muted">Click the lead story or any block on the paper to edit it here.</p>
 
-			<h3 className="ornament">Layout</h3>
+			<h3>Layout</h3>
 			<PaperSettings />
 
-			<h3 className="ornament">Masthead</h3>
+			<h3>Masthead</h3>
 			<NameChips onInsert={onInsertName} />
 			{MASTHEAD_FIELDS.map((f) => (
 				<Field key={f.key} path={`masthead.${f.key}`} label={f.label} value={paper.masthead[f.key]} action={dice[f.key]} />

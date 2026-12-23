@@ -19,14 +19,12 @@ function DraggableTemplate({
 	id,
 	template,
 	className,
-	title,
 	onAdd,
 	children,
 }: {
 	id: string;
 	template: Template;
 	className: string;
-	title: string;
 	onAdd: (template: Template) => void;
 	children: ReactNode;
 }) {
@@ -36,7 +34,6 @@ function DraggableTemplate({
 			ref={setNodeRef}
 			type="button"
 			className={`${className}${isDragging ? ' is-dragging' : ''}`}
-			title={title}
 			{...attributes}
 			{...listeners}
 			onClick={() => onAdd(template)}
@@ -53,13 +50,12 @@ export function Library() {
 
 	return (
 		<section className="panel library" aria-label="Library">
-			<h2 className="ornament">Library</h2>
-			<p className="muted">Drag onto the page, or click to add.</p>
+			<h2>Library</h2>
 
 			<div className="library-chips">
 				<span className="library-chips-label">Blank</span>
 				{BLOCK_TYPES.map((t) => (
-					<DraggableTemplate key={t} id={`blank:${t}`} template={BLANKS[t]} onAdd={add} className="chip blank" title={`Drag or click to add an empty ${TYPE_LABELS[t].toLowerCase()}`}>
+					<DraggableTemplate key={t} id={`blank:${t}`} template={BLANKS[t]} onAdd={add} className="chip blank">
 						{TYPE_LABELS[t]}
 					</DraggableTemplate>
 				))}
@@ -76,7 +72,7 @@ export function Library() {
 			<div className="library-cards">
 				{BLOCKS.map((tpl, i) =>
 					filter === 'all' || filter === tpl.type ? (
-						<DraggableTemplate key={i} id={`tpl:${i}`} template={tpl} onAdd={add} className="card" title="Drag onto the page, or click to add">
+						<DraggableTemplate key={i} id={`tpl:${i}`} template={tpl} onAdd={add} className="card">
 							<span className="card-type">{TYPE_LABELS[tpl.type]}</span>
 							<strong>{tpl.title}</strong>
 							<span className="card-snippet">{snippet(tpl.body ?? tpl.items?.map((it) => it.label).join(' · '))}</span>

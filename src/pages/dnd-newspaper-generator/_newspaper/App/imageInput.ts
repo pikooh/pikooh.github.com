@@ -65,16 +65,14 @@ export function useImageInput() {
 				latest.current.toast("That file couldn't be read as an image.");
 				return;
 			}
-			const { dispatch, select, toast } = latest.current;
+			const { dispatch, select } = latest.current;
 			if ('blockId' in where) {
 				dispatch({ type: 'setImage', id: where.blockId, image });
 				select(where.blockId);
-				toast('Image placed.', { undo: true });
 			} else {
 				const block = materialize({ ...BLANKS.image, image });
 				dispatch({ type: 'addBlock', block, col: where.col, index: where.index });
 				select(block.id);
-				toast('Image added.', { undo: true });
 			}
 		};
 

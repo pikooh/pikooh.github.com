@@ -4,7 +4,6 @@ import { pickOther } from '../../state/random';
 import { useBlockActions } from '../../state/useBlockActions';
 import { ImagePicker } from '../ImagePicker/ImagePicker';
 import { blockItems } from '../Picker/items';
-import { useToast } from '../Toast/Toast';
 import { Field } from './Field';
 import { ItemRows } from './ItemRows';
 import { NameChips } from './NameChips';
@@ -17,7 +16,6 @@ export function BlockForm({ block, onInsertName }: { block: Block; onInsertName:
 	const paper = usePaper();
 	const { dispatch, select } = useEditor();
 	const { remove } = useBlockActions();
-	const toast = useToast();
 	const nudge = (dir: 'up' | 'down' | 'left' | 'right') => dispatch({ type: 'nudgeBlock', id: block.id, dir });
 	const { col, index } = findBlock(paper, block.id)!;
 
@@ -49,7 +47,6 @@ export function BlockForm({ block, onInsertName }: { block: Block; onInsertName:
 						const newId = uid();
 						dispatch({ type: 'duplicateBlock', id: block.id, newId });
 						select(newId);
-						toast('Duplicated. You are now editing the copy.', { undo: true });
 					}}
 				>
 					Duplicate

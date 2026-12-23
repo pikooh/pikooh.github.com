@@ -65,7 +65,7 @@ export function HowTo() {
 								Add an <strong>Image</strong> block, then drop a picture on it or paste one with <kbd>{pasteShortcut}</kbd>. It never leaves your device and isn't uploaded anywhere.
 							</li>
 							<li>
-								<strong>Quality Control</strong> (top left) tells you when the paper runs slightly over or a name isn't filled in.
+								<strong>Quality Control</strong> (appears on the top left, if something's off) tells you when the paper runs slightly over or a name isn't filled in.
 							</li>
 							<li>
 								Add <strong>empty spaces</strong> between stories so you can glue your own physical things into them or write something by hand. Maybe invisible ink, only revealed by the warmth of a candle? A wax seal? Who knows, you're the DM!
