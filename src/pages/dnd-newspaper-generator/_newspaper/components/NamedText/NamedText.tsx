@@ -25,7 +25,7 @@ export function NamedText({ text, as: Tag = 'span', className, field, dropCap }:
 		) : part.value ? (
 			part.value
 		) : (
-			<span key={i} className="unfilled" title={`[${part.token}] is not set. Fill it in under “Names”.`}>
+			<span key={i} className="unfilled" title={`[${part.token}] is not set. Fill it in under "Names".`}>
 				[{part.token}]
 			</span>
 		),

@@ -49,7 +49,7 @@ export function QualityControl() {
 									if (!block) return null;
 									const name = block.title || `Empty ${TYPE_LABELS[block.type].toLowerCase()}`;
 									return (
-										<button key={id} type="button" className="qc-item" title={`Select “${name}”`} onClick={() => select(id)}>
+										<button key={id} type="button" className="qc-item" title={`Select "${name}"`} onClick={() => select(id)}>
 											{name}
 										</button>
 									);

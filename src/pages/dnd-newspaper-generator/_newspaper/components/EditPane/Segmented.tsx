@@ -1,5 +1,5 @@
 /**
- * A labelled row of buttons where one is pressed (Style, Columns, Frame, Print as…).
+ * A labelled row of buttons where one is pressed (Style, Columns, Frame, Print as...).
  * `inline` puts the label on the left (paper settings); otherwise it's above, like a text field.
  * Options are [value, button text, hover hint?].
  */

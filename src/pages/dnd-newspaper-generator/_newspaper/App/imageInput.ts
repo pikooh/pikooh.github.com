@@ -62,7 +62,7 @@ export function useImageInput() {
 			try {
 				image = await readImageFile(file);
 			} catch {
-				latest.current.toast('That file couldn’t be read as an image.');
+				latest.current.toast("That file couldn't be read as an image.");
 				return;
 			}
 			const { dispatch, select, toast } = latest.current;

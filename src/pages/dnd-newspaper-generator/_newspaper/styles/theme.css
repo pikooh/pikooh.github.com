@@ -2,7 +2,7 @@
    NEWSPAPER STYLES ("classic" is the default)
    The paper's colours, fonts and initials come from these variables.
    The other styles live in themes/: each sets its own values for them
-   in a `.paper[data-theme='…']` block, then adds its own decoration
+   in a `.paper[data-theme='...']` block, then adds its own decoration
    (ornaments, rules, sizes, crooked headlines) with plain CSS rules.
    Styles are listed in THEMES in state/model.ts; fonts are in
    astro.config.mjs and index.astro.

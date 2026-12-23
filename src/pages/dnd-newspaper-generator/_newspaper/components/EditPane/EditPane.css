@@ -31,8 +31,8 @@
 	color: var(--ui-text);
 }
 
-/* Random, Browse…, Duplicate, Remove: two per row in the side column, all on one row when the pane
-   is full width (phones, see below). `> button`, so buttons inside the Browse… dialog aren't affected. */
+/* Random, Browse, Duplicate, Remove: two per row in the side column, all on one row when the pane
+   is full width (phones, see below). `> button`, so buttons inside the Browse dialog aren't affected. */
 .pane-actions {
 	display: flex;
 	flex-wrap: wrap;

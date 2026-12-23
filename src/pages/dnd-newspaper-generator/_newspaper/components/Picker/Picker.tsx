@@ -88,7 +88,7 @@ export function Picker({ title, hint, items, onPick, onClose }: PickerProps) {
 							</button>
 						))}
 					</PaperView>
-					{shown.length === 0 && <p className="muted picker-empty">Nothing matches “{query}”.</p>}
+					{shown.length === 0 && <p className="muted picker-empty">Nothing matches "{query}".</p>}
 				</div>
 			</div>
 		</dialog>,

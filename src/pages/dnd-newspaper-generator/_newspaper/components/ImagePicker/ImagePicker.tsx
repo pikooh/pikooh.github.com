@@ -23,7 +23,7 @@ export function ImagePicker({ block }: { block: Block }) {
 		try {
 			dispatch({ type: 'setImage', id: block.id, image: await readImageFile(file) });
 		} catch {
-			toast('That file couldn’t be read as an image.');
+			toast("That file couldn't be read as an image.");
 		}
 	};
 
@@ -56,12 +56,12 @@ export function ImagePicker({ block }: { block: Block }) {
 						<p>
 							Drop an image here, or paste one with <kbd>{pasteShortcut}</kbd>.
 							<br />
-							It’s kept in this browser and in saved files, never uploaded.
+							It's kept in this browser and in saved files, never uploaded.
 						</p>
 					)}
 					<div className="image-picker-actions">
 						<button type="button" className={block.image ? undefined : 'primary'} onClick={() => fileInput.current?.click()}>
-							{block.image ? 'Replace…' : 'Upload image…'}
+							{block.image ? 'Replace...' : 'Upload image...'}
 						</button>
 						{block.image && (
 							<button type="button" className="danger" onClick={() => dispatch({ type: 'setImage', id: block.id, image: null })}>

@@ -18,9 +18,9 @@ export function Controls() {
 		if (!file) return;
 		try {
 			startEdition(await readPaperFile(file));
-			toast(`Opened “${file.name}” as a new edition. The previous one is under “Editions”.`);
+			toast(`Opened "${file.name}" as a new edition. The previous one is under "Editions".`);
 		} catch {
-			toast('Couldn’t read that file. Is it a newspaper export (.json)?');
+			toast("Couldn't read that file. Is it a newspaper export (.json)?");
 		}
 	};
 
@@ -63,13 +63,13 @@ export function Controls() {
 							const pages = await exportPages(fileBaseName(paper));
 							toast(pages === 1 ? 'Image downloaded.' : `${pages} images downloaded, one per page.`);
 						} catch {
-							toast('Sorry, the image couldn’t be made. Try Print / PDF instead.');
+							toast("Sorry, the image couldn't be made. Try Print / PDF instead.");
 						} finally {
 							setExporting(false);
 						}
 					}}
 				>
-					{exporting ? 'Rendering…' : 'Export image'}
+					{exporting ? 'Rendering...' : 'Export image'}
 				</button>
 				<button type="button" onClick={() => downloadPaper(paper)}>
 					Save file

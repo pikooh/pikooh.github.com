@@ -105,14 +105,14 @@ export const BLANKS: Record<BlockType, Template> = {
 	},
 	wanted: { type: 'wanted', kicker: 'WANTED', title: '', body: '', footer: 'Reward: ' },
 	image: { type: 'image', title: '', footer: '', tone: 'greyscale' },
-	// Left blank for the DM: handwriting, invisible ink, a glued-in map…
+	// Left blank for the DM: handwriting, invisible ink, a glued-in map...
 	space: { type: 'space', title: '', height: 200 },
 };
 
 export const MASTHEAD_DEFAULT = {
 	name: 'The Daily Grimoire',
-	tagline: 'All the News That’s Fit to Scry',
-	issue: 'Vol. CCXIV — No. 17',
+	tagline: "All the News That's Fit to Scry",
+	issue: 'Vol. CCXIV - No. 17',
 	date: 'Fireday, the 3rd of Harvestmoon',
 	price: 'Two Coppers',
 };
@@ -123,56 +123,56 @@ export const LEADS: LeadContent[] = [
 		headline: 'Dragon Sighted Over [TOWN]',
 		subhead: 'Farmers report scorched barns and missing sheep; Mayor urges calm, purchases fireproof hat',
 		byline: 'By Pell Quickquill, Staff Scribe',
-		body: 'Residents of the eastern farmsteads awoke yesterday to a sky darkened by enormous wings. Witnesses describe a beast “the size of the temple, and twice as angry,” circling the hills three times before vanishing into the clouds toward the old mountain pass.\n\nBy morning, eleven sheep, two barns and one prize-winning hay bale had been lost. The Town Watch has doubled its patrols, though Captain Ostrava admitted that “doubling zero dragon-fighters is still zero dragon-fighters.”\n\nOld Mother Hennet, who claims to remember the last dragon, insists the creature was “looking for something it lost.” When asked what, she would only say: “Ask the Baron what his grandfather dug up.”',
+		body: 'Residents of the eastern farmsteads awoke yesterday to a sky darkened by enormous wings. Witnesses describe a beast "the size of the temple, and twice as angry," circling the hills three times before vanishing into the clouds toward the old mountain pass.\n\nBy morning, eleven sheep, two barns and one prize-winning hay bale had been lost. The Town Watch has doubled its patrols, though Captain Ostrava admitted that "doubling zero dragon-fighters is still zero dragon-fighters."\n\nOld Mother Hennet, who claims to remember the last dragon, insists the creature was "looking for something it lost." When asked what, she would only say: "Ask the Baron what his grandfather dug up."',
 	},
 	{
 		kicker: 'Scandal at the Palace',
 		headline: 'Royal Crown Stolen From Sealed Vault',
 		subhead: 'Guards swear no one entered; the only clue a single black feather',
 		byline: 'By our Court Correspondent',
-		body: 'The Crown of Seven Stars, heirloom of the ruling house for nine generations, has vanished from the royal vault. The vault’s three locks, two wards and one extremely bored ogre were all found intact.\n\nInvestigators recovered a single black feather from the velvet cushion where the crown once rested. Royal ornithologists say it belongs to no bird they recognise.\n\nThe Chancellor has offered a generous reward for its return, “no questions asked, at least not immediately.” The coronation of the young prince is scheduled for the end of the month.',
+		body: `The Crown of Seven Stars, heirloom of the ruling house for nine generations, has vanished from the royal vault. The vault's three locks, two wards and one extremely bored ogre were all found intact.\n\nInvestigators recovered a single black feather from the velvet cushion where the crown once rested. Royal ornithologists say it belongs to no bird they recognise.\n\nThe Chancellor has offered a generous reward for its return, "no questions asked, at least not immediately." The coronation of the young prince is scheduled for the end of the month.`,
 	},
 	{
 		kicker: 'Deep Trouble',
 		headline: 'Mine Collapse Reveals Ancient Door',
-		subhead: 'Dwarven engineers refuse to open it: “Something knocked back,” says foreman',
+		subhead: 'Dwarven engineers refuse to open it: "Something knocked back," says foreman',
 		byline: 'By Durgin Ashbeard, Mining Desk',
-		body: 'A cave-in at the Glimmerdeep silver mine has exposed a massive stone door carved with symbols no living scholar can read. Miners report the door is warm to the touch and hums faintly at night.\n\nForeman Bruna Hammerhand has halted all work. “We knocked once, polite-like,” she told this paper. “Something knocked back. Three times. Then it scratched.”\n\nThe Academy of Lore has dispatched a scholar to investigate, while the mine’s owners are reportedly seeking “brave, expendable persons” to accompany the expedition.',
+		body: `A cave-in at the Glimmerdeep silver mine has exposed a massive stone door carved with symbols no living scholar can read. Miners report the door is warm to the touch and hums faintly at night.\n\nForeman Bruna Hammerhand has halted all work. "We knocked once, polite-like," she told this paper. "Something knocked back. Three times. Then it scratched."\n\nThe Academy of Lore has dispatched a scholar to investigate, while the mine's owners are reportedly seeking "brave, expendable persons" to accompany the expedition.`,
 	},
 	{
 		kicker: 'Election Crisis',
 		headline: 'Mayor Vanishes on Eve of Election',
 		subhead: 'Office found locked from the inside; desk covered in sand from a desert hundreds of miles away',
 		byline: 'By Pell Quickquill, Staff Scribe',
-		body: 'Mayor Edrik Fallowmere was last seen entering his office at dusk on Moonday, carrying what clerks describe as “a small, very heavy box.” By morning, the door was still locked from the inside, the windows barred, and the mayor gone.\n\nHis desk was covered in fine red sand. The Wizards’ Guild confirms the sand is from the Burning Wastes.\n\nThe election will proceed as planned. The mayor’s only rival, merchant prince Varro Quill, has expressed “deep concern” and has scheduled a victory celebration.',
+		body: `Mayor Edrik Fallowmere was last seen entering his office at dusk on Moonday, carrying what clerks describe as "a small, very heavy box." By morning, the door was still locked from the inside, the windows barred, and the mayor gone.\n\nHis desk was covered in fine red sand. The Wizards' Guild confirms the sand is from the Burning Wastes.\n\nThe election will proceed as planned. The mayor's only rival, merchant prince Varro Quill, has expressed "deep concern" and has scheduled a victory celebration.`,
 	},
 	{
 		kicker: 'Amphibian Alarm',
 		headline: 'Plague of Frogs Strikes Market Square',
-		subhead: 'Wizards’ Guild denies involvement “for the third time this month”',
+		subhead: `Wizards' Guild denies involvement "for the third time this month"`,
 		byline: 'By Marisol Venn, City Desk',
-		body: 'Shortly after the noon bell, an estimated four thousand frogs fell from a cloudless sky onto the market square of [TOWN]. Several stalls were overturned and one fishmonger is reported to be “deeply confused about his inventory.”\n\nThe Wizards’ Guild issued a statement within the hour denying all responsibility. Curiously, many of the frogs appear to wear tiny silver rings, each engraved with a single letter.\n\nCitizens are asked to bring any rings to the Town Hall, where a clerk is attempting to spell out the message.',
+		body: `Shortly after the noon bell, an estimated four thousand frogs fell from a cloudless sky onto the market square of [TOWN]. Several stalls were overturned and one fishmonger is reported to be "deeply confused about his inventory."\n\nThe Wizards' Guild issued a statement within the hour denying all responsibility. Curiously, many of the frogs appear to wear tiny silver rings, each engraved with a single letter.\n\nCitizens are asked to bring any rings to the Town Hall, where a clerk is attempting to spell out the message.`,
 	},
 	{
 		kicker: 'Glory Awaits',
 		headline: 'Grand Tourney Announced: 1,000 Gold to the Victor',
-		subhead: 'Champions from across the realm expected; organisers “mostly sure” the arena is safe',
+		subhead: 'Champions from across the realm expected; organisers "mostly sure" the arena is safe',
 		byline: 'By Sir Reginald Pumm (ret.), Sports',
-		body: 'The Duke has announced a Grand Tourney to be held at the end of the month, with contests of arms, archery, riddles and “one surprise event which we cannot legally describe in print.”\n\nThe grand prize is one thousand gold crowns and a seat at the Duke’s table. Entry is open to all, regardless of birth, species or number of heads.\n\nThis paper notes that the last three tourney champions have all left town shortly after their victory, and none have written home.',
+		body: `The Duke has announced a Grand Tourney to be held at the end of the month, with contests of arms, archery, riddles and "one surprise event which we cannot legally describe in print."\n\nThe grand prize is one thousand gold crowns and a seat at the Duke's table. Entry is open to all, regardless of birth, species or number of heads.\n\nThis paper notes that the last three tourney champions have all left town shortly after their victory, and none have written home.`,
 	},
 	{
 		kicker: 'Mystery on the Coast',
 		headline: 'Strange Lights in the Old Lighthouse',
 		subhead: 'Abandoned for forty years, the tower now shines green every night at midnight',
 		byline: 'By Tomas Wavecrest, Harbour Desk',
-		body: 'Fishermen of [TOWN] report that the long-abandoned lighthouse on Gull Rock has begun to shine again, with a sickly green light that sweeps not the sea but the town itself.\n\nThree ships have run aground in the past week, their captains claiming they were “following the light home.” None remember the voyage.\n\nThe harbourmaster has forbidden all boats from approaching the rock. Several have approached anyway.',
+		body: 'Fishermen of [TOWN] report that the long-abandoned lighthouse on Gull Rock has begun to shine again, with a sickly green light that sweeps not the sea but the town itself.\n\nThree ships have run aground in the past week, their captains claiming they were "following the light home." None remember the voyage.\n\nThe harbourmaster has forbidden all boats from approaching the rock. Several have approached anyway.',
 	},
 	{
 		kicker: 'Rumours of War',
 		headline: 'Border Fort Falls Silent',
 		subhead: 'No word from the garrison at Greywatch in nine days; relief column departs at dawn',
 		byline: 'By our Military Correspondent',
-		body: 'The fortress of Greywatch, guardian of the northern pass, has sent no messenger, no raven and no signal fire in over a week. A patrol sent to investigate has also failed to return.\n\nThe Lord Marshal assures the public that there is “no cause for alarm” and that the silence is “almost certainly the weather.” The weather has been fine.\n\nThe relief column is seeking volunteers with experience in “unusual situations.” Pay is double the usual rate. Inquire at the barracks.',
+		body: 'The fortress of Greywatch, guardian of the northern pass, has sent no messenger, no raven and no signal fire in over a week. A patrol sent to investigate has also failed to return.\n\nThe Lord Marshal assures the public that there is "no cause for alarm" and that the silence is "almost certainly the weather." The weather has been fine.\n\nThe relief column is seeking volunteers with experience in "unusual situations." Pay is double the usual rate. Inquire at the barracks.',
 	},
 ];
 
@@ -181,79 +181,79 @@ export const BLOCKS: Template[] = [
 	{
 		type: 'article',
 		kicker: 'Crime',
-		title: 'Bakery Fire Ruled “Suspicious”',
-		body: 'The Golden Crust bakery burned to the ground on Tuesday night. Investigators found the ovens cold and the doors chained shut — from the outside. Owner Hilda Brannock was not harmed, but refuses to say who she owed money to.',
+		title: 'Bakery Fire Ruled "Suspicious"',
+		body: 'The Golden Crust bakery burned to the ground on Tuesday night. Investigators found the ovens cold and the doors chained shut - from the outside. Owner Hilda Brannock was not harmed, but refuses to say who she owed money to.',
 	},
 	{
 		type: 'article',
 		kicker: 'Taverns',
 		title: 'Trollskull Manor to Reopen',
-		body: 'The long-derelict tavern in Trollskull Alley will open its doors again under new management, promising affordable ale and cured meats. The owner of nearby Frewn’s Brews reluctantly agreed that competition is good for the customers. “I wish them all the luck they deserve,” he added, before closing his shutters rather firmly',
+		body: `The long-derelict tavern in Trollskull Alley will open its doors again under new management, promising affordable ale and cured meats. The owner of nearby Frewn's Brews reluctantly agreed that competition is good for the customers. "I wish them all the luck they deserve," he added, before closing his shutters rather firmly`,
 	},
 	{
 		type: 'article',
 		kicker: 'Pets',
 		title: 'Missing Cat Found, Has Too Many Legs',
-		body: 'Little Tibbles, lost for a week, has returned home to the Pemberton family. The family reports that Tibbles now has six legs, flickers when looked at directly, and appears to be in two places at once. “We love him all the same,” said young Agatha Pemberton.',
+		body: 'Little Tibbles, lost for a week, has returned home to the Pemberton family. The family reports that Tibbles now has six legs, flickers when looked at directly, and appears to be in two places at once. "We love him all the same," said young Agatha Pemberton.',
 	},
 	{
 		type: 'article',
 		kicker: 'Public Warning',
-		title: 'Alchemists’ Guild Recalls Healing Potions',
-		body: 'The Guild of Alchemists has recalled all red potions sold since the first of the month after several customers were briefly transformed into newts. A guild spokesman blamed “a supplier issue” and declined to name the supplier.',
+		title: "Alchemists' Guild Recalls Healing Potions",
+		body: 'The Guild of Alchemists has recalled all red potions sold since the first of the month after several customers were briefly transformed into newts. A guild spokesman blamed "a supplier issue" and declined to name the supplier.',
 	},
 	{
 		type: 'article',
 		kicker: 'Curiosities',
 		title: 'Horse Dispute Settled After Three Years, Two Tails',
-		body: 'A long-running quarrel between a local wizard and a retired fighter ended this week. The pair, who each own a horse, had been unable to tell the animals apart. The wizard’s solution, removing his horse’s tail, held until the fighter’s horse lost its own tail in an unrelated cart accident. Desperate, the two finally consulted a passing barbarian. “You’re a right pair of fools,” he told them. “Anyone can see the black one is three inches taller than the white one.” Both men have declined to comment.',
+		body: `A long-running quarrel between a local wizard and a retired fighter ended this week. The pair, who each own a horse, had been unable to tell the animals apart. The wizard's solution, removing his horse's tail, held until the fighter's horse lost its own tail in an unrelated cart accident. Desperate, the two finally consulted a passing barbarian. "You're a right pair of fools," he told them. "Anyone can see the black one is three inches taller than the white one." Both men have declined to comment.`,
 	},
 	{
 		type: 'article',
 		kicker: 'City Watch',
 		title: 'Warehouse Raid Nets One Barbarian, No Potatoes',
-		body: 'Three suspects fleeing the City Guard on Tuesday took refuge in an abandoned warehouse by the docks. Captain Walker’s search found three large sacks on the floor. A physical inspection of the first two sacks produced barking and meowing, respectively. Both were recorded as stray animals and left undisturbed. Upon inspection of the third sack, its contents identified themselves as “Potatoes!” A barbarian is now in custody. The dog and the cat remain at large.',
+		body: `Three suspects fleeing the City Guard on Tuesday took refuge in an abandoned warehouse by the docks. Captain Walker's search found three large sacks on the floor. A physical inspection of the first two sacks produced barking and meowing, respectively. Both were recorded as stray animals and left undisturbed. Upon inspection of the third sack, its contents identified themselves as "Potatoes!" A barbarian is now in custody. The dog and the cat remain at large.`,
 	},
 	{
 		type: 'article',
 		kicker: 'Nature',
-		title: 'City in Bloom After Druid’s Midnight Sowing',
-		body: 'Residents woke this week to find [TOWN] overgrown with flowers. Poppies line the gutters, roses climb the guildhalls, and wild onions have sprouted between the cobbles of the market square. The blooms are blamed on an unknown druid seen scattering seeds. The local chapter of the Emerald Enclave called it “a gift to the city.” The Carters’ Guild disagrees: deliveries are running days behind, as horses stop at every flowerbed to eat. “I haven’t moved a cart in three hours,” said one driver. “And the horse smells of onions.”',
+		title: "City in Bloom After Druid's Midnight Sowing",
+		body: `Residents woke this week to find [TOWN] overgrown with flowers. Poppies line the gutters, roses climb the guildhalls, and wild onions have sprouted between the cobbles of the market square. The blooms are blamed on an unknown druid seen scattering seeds. The local chapter of the Emerald Enclave called it "a gift to the city." The Carters' Guild disagrees: deliveries are running days behind, as horses stop at every flowerbed to eat. "I haven't moved a cart in three hours," said one driver. "And the horse smells of onions."`,
 	},
 	{
 		type: 'article',
 		kicker: 'Arts & Culture',
 		title: 'Local Bard Banned From Every Tavern in [TOWN]',
-		body: 'Famed lute-player Jasper Silvertongue has been banned from all nineteen taverns in town after his new ballad, “The Mayor’s Secret,” caused three brawls and one resignation. Jasper insists every word is true and has promised a second verse.',
+		body: `Famed lute-player Jasper Silvertongue has been banned from all nineteen taverns in town after his new ballad, "The Mayor's Secret," caused three brawls and one resignation. Jasper insists every word is true and has promised a second verse.`,
 	},
 	{
 		type: 'article',
 		kicker: 'Labour',
-		title: 'Sewer Workers Strike Over “Unreasonable Number of Oozes”',
-		body: 'Members of the Honourable Guild of Sewermen have laid down their shovels, citing a sharp rise in oozes, rat swarms and “a voice in the dark that knows our names.” The city council calls the demands excessive. The smell is getting worse.',
+		title: 'Sewer Workers Strike Over "Unreasonable Number of Oozes"',
+		body: 'Members of the Honourable Guild of Sewermen have laid down their shovels, citing a sharp rise in oozes, rat swarms and "a voice in the dark that knows our names." The city council calls the demands excessive. The smell is getting worse.',
 	},
 	{
 		type: 'article',
 		kicker: 'Mystery',
 		title: 'Graveyard Reports Unusual Vacancy',
-		body: 'The groundskeeper of Saint Aldric’s cemetery found six graves empty on Wednesday morning. The coffins were opened from the inside. The Temple of the Dawn has offered to bless the cemetery “at a modest fee.”',
+		body: `The groundskeeper of Saint Aldric's cemetery found six graves empty on Wednesday morning. The coffins were opened from the inside. The Temple of the Dawn has offered to bless the cemetery "at a modest fee."`,
 	},
 	{
 		type: 'article',
 		kicker: 'Trade',
 		title: 'Merchant Caravan Overdue From the East',
-		body: 'The spice caravan of the Tessaly Trading Company is now twelve days overdue. Prices for pepper and saffron have tripled. The company is offering a handsome sum to anyone willing to ride east and discover the caravan’s fate.',
+		body: "The spice caravan of the Tessaly Trading Company is now twelve days overdue. Prices for pepper and saffron have tripled. The company is offering a handsome sum to anyone willing to ride east and discover the caravan's fate.",
 	},
 	{
 		type: 'article',
 		kicker: 'Politics',
 		title: 'Council Debates Tax on Adventuring Parties',
-		body: 'A proposed “Hero Levy” would charge adventurers one silver per head per dungeon entered, plus a tithe on all loot. Councillor Morwen argued that “these people break things.” Several adventurers in the gallery broke things in protest.',
+		body: 'A proposed "Hero Levy" would charge adventurers one silver per head per dungeon entered, plus a tithe on all loot. Councillor Morwen argued that "these people break things." Several adventurers in the gallery broke things in protest.',
 	},
 	{
 		type: 'article',
 		kicker: 'Curiosities',
-		title: 'Wizard’s Tower Moves Three Feet to the Left',
+		title: "Wizard's Tower Moves Three Feet to the Left",
 		body: 'Neighbours of the reclusive wizard Orlemund report that his tower has moved three feet to the left overnight, crushing a hedge. The wizard has not been seen for a month. His mail is piling up, and some of it is ticking.',
 	},
 	{
@@ -265,14 +265,14 @@ export const BLOCKS: Template[] = [
 	{
 		type: 'article',
 		kicker: 'Business',
-		title: 'Retired Adventurer Opens “Museum of Things That Almost Killed Me”',
-		body: 'Gorvin the Bold has opened a museum displaying souvenirs from forty years of adventuring, including a mimic (sedated), a cursed sword (labelled “do not touch”) and a map he insists leads to “the one that got away.”',
+		title: 'Retired Adventurer Opens "Museum of Things That Almost Killed Me"',
+		body: 'Gorvin the Bold has opened a museum displaying souvenirs from forty years of adventuring, including a mimic (sedated), a cursed sword (labelled "do not touch") and a map he insists leads to "the one that got away."',
 	},
 	{
 		type: 'article',
 		kicker: 'Agriculture',
 		title: 'Prize Pumpkin Stolen Days Before Harvest Fair',
-		body: 'Widow Marsh’s giant pumpkin, “Big Bertha,” a favourite to win the Harvest Fair, has been stolen from her garden. Drag marks lead toward the woods. The tracks stop abruptly in a perfect circle of mushrooms.',
+		body: `Widow Marsh's giant pumpkin, "Big Bertha," a favourite to win the Harvest Fair, has been stolen from her garden. Drag marks lead toward the woods. The tracks stop abruptly in a perfect circle of mushrooms.`,
 	},
 
 	// ── Notices ─────────────────────────────────────────────────
@@ -289,12 +289,12 @@ export const BLOCKS: Template[] = [
 	{
 		type: 'notice',
 		title: 'Correction',
-		body: 'In yesterday’s edition, we reported that the goblin uprising had been “quelled.” It has not. We regret the error.',
+		body: `In yesterday's edition, we reported that the goblin uprising had been "quelled." It has not. We regret the error.`,
 	},
 	{
 		type: 'notice',
 		title: 'Erratum',
-		body: 'Yesterday’s horoscope was meant for today’s edition. The astrologer responsible did not see it coming. We regret the error.',
+		body: "Yesterday's horoscope was meant for today's edition. The astrologer responsible did not see it coming. We regret the error.",
 	},
 	{
 		type: 'notice',
@@ -309,7 +309,7 @@ export const BLOCKS: Template[] = [
 	{
 		type: 'notice',
 		title: 'Obituary',
-		body: 'Bartholomew “Bart” Hollowell, adventurer, died on Moonday. This is his third obituary this year. The family requests no flowers, as they expect him back.',
+		body: 'Bartholomew "Bart" Hollowell, adventurer, died on Moonday. This is his third obituary this year. The family requests no flowers, as they expect him back.',
 	},
 	{
 		type: 'notice',
@@ -340,13 +340,13 @@ export const BLOCKS: Template[] = [
 	// ── Adverts ─────────────────────────────────────────────────
 	{
 		type: 'ad',
-		title: 'Grimble’s Gently Used Gear',
-		body: 'Swords, shields & backpacks at bargain prices! The previous owners won’t be needing them!',
-		footer: 'Behind the Adventurers’ Guild',
+		title: "Grimble's Gently Used Gear",
+		body: "Swords, shields & backpacks at bargain prices! The previous owners won't be needing them!",
+		footer: "Behind the Adventurers' Guild",
 	},
 	{
 		type: 'ad',
-		title: 'Granny’s Loving Childcare',
+		title: "Granny's Loving Childcare",
 		body: 'Gentle old lady offers babysitting. Warm hearth, gingerbread, and plenty of food provided. Children of all sizes welcome.',
 		footer: 'The old hut in the bog. Please do not litter in the woods.',
 	},
@@ -370,13 +370,13 @@ export const BLOCKS: Template[] = [
 	},
 	{
 		type: 'ad',
-		title: 'Thurgood’s Bags of Holding',
+		title: "Thurgood's Bags of Holding",
 		body: 'Now with 30% less void! Never lose a sandwich to the endless dark again.',
 		footer: 'Thurgood & Sons, Est. 812',
 	},
 	{
 		type: 'ad',
-		title: 'Kombucha — the healthy new drink!',
+		title: 'Kombucha - the healthy new drink!',
 		body: 'Fresh from the exotic lands of Chult, brewed by the finest druid in [TOWN]. All the cool kids drink it.',
 		footer: 'Chultskull Manor, ask for Ech.',
 	},
@@ -388,7 +388,7 @@ export const BLOCKS: Template[] = [
 	},
 	{
 		type: 'ad',
-		title: 'Dr. Fennick’s Miracle Tonic',
+		title: "Dr. Fennick's Miracle Tonic",
 		body: 'Cures gout, lycanthropy, heartbreak and baldness! Side effects may include glowing.',
 		footer: '2 gp a bottle',
 	},
@@ -400,14 +400,14 @@ export const BLOCKS: Template[] = [
 	},
 	{
 		type: 'ad',
-		title: 'Quillmaster’s Maps',
+		title: "Quillmaster's Maps",
 		body: 'Accurate to within two miles or your money back!*',
 		footer: '*Refunds paid to surviving next of kin',
 	},
 	{
 		type: 'ad',
 		title: 'Bramblewick Fine Teas',
-		body: 'Calm your nerves after a long day of dungeon crawling. Try our new blend: “Not Haunted.”',
+		body: 'Calm your nerves after a long day of dungeon crawling. Try our new blend: "Not Haunted."',
 		footer: 'Market Square, stall 14',
 	},
 
@@ -484,7 +484,7 @@ export const BLOCKS: Template[] = [
 	{
 		type: 'wanted',
 		kicker: 'WANTED',
-		title: '“Slippery” Sal Varrow',
+		title: '"Slippery" Sal Varrow',
 		body: 'For smuggling, arson and impersonating a duke (twice). Last seen heading toward the docks. Approach with caution; carries a wand of uncertain function.',
 		footer: 'Reward: 500 Gold Crowns',
 	},
@@ -492,15 +492,15 @@ export const BLOCKS: Template[] = [
 		type: 'wanted',
 		kicker: 'WANTED',
 		title: 'The Grey Hand Gang',
-		body: 'For highway robbery on the King’s Road. Members wear grey gloves and never speak. Their leader is said to have no shadow.',
+		body: "For highway robbery on the King's Road. Members wear grey gloves and never speak. Their leader is said to have no shadow.",
 		footer: 'Reward: 50 gp per gang member',
 	},
 	{
 		type: 'wanted',
 		kicker: 'ESCAPED',
 		title: 'Mr. Snuggles, a Large Owlbear',
-		body: 'Escaped from the Duke’s Menagerie. Answers to his name. Do not attempt to hug Mr. Snuggles, no matter how much he seems to want it.',
-		footer: 'Reward: 200 gp — Alive & Unharmed',
+		body: "Escaped from the Duke's Menagerie. Answers to his name. Do not attempt to hug Mr. Snuggles, no matter how much he seems to want it.",
+		footer: 'Reward: 200 gp - Alive & Unharmed',
 	},
 	{
 		type: 'wanted',
@@ -514,6 +514,6 @@ export const BLOCKS: Template[] = [
 		kicker: 'WANTED',
 		title: 'Brother Aldous, Defrocked Priest',
 		body: 'For theft of holy relics from the Temple of the Dawn. Bald, scarred, smells faintly of incense and grave-dirt.',
-		footer: 'Reward: 300 gp — Alive',
+		footer: 'Reward: 300 gp - Alive',
 	},
 ];

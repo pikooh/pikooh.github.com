@@ -56,14 +56,14 @@ export function Editions() {
 	const startNew = () => {
 		showRandom(randomPaper(nextIssue(paper)), 'new edition');
 		close();
-		toast('New edition started. The previous one is under “Editions”.');
+		toast('New edition started. The previous one is under "Editions".');
 	};
 
 	const remove = (info: EditionInfo) => {
 		const saved = loadEdition(info.id);
 		deleteEdition(info.id);
 		setEditions(listEditions());
-		toast(`Deleted “${info.name}, ${info.issue}”.`, {
+		toast(`Deleted "${info.name}, ${info.issue}".`, {
 			action: saved ? { label: 'Undo', run: () => saveEdition(info.id, saved) } : undefined,
 		});
 	};
@@ -79,7 +79,7 @@ export function Editions() {
 			<div ref={menu} id={MENU_ID} popover="auto" className="editions-menu ui" onKeyDown={(e) => e.key === 'Escape' && e.stopPropagation()}>
 				<header className="editions-header">
 					<h2>Editions</h2>
-					<p className="muted">Kept in this browser. “Save file” makes a backup you can share.</p>
+					<p className="muted">Kept in this browser. "Save file" makes a backup you can share.</p>
 				</header>
 				<div className="editions-actions">
 					<button type="button" className="primary" onClick={startNextIssue}>

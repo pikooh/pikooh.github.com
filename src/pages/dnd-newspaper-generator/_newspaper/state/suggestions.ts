@@ -13,14 +13,14 @@ const MASTHEAD_SUGGESTIONS: Record<Theme, { name: string; tagline: string }[]> =
 		{ name: 'The Evening Chronicle', tagline: 'The Record of Our Times, Set Down in Honest Ink' },
 		{ name: 'The Royal Gazette', tagline: 'Official Proclamations & Notices of the Court' },
 		// Gossipy & comic
-		{ name: 'The Tavern Tattler', tagline: 'Heard It Here First, Swear It Wasn’t Us' },
+		{ name: 'The Tavern Tattler', tagline: "Heard It Here First, Swear It Wasn't Us" },
 		{ name: 'The Gilded Goblet Gazette', tagline: 'News, Rumours & Other Things Overheard' },
 		{ name: 'The Bugbear Bulletin', tagline: 'Read It Before It Reads You' },
 		{ name: 'Ye Olde Rumour Mill', tagline: 'Mostly True Since Last Tuesday' },
 		{ name: 'The Weekly Mimic', tagline: 'Not a Chest. Probably.' },
 		// Grim & gothic
-		{ name: 'The Raven’s Herald', tagline: 'Tidings From the Edge of the Dark' },
-		{ name: 'The Gallows Gazette', tagline: 'All the News That’s Fit to Hang' },
+		{ name: "The Raven's Herald", tagline: 'Tidings From the Edge of the Dark' },
+		{ name: 'The Gallows Gazette', tagline: "All the News That's Fit to Hang" },
 		{ name: 'The Lantern', tagline: 'A Little Light Against the Long Night' },
 		{ name: 'The Crypt Crier', tagline: 'Speaking for Those Who No Longer Can' },
 		// Arcane
@@ -32,7 +32,7 @@ const MASTHEAD_SUGGESTIONS: Record<Theme, { name: string; tagline: string }[]> =
 		{ name: 'The Harbour Herald', tagline: 'Tides, Trade & Tall Tales' },
 		{ name: 'The Anvil & Ale', tagline: 'Hammered Out Fresh Under the Mountain' },
 		// A touch of other tongues
-		{ name: 'Le Corbeau Courant', tagline: 'Nouvelles du Royaume et d’Au-Delà' },
+		{ name: 'Le Corbeau Courant', tagline: "Nouvelles du Royaume et d'Au-Delà" },
 		{ name: 'Der Drachenbote', tagline: 'Neues aus dem Reich, frisch vom Drachen' },
 		{ name: 'Acta Arcana', tagline: 'Veritas in Atramento' },
 		{ name: 'Il Grifone Volante', tagline: 'Notizie dal Cielo e dalla Terra' },
@@ -48,7 +48,7 @@ const MASTHEAD_SUGGESTIONS: Record<Theme, { name: string; tagline: string }[]> =
 		{ name: 'The Moonwell Mirror', tagline: 'Reflecting Upon Events Since the First Dawn' },
 		{ name: 'The Dewdrop Courier', tagline: 'Swift as a Hart, Light as Morning Mist' },
 		{ name: 'The Thornwood Whisper', tagline: 'What the Trees Have Been Saying' },
-		{ name: 'The Sylvaren Sentinel', tagline: 'Watchful Since Before Your Grandfather’s Grandfather' },
+		{ name: 'The Sylvaren Sentinel', tagline: "Watchful Since Before Your Grandfather's Grandfather" },
 		{ name: 'The Twilight Annals', tagline: 'For Readers With Several Centuries to Spare' },
 		{ name: 'The Hidden Glade', tagline: 'You Did Not Find Us. We Allowed It.' },
 	],
@@ -57,15 +57,15 @@ const MASTHEAD_SUGGESTIONS: Record<Theme, { name: string; tagline: string }[]> =
 		{ name: 'The Rusty Cutlass Crier', tagline: 'Yo-Ho-Ho and All That' },
 		{ name: 'The Bilge Rat', tagline: 'Sunk Low, Read Wide' },
 		{ name: 'The Grimtusk Grunt', tagline: 'Words Iz for Weaklings (Read Anyway)' },
-		{ name: 'The Black Spot', tagline: 'If You’re Reading This, It’s Too Late' },
+		{ name: 'The Black Spot', tagline: "If You're Reading This, It's Too Late" },
 		{ name: 'The Plank', tagline: 'News That Walks Itself Off' },
 		{ name: 'Da Big Shout', tagline: 'LOUDER THAN YOUR WARCHIEF' },
 		{ name: 'The Scuttlebutt', tagline: 'All the Gossip Fit to Drink' },
 		{ name: 'The Mudfang Messenger', tagline: 'Delivered by Boar, Mostly Intact' },
 		{ name: 'The Jolly Despatch', tagline: 'Printed at Sea, Dried in Port' },
 		{ name: 'The Broken Tusk', tagline: 'Bite-Sized News for Big Brutes' },
-		{ name: 'Davy’s Locker Ledger', tagline: 'Deep News From the Deep' },
-		{ name: 'The Gallows Gazette', tagline: 'All the News That’s Fit to Hang' },
+		{ name: "Davy's Locker Ledger", tagline: 'Deep News From the Deep' },
+		{ name: 'The Gallows Gazette', tagline: "All the News That's Fit to Hang" },
 	],
 };
 
@@ -156,8 +156,8 @@ const roman = (n: number) =>
 export function randomIssue(theme: Theme): string {
 	const n = between(1, 365);
 	const formats: Record<Theme, (() => string)[]> = {
-		classic: [() => `Vol. ${roman(between(1, 400))} — No. ${n}`],
-		elven: [() => `Scroll ${roman(between(1, 900))} — Leaf ${n}`, () => `The ${roman(between(100, 3000))} Telling — Verse ${n}`],
+		classic: [() => `Vol. ${roman(between(1, 400))} - No. ${n}`],
+		elven: [() => `Scroll ${roman(between(1, 900))} - Leaf ${n}`, () => `The ${roman(between(100, 3000))} Telling - Verse ${n}`],
 		rough: [() => `Issue Nº ${n} (We Lost the Others)`, () => `Number ${n}, Probably`, () => `Rag Nº ${n}`],
 	};
 	return pick(formats[theme])();
@@ -196,13 +196,13 @@ const PRICES: Record<Theme, string[]> = {
 		'Freely Given Beneath the Stars',
 	],
 	rough: [
-		'One Tooth (Someone Else’s)',
+		"One Tooth (Someone Else's)",
 		'Two Coppers or We Take Yer Boots',
 		'Free. Now Run.',
 		'Three Rat Tails',
 		'One Shiny Thing',
 		'A Mug of Grog',
-		'Whatever’s in Yer Pockets',
+		"Whatever's in Yer Pockets",
 		'Two Coppers. Pirates Pay Double.',
 		'One Doubloon (Bitten)',
 		'Five Fish Heads',
@@ -220,7 +220,7 @@ const inOtherStyle = <T,>(lists: Record<Theme, readonly T[]>, to: Theme, test: (
 /**
  * The masthead, made to suit another style: whatever still came from the 🎲 of another style gets
  * one of this style's. A name or price the DM wrote stays; a date moves to the same day in this
- * style's calendar ("Fireday, the 3rd of Harvestmoon" → "Silverbough, the 3rd of Leafturn").
+ * style's calendar ("Fireday, the 3rd of Harvestmoon" --> "Silverbough, the 3rd of Leafturn").
  * Returns only what changes, or null.
  */
 export function restyleMasthead(masthead: Masthead, to: Theme): Partial<Masthead> | null {

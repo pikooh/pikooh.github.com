@@ -36,7 +36,7 @@ export type Masthead = typeof MASTHEAD_DEFAULT;
 export type PageSize = 'a4' | 'letter';
 export type Overflow = 'pages' | 'shrink';
 
-/** Newspaper styles. Each one is a `.paper[data-theme='…']` block in styles/ (theme.css, themes/). */
+/** Newspaper styles. Each one is a `.paper[data-theme='...']` block in styles/ (theme.css, themes/). */
 export const THEMES = [
 	{ id: 'classic', label: 'Classic', hint: 'An old-timey broadsheet' },
 	{ id: 'elven', label: 'Elven', hint: 'Elegant, with flourishes and gilded initials' },
@@ -130,9 +130,9 @@ export const FIELDS: Record<BlockType, FieldDef[]> = {
 	],
 	image: [
 		{ key: 'title', label: 'Caption', multiline: true },
-		{ key: 'footer', label: 'Credit (e.g. “Engraving by …”)' },
+		{ key: 'footer', label: 'Credit (e.g. "Engraving by ...")' },
 	],
-	space: [{ key: 'title', label: 'Label (optional, e.g. “Notes” or “Glue the map here”)' }],
+	space: [{ key: 'title', label: 'Label (optional, e.g. "Notes" or "Glue the map here")' }],
 };
 
 /** Block types made of lines (label + text), and what the two parts are called. */

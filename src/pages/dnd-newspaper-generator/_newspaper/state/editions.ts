@@ -4,7 +4,7 @@ import type { Paper } from './model';
 import { ordinal } from './random';
 import { CALENDARS } from './suggestions';
 
-/** "Vol. CCXIV — No. 17" → "Vol. CCXIV — No. 18" (the last number goes up by one). */
+/** "Vol. CCXIV - No. 17" --> "Vol. CCXIV - No. 18" (the last number goes up by one). */
 function nextIssueNumber(issue: string): string {
 	const numbers = [...issue.matchAll(/\d+/g)];
 	const last = numbers.at(-1);
@@ -15,7 +15,7 @@ function nextIssueNumber(issue: string): string {
 
 /**
  * One week later (it's a weekly paper; the weekday stays the same): "Fireday, the 3rd of Harvestmoon"
- * → "Fireday, the 10th of Harvestmoon". Months have 28 days; after the last month, a "Year N" goes up.
+ * --> "Fireday, the 10th of Harvestmoon". Months have 28 days; after the last month, a "Year N" goes up.
  * Months come from any style's calendar. Dates it can't read are left alone.
  */
 function nextWeekDate(date: string): string {
