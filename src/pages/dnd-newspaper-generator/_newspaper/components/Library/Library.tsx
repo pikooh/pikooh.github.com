@@ -12,7 +12,7 @@ const FILTERS: [Filter, string][] = [
 	...TEMPLATE_TYPES.map((t): [Filter, string] => [t, TYPE_PLURALS[t]]),
 ];
 
-const snippet = (text = '', max = 60) => (text.length > max ? text.slice(0, max).trimEnd() + '…' : text);
+const snippet = (text = '', max = 60) => (text.length > max ? text.slice(0, max).trimEnd() + '...' : text);
 
 /** Something from the library that can be dragged onto the paper, or clicked to add. */
 function DraggableTemplate({

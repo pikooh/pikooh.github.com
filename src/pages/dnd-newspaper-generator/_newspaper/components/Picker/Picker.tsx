@@ -68,7 +68,7 @@ export function Picker({ title, hint, items, onPick, onClose }: PickerProps) {
 					<input
 						type="search"
 						className="picker-search"
-						placeholder="Search…"
+						placeholder="Search..."
 						value={query}
 						onChange={(e) => setQuery(e.target.value)}
 						autoFocus
