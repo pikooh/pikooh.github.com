@@ -1,15 +1,12 @@
 import { memo, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { LEAD, useEditor, usePaper } from '../../state/EditorContext';
-import { SHEET_WIDTH, sheetMetrics, type Paper as PaperData } from '../../state/model';
+import { MAX_PAGES, SHEET_WIDTH, sheetMetrics, type Paper as PaperData } from '../../state/model';
 import { PaperView } from '../../state/PaperView';
 import { Sheet, type Segment } from '../Sheet/Sheet';
 import { fitByShrinking, measureFill, measureOverflow, measureTooTall } from './pagination';
 import './Paper.css';
 
 const NO_BREAKS: number[][] = [];
-
-/** Never lay out more pages than this (a runaway block can't make endless pages). */
-const MAX_PAGES = 20;
 
 /** The blocks that don't fit on page 1: every block from a column's first break on. */
 const spilledIds = (paper: PaperData, breaks: number[][]) =>
@@ -130,12 +127,17 @@ export const Paper = memo(function Paper() {
 	useEffect(() => {
 		if (!current || !flow.done || !fontsDone()) return;
 		const sheets = [...sheetsRef.current!.querySelectorAll<HTMLElement>('.sheet')];
+		// Stopped at MAX_PAGES with blocks still sticking out of the last page (the same check as a layout pass).
+		const capped = !shrink && pages.length >= MAX_PAGES && measureOverflow(sheets.at(-1)!, pages.length - 1, breaks) !== null;
 		reportLayout({
 			paper,
 			pages: pages.length,
 			lastPageFill: measureFill(sheets.at(-1)!),
 			clipped: shrink && flow.clipped,
-			tooTall: shrink ? [] : measureTooTall(sheets), // when shrunk, `clipped` says it all
+			// When shrunk, `clipped` says it all. When capped, what sticks out of the last page is
+			// the leftovers, not blocks longer than a page.
+			tooTall: shrink ? [] : measureTooTall(capped ? sheets.slice(0, -1) : sheets),
+			capped,
 		});
 		// eslint-disable-next-line react-hooks/exhaustive-deps -- only when a layout pass finishes
 	}, [flow, fontsLoaded]);

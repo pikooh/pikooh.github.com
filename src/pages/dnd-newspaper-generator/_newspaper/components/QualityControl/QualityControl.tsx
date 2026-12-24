@@ -1,5 +1,5 @@
 import { useEditor, usePaper } from '../../state/EditorContext';
-import { PAGES, TYPE_LABELS, findBlock } from '../../state/model';
+import { MAX_PAGES, PAGES, TYPE_LABELS, findBlock } from '../../state/model';
 import { findUnfilled } from '../../state/names';
 import './QualityControl.css';
 
@@ -10,7 +10,7 @@ import './QualityControl.css';
 export function useNeedsAttention(): boolean {
 	const paper = usePaper();
 	const { layout } = useEditor();
-	const layoutProblem = layout !== null && (layout.pages > 1 || layout.clipped || layout.tooTall.length > 0);
+	const layoutProblem = layout !== null && (layout.pages > 1 || layout.clipped || layout.capped || layout.tooTall.length > 0);
 	return layoutProblem || findUnfilled(paper).length > 0;
 }
 
@@ -24,6 +24,7 @@ export function QualityControl() {
 	const unfilled = findUnfilled(paper);
 	const runsOver = layout !== null && layout.pages > 1;
 	const clipped = layout !== null && layout.clipped;
+	const capped = layout !== null && layout.capped;
 	// Blocks longer than a page, still in the paper (the layout can be a moment behind).
 	const tooTall = (layout?.tooTall ?? []).flatMap((id) => findBlock(paper, id)?.block ?? []);
 	if (!runsOver && !clipped && tooTall.length === 0 && unfilled.length === 0) return null;
@@ -50,6 +51,15 @@ export function QualityControl() {
 					<button type="button" onClick={() => dispatch({ type: 'setSetting', overflow: 'shrink' })}>
 						Shrink to fit one page
 					</button>
+				</div>
+			)}
+
+			{capped && (
+				<div className="qc-check">
+					<p className="qc-warn">
+						Only the first {MAX_PAGES} pages are shown: the rest doesn't fit and is cut off. Remove some blocks, or start a
+						second paper for them. Nobody's got time to read over 20 pages, geez.
+					</p>
 				</div>
 			)}
 

@@ -73,6 +73,12 @@ export const SPACE_SIZES: [number, string][] = [
 	[480, 'XL'],
 ];
 
+/**
+ * Never lay out more pages than this. Anything left over goes on the last page and is cut off
+ * (Quality Control says so). A page holds 10 to 15 blocks, so few papers come close.
+ */
+export const MAX_PAGES = 20;
+
 /** Sheet sizes in mm. Sheets are laid out at SHEET_WIDTH px and scaled to the printable area. */
 export const PAGES: Record<PageSize, { css: string; label: string; w: number; h: number }> = {
 	a4: { css: 'A4', label: 'A4', w: 210, h: 297 },

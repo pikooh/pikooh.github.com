@@ -23,6 +23,8 @@ interface LayoutInfo {
 	clipped: boolean;
 	/** Blocks longer than a whole page: their end is cut off. */
 	tooTall: string[];
+	/** Too long for MAX_PAGES pages: the last page is cut off. */
+	capped: boolean;
 }
 
 /** Where a dragged block would land. `index` counts in the logical column, before removing the dragged block. */
@@ -175,6 +177,7 @@ export function EditorProvider({ children }: { children: ReactNode }) {
 			prev.pages === info.pages &&
 			prev.lastPageFill === info.lastPageFill &&
 			prev.clipped === info.clipped &&
+			prev.capped === info.capped &&
 			prev.tooTall.join() === info.tooTall.join()
 				? prev
 				: info,
