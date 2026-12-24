@@ -21,6 +21,8 @@ interface LayoutInfo {
 	lastPageFill: number;
 	/** "Shrink to fit" couldn't shrink it enough: the bottom of the page is cut off. */
 	clipped: boolean;
+	/** Blocks longer than a whole page: their end is cut off. */
+	tooTall: string[];
 }
 
 /** Where a dragged block would land. `index` counts in the logical column, before removing the dragged block. */
@@ -169,7 +171,11 @@ export function EditorProvider({ children }: { children: ReactNode }) {
 		if (info.paper === toTrim.current) toTrim.current = null; // it fitted (or is shrunk to fit): nothing to trim
 		// Only store it if something changed, so the rest of the editor doesn't redraw for nothing.
 		setLayout((prev) =>
-			prev && prev.pages === info.pages && prev.lastPageFill === info.lastPageFill && prev.clipped === info.clipped
+			prev &&
+			prev.pages === info.pages &&
+			prev.lastPageFill === info.lastPageFill &&
+			prev.clipped === info.clipped &&
+			prev.tooTall.join() === info.tooTall.join()
 				? prev
 				: info,
 		);

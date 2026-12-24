@@ -20,6 +20,16 @@
 	flex-wrap: wrap;
 	gap: 6px;
 }
+/* A block that's longer than a page: its title, click to select it. Long titles end in "...". */
+.ui .qc-block {
+	max-width: 100%;
+	padding: 4px 10px;
+	font-size: 14px;
+	text-align: left;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
 .ui .quality-control .chip {
 	font-family: var(--ui-font-display);
 	font-weight: 600;

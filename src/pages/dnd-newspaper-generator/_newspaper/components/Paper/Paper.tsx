@@ -3,7 +3,7 @@ import { LEAD, useEditor, usePaper } from '../../state/EditorContext';
 import { SHEET_WIDTH, sheetMetrics, type Paper as PaperData } from '../../state/model';
 import { PaperView } from '../../state/PaperView';
 import { Sheet, type Segment } from '../Sheet/Sheet';
-import { fitByShrinking, measureFill, measureOverflow } from './pagination';
+import { fitByShrinking, measureFill, measureOverflow, measureTooTall } from './pagination';
 import './Paper.css';
 
 const NO_BREAKS: number[][] = [];
@@ -93,9 +93,20 @@ export const Paper = memo(function Paper() {
 		);
 	}, [breaks, paper.columns]);
 
+	// While a new layout is worked out, the paper briefly has fewer pages (each change starts again
+	// from one page). Keep the stage as tall as the last finished layout meanwhile: otherwise a
+	// browser can pull the scroll position up to page 1, and it stays there once the pages are back.
+	const heldHeight = useRef(0);
+
 	// Pagination / shrinking passes.
 	useLayoutEffect(() => {
-		if (current && flow.done) return;
+		const stage = stageRef.current!;
+		if (current && flow.done) {
+			stage.style.minHeight = '';
+			heldHeight.current = stage.offsetHeight;
+			return;
+		}
+		if (heldHeight.current) stage.style.minHeight = `${heldHeight.current}px`;
 		const sheets = [...sheetsRef.current!.querySelectorAll<HTMLElement>('.sheet')];
 
 		const base = { paper, fonts: fontsLoaded };
@@ -118,11 +129,13 @@ export const Paper = memo(function Paper() {
 	// Once a layout is finished, report it (page count, how full the last page is) to the rest of the editor.
 	useEffect(() => {
 		if (!current || !flow.done || !fontsDone()) return;
+		const sheets = [...sheetsRef.current!.querySelectorAll<HTMLElement>('.sheet')];
 		reportLayout({
 			paper,
 			pages: pages.length,
-			lastPageFill: measureFill([...sheetsRef.current!.querySelectorAll<HTMLElement>('.sheet')].at(-1)!),
+			lastPageFill: measureFill(sheets.at(-1)!),
 			clipped: shrink && flow.clipped,
+			tooTall: shrink ? [] : measureTooTall(sheets), // when shrunk, `clipped` says it all
 		});
 		// eslint-disable-next-line react-hooks/exhaustive-deps -- only when a layout pass finishes
 	}, [flow, fontsLoaded]);

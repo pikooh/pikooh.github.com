@@ -1,29 +1,32 @@
 import { useEditor, usePaper } from '../../state/EditorContext';
-import { PAGES } from '../../state/model';
+import { PAGES, TYPE_LABELS, findBlock } from '../../state/model';
 import { findUnfilled } from '../../state/names';
 import './QualityControl.css';
 
 /**
- * True when a check below needs attention: the paper runs onto more pages, is cut off even when
- * shrunk, or a [NAME] isn't filled in.
+ * True when a check below needs attention: the paper runs onto more pages, something is cut off
+ * (a block longer than a page, or too much even when shrunk), or a [NAME] isn't filled in.
  */
 export function useNeedsAttention(): boolean {
 	const paper = usePaper();
 	const { layout } = useEditor();
-	return (layout !== null && (layout.pages > 1 || layout.clipped)) || findUnfilled(paper).length > 0;
+	const layoutProblem = layout !== null && (layout.pages > 1 || layout.clipped || layout.tooTall.length > 0);
+	return layoutProblem || findUnfilled(paper).length > 0;
 }
 
 /**
  * Checks before printing: does the paper fit on one page, and is every [NAME] filled in?
- * Only shown when one of them fails, with a way to fix it (shrink to fit, jump to the name).
+ * Only shown when one of them fails, with a way to fix it (shrink to fit, jump to a block or a name).
  */
 export function QualityControl() {
 	const paper = usePaper();
-	const { dispatch, layout } = useEditor();
+	const { dispatch, layout, select } = useEditor();
 	const unfilled = findUnfilled(paper);
 	const runsOver = layout !== null && layout.pages > 1;
 	const clipped = layout !== null && layout.clipped;
-	if (!runsOver && !clipped && unfilled.length === 0) return null;
+	// Blocks longer than a page, still in the paper (the layout can be a moment behind).
+	const tooTall = (layout?.tooTall ?? []).flatMap((id) => findBlock(paper, id)?.block ?? []);
+	if (!runsOver && !clipped && tooTall.length === 0 && unfilled.length === 0) return null;
 
 	// How full the last page is, rounded to 5% (a rough figure is all that's needed).
 	const fill = runsOver ? Math.max(5, Math.round(layout.lastPageFill * 20) * 5) : 0;
@@ -47,6 +50,23 @@ export function QualityControl() {
 					<button type="button" onClick={() => dispatch({ type: 'setSetting', overflow: 'shrink' })}>
 						Shrink to fit one page
 					</button>
+				</div>
+			)}
+
+			{tooTall.length > 0 && (
+				<div className="qc-check">
+					<p className="qc-warn">Longer than a whole page, so the end is cut off:</p>
+					<div className="qc-list">
+						{tooTall.map((block) => {
+							const name = block.title || `Empty ${TYPE_LABELS[block.type].toLowerCase()}`;
+							return (
+								// Selects it, so you can shorten it. The tooltip shows the whole name when it's cut off with "...".
+								<button key={block.id} type="button" className="qc-block" title={name} onClick={() => select(block.id)}>
+									{name}
+								</button>
+							);
+						})}
+					</div>
 				</div>
 			)}
 

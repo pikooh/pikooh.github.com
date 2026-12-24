@@ -31,6 +31,20 @@ export function measureOverflow(sheet: HTMLElement, pageIndex: number, breaks: n
 }
 
 /**
+ * Blocks that stick out at the bottom of their page once the layout is done. Pagination moves
+ * everything that doesn't fit to the next page, so what's left sticking out is a block longer than
+ * a whole page: it stays alone on its page and its end is cut off.
+ */
+export function measureTooTall(sheets: HTMLElement[]): string[] {
+	return sheets.flatMap((sheet) => {
+		const limit = sheet.querySelector('.columns')!.getBoundingClientRect().bottom + 0.5;
+		return [...sheet.querySelectorAll<HTMLElement>('.column > .block')]
+			.filter((b) => b.getBoundingClientRect().bottom > limit)
+			.map((b) => b.dataset.blockId!);
+	});
+}
+
+/**
  * How much of the sheet's column space is used: 0 (empty) to 1 (full). Each column counts down to
  * its last block, so one short article in one of three columns is only a few percent.
  */
