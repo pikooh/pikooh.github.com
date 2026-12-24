@@ -193,7 +193,11 @@ function Autosave() {
 	return null;
 }
 
-/** Esc: back to the paper settings. Del: remove the selected block. Cmd/Ctrl+Z: undo (outside text fields). */
+/**
+ * Esc: back to the paper settings. Del: remove the selected block. Cmd/Ctrl+Z: undo.
+ * Not while typing in a text field, or in an open window or menu (Help, a picker, the Editions menu):
+ * those keys mean something else there, and the paper behind it shouldn't change.
+ */
 function useKeyboardShortcuts() {
 	const { dispatch, getPaper, selectedId, select } = useEditor();
 	const { remove } = useBlockActions();
@@ -207,7 +211,7 @@ function useKeyboardShortcuts() {
 				}
 				return;
 			}
-			if (inField) return;
+			if (inField || (e.target as HTMLElement).closest?.('dialog, [popover]')) return;
 			if ((e.metaKey || e.ctrlKey) && !e.shiftKey && e.key.toLowerCase() === 'z') {
 				e.preventDefault();
 				dispatch({ type: 'undo' });

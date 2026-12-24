@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { mailLink } from '../../state/feedback';
-import { modKey, pasteShortcut } from '../ImagePicker/ImagePicker';
+import { modKey, pasteShortcut } from '../../App/keys';
 import './HowTo.css';
 
 const FEEDBACK_LINK = mailLink('Fantasy Newspaper Generator');

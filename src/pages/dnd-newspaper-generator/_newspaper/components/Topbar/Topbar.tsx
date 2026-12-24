@@ -5,7 +5,7 @@ import { HowTo } from '../HowTo/HowTo';
 import { useNeedsAttention } from '../QualityControl/QualityControl';
 import './Topbar.css';
 
-/** Header bar across the top: title, editions, "How it works" and the main actions. */
+/** Header bar across the top: title, editions, "Help?!" and the main actions. */
 export const Topbar = memo(function Topbar({ libraryOpen, onToggleLibrary }: { libraryOpen: boolean; onToggleLibrary: () => void }) {
 	const ref = useRef<HTMLElement>(null);
 

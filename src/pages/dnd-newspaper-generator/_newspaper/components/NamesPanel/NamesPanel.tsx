@@ -27,10 +27,11 @@ export function NamesPanel() {
 							autoComplete="off"
 							autoFocus={!n.key && i === paper.names.length - 1}
 							onChange={(e) => {
-								// cleanKey upper-cases what you type, which makes React put the cursor at the end;
-								// put it back where it was (e.g. when fixing a letter in the middle).
+								// cleanKey upper-cases what you type (and drops characters it doesn't allow), which makes
+								// React put the cursor at the end; put it back where it was (e.g. when fixing a letter in
+								// the middle), counting only the characters before it that were kept.
 								const input = e.target;
-								const cursor = input.selectionStart;
+								const cursor = cleanKey(input.value.slice(0, input.selectionStart ?? input.value.length)).length;
 								dispatch({ type: 'setName', index: i, part: 'key', value: cleanKey(input.value) });
 								requestAnimationFrame(() => input.setSelectionRange(cursor, cursor));
 							}}
@@ -41,6 +42,7 @@ export function NamesPanel() {
 							value={n.value}
 							placeholder="value"
 							aria-label={`Value for [${n.key}]`}
+							data-name-key={n.key.trim()} // for "fill in" in Quality Control
 							autoComplete="off"
 							onChange={(e) => dispatch({ type: 'setName', index: i, part: 'value', value: e.target.value })}
 						/>

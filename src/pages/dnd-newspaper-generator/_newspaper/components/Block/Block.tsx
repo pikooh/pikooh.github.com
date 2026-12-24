@@ -3,7 +3,7 @@ import { memo, type HTMLAttributes, type Ref } from 'react';
 import { useEditor } from '../../state/EditorContext';
 import { FIELDS, TYPE_LABELS, type Block, type FieldKey } from '../../state/model';
 import { useBlockActions } from '../../state/useBlockActions';
-import { pasteShortcut } from '../ImagePicker/ImagePicker';
+import { pasteShortcut } from '../../App/keys';
 import { NamedText } from '../NamedText/NamedText';
 import './Block.css';
 

@@ -78,11 +78,20 @@ export function loadEdition(id: string): Paper | null {
 }
 
 /**
- * Whether a saved paper has the same content as `paper`. Both are tidied up first (normalizePaper),
- * so fields stored in a different order don't count as a change.
+ * Whether the saved text of a paper has the same content as `json` (the paper being saved). Both are
+ * tidied up first (normalizePaper), so fields stored in a different order don't count as a change.
+ * That's slow for big papers (images), so the lengths are compared first: a different field order
+ * doesn't change the length, and while you type the lengths almost always differ.
  */
-const sameContent = (saved: unknown, paper: Paper) =>
-	!!saved && JSON.stringify(normalizePaper(saved)) === JSON.stringify(normalizePaper(paper));
+function sameContent(savedText: string | null, json: string): boolean {
+	if (savedText === null || savedText.length !== json.length) return false;
+	if (savedText === json) return true;
+	try {
+		return JSON.stringify(normalizePaper(JSON.parse(savedText))) === JSON.stringify(normalizePaper(JSON.parse(json)));
+	} catch {
+		return false;
+	}
+}
 
 /** Saves an edition (new or existing). Returns false if the browser refused (usually: storage full). */
 export function saveEdition(id: string, paper: Paper): boolean {
@@ -90,7 +99,7 @@ export function saveEdition(id: string, paper: Paper): boolean {
 	const editions = listEditions();
 	const listed = editions.some((e) => e.id === id);
 	// Unchanged (e.g. just opened): nothing to do, and its "edited" time stays as it was.
-	if (listed && sameContent(read(paperKey(id)), paper)) return true;
+	if (listed && sameContent(getText(paperKey(id)), json)) return true;
 
 	if (!setText(paperKey(id), json)) return false;
 	if (write(INDEX_KEY, [infoOf(id, paper), ...editions.filter((e) => e.id !== id)])) return true;

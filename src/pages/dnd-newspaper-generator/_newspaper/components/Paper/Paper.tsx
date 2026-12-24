@@ -93,17 +93,20 @@ export const Paper = memo(function Paper() {
 	// While a new layout is worked out, the paper briefly has fewer pages (each change starts again
 	// from one page). Keep the stage as tall as the last finished layout meanwhile: otherwise a
 	// browser can pull the scroll position up to page 1, and it stays there once the pages are back.
-	const heldHeight = useRef(0);
+	// The height is measured once per finished layout and zoom (the zoom changes when the window is resized).
+	const held = useRef<{ height: number; flow: Flow | null; zoom: number }>({ height: 0, flow: null, zoom: 0 });
 
 	// Pagination / shrinking passes.
 	useLayoutEffect(() => {
 		const stage = stageRef.current!;
 		if (current && flow.done) {
-			stage.style.minHeight = '';
-			heldHeight.current = stage.offsetHeight;
+			if (held.current.flow !== flow || held.current.zoom !== stageZoom) {
+				stage.style.minHeight = '';
+				held.current = { height: stage.offsetHeight, flow, zoom: stageZoom };
+			}
 			return;
 		}
-		if (heldHeight.current) stage.style.minHeight = `${heldHeight.current}px`;
+		if (held.current.height) stage.style.minHeight = `${held.current.height}px`;
 		const sheets = [...sheetsRef.current!.querySelectorAll<HTMLElement>('.sheet')];
 
 		const base = { paper, fonts: fontsLoaded };
