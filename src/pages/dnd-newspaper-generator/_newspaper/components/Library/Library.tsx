@@ -1,7 +1,7 @@
 import { useDraggable } from '@dnd-kit/core';
 import { useDeferredValue, useMemo, useState, type ReactNode } from 'react';
 import { usePaper } from '../../state/EditorContext';
-import { BLANKS, BLOCKS, BLOCK_TYPES, TYPE_LABELS, TYPE_PLURALS, isFromTemplate, type BlockType, type Template } from '../../state/model';
+import { BLANKS, BLOCKS, BLOCK_TYPES, TYPE_LABELS, TYPE_PLURALS, sameTypeAndTitle, type BlockType, type Template } from '../../state/model';
 import { useBlockActions } from '../../state/useBlockActions';
 import './Library.css';
 
@@ -91,7 +91,7 @@ export function Library({ onAdded }: { onAdded?: () => void }) {
 								<DraggableTemplate key={i} id={`tpl:${i}`} template={tpl} onAdd={add} className="card">
 									<span className="card-head">
 										<strong>{tpl.title}</strong>
-										{onPaper.some((block) => isFromTemplate(block, tpl)) && <span className="badge">In use</span>}
+										{onPaper.some((block) => sameTypeAndTitle(block, tpl)) && <span className="badge">In use</span>}
 									</span>
 									<span className="card-snippet">{snippet(tpl.body ?? tpl.items?.map((it) => it.label).join(' / '))}</span>
 								</DraggableTemplate>

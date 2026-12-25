@@ -1,5 +1,5 @@
 import { useEditor, usePaper } from '../../state/EditorContext';
-import { MAX_PAGES, PAGES, TYPE_LABELS, findBlock } from '../../state/model';
+import { MAX_PAGES, PAGES, TYPE_LABELS, findBlock, sameTypeAndTitle, type Block } from '../../state/model';
 import { findUnfilled } from '../../state/names';
 import './QualityControl.css';
 
@@ -11,6 +11,9 @@ function useChecks() {
 	const paper = usePaper();
 	const { layout } = useEditor();
 	const pages = layout?.pages ?? 1;
+	const blocks = paper.columns.flat();
+	// Copies: blocks with a title that an earlier block already has (e.g. a ready-made one added twice).
+	const copies = blocks.filter((b, i) => b.title && blocks.findIndex((other) => sameTypeAndTitle(other, b)) !== i);
 	const checks = {
 		/** Runs onto more than one page: how many, and how full the last one is (0 to 1). */
 		runsOver: pages > 1,
@@ -22,10 +25,18 @@ function useChecks() {
 		clipped: layout?.clipped ?? false,
 		/** Blocks longer than a page, still in the paper (the layout can be a moment behind). */
 		tooTall: (layout?.tooTall ?? []).flatMap((id) => findBlock(paper, id)?.block ?? []),
+		/** Blocks used more than once: the first copy of each (the second time it appears). */
+		repeated: copies.filter((b, i) => copies.findIndex((other) => sameTypeAndTitle(other, b)) === i),
 		/** [NAME]s used in the text, but not filled in. */
 		unfilled: findUnfilled(paper),
 	};
-	const any = checks.runsOver || checks.capped || checks.clipped || checks.tooTall.length > 0 || checks.unfilled.length > 0;
+	const any =
+		checks.runsOver ||
+		checks.capped ||
+		checks.clipped ||
+		checks.tooTall.length > 0 ||
+		checks.repeated.length > 0 ||
+		checks.unfilled.length > 0;
 	return { ...checks, any };
 }
 
@@ -33,13 +44,13 @@ function useChecks() {
 export const useNeedsAttention = () => useChecks().any;
 
 /**
- * Checks before printing: does the paper fit on one page, and is every [NAME] filled in?
+ * Checks before printing: does the paper fit on one page, is anything in it twice, and is every [NAME] filled in?
  * Only shown when one of them fails, with a way to fix it (shrink to fit, jump to a block or a name).
  */
 export function QualityControl() {
 	const paper = usePaper();
 	const { dispatch, select } = useEditor();
-	const { any, runsOver, pages, lastPageFill, capped, clipped, tooTall, unfilled } = useChecks();
+	const { any, runsOver, pages, lastPageFill, capped, clipped, tooTall, repeated, unfilled } = useChecks();
 	if (!any) return null;
 
 	// How full the last page is, rounded to 5% (a rough figure is all that's needed).
@@ -79,17 +90,14 @@ export function QualityControl() {
 			{tooTall.length > 0 && (
 				<div className="qc-check">
 					<p className="qc-warn">Longer than a whole page, so the end is cut off:</p>
-					<div className="qc-list">
-						{tooTall.map((block) => {
-							const name = block.title || `Empty ${TYPE_LABELS[block.type].toLowerCase()}`;
-							return (
-								// Selects it, so you can shorten it. The tooltip shows the whole name when it's cut off with "...".
-								<button key={block.id} type="button" className="qc-block" title={name} onClick={() => select(block.id)}>
-									{name}
-								</button>
-							);
-						})}
-					</div>
+					<BlockList blocks={tooTall} onSelect={select} />
+				</div>
+			)}
+
+			{repeated.length > 0 && (
+				<div className="qc-check">
+					<p className="qc-warn">Used more than once:</p>
+					<BlockList blocks={repeated} onSelect={select} />
 				</div>
 			)}
 
@@ -115,5 +123,24 @@ export function QualityControl() {
 				</div>
 			)}
 		</section>
+	);
+}
+
+/**
+ * Blocks by name, as buttons: a click selects the block (to shorten it, remove a copy...). Long names
+ * end in "..."; the tooltip shows the whole name.
+ */
+function BlockList({ blocks, onSelect }: { blocks: Block[]; onSelect: (id: string) => void }) {
+	return (
+		<div className="qc-list">
+			{blocks.map((block) => {
+				const name = block.title || `Empty ${TYPE_LABELS[block.type].toLowerCase()}`;
+				return (
+					<button key={block.id} type="button" className="qc-block" title={name} onClick={() => onSelect(block.id)}>
+						{name}
+					</button>
+				);
+			})}
+		</div>
 	);
 }

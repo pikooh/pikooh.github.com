@@ -185,10 +185,12 @@ export function defaultPaper(): Paper {
 }
 
 /**
- * Whether a block shows this ready-made content: same type and same title. Marks what's "In use" in
- * the Library and the Picker. (A block whose title was changed no longer counts.)
+ * Whether two blocks (or a block and a ready-made one) count as the same: same type and same title.
+ * Marks what's "In use" in the Library and the Picker, and blocks used twice in Quality Control.
+ * (A block whose title was changed no longer counts.)
  */
-export const isFromTemplate = (block: Block, tpl: Template) => block.type === tpl.type && block.title === tpl.title;
+export const sameTypeAndTitle = (a: { type: BlockType; title: string }, b: { type: BlockType; title: string }) =>
+	a.type === b.type && a.title === b.title;
 
 export function materialize(tpl: Template): Block {
 	const block: Block = {

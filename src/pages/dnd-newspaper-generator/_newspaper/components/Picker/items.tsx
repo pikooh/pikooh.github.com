@@ -1,6 +1,6 @@
 // Turns pre-made content (templates.ts) into Picker cards.
 
-import { BLOCKS, LEADS, isFromTemplate, materialize, type Block, type LeadContent, type Template } from '../../state/model';
+import { BLOCKS, LEADS, sameTypeAndTitle, materialize, type Block, type LeadContent, type Template } from '../../state/model';
 import { BlockView } from '../Block/Block';
 import { NamedText } from '../NamedText/NamedText';
 import type { PickerItem } from './Picker';
@@ -20,7 +20,7 @@ export function blockItems(theme: string, block: Block): PickerItem[] {
 					{
 						key: String(i),
 						text: textOf(tpl),
-						badge: isFromTemplate(block, tpl) ? 'In use' : undefined,
+						badge: sameTypeAndTitle(block, tpl) ? 'In use' : undefined,
 						content: (
 							<div className="paper picker-preview" data-theme={theme}>
 								<BlockView block={materialize(tpl)} />
