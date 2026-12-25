@@ -278,7 +278,7 @@ export const BLOCKS: Template[] = [
 	// ── Notices ─────────────────────────────────────────────────
 	{
 		type: 'notice',
-		title: 'LOST',
+		title: 'LOST BOOT',
 		body: 'One (1) left boot of elvenkind. Owner would like it back before attempting to sneak anywhere. Inquire at the Rusty Anchor.',
 	},
 	{
@@ -294,7 +294,7 @@ export const BLOCKS: Template[] = [
 	{
 		type: 'notice',
 		title: 'Erratum',
-		body: "Yesterday's horoscope was meant for today's edition. The astrologer responsible did not see it coming. We regret the error.",
+		body: "Yesterday's horoscope was meant for today's edition. The astrologer responsible did not see it coming.",
 	},
 	{
 		type: 'notice',
@@ -336,6 +336,11 @@ export const BLOCKS: Template[] = [
 		title: 'Temple Notice',
 		body: 'The Temple of the Dawn offers healing at half price every Sunday. Resurrections by appointment only. No refunds.',
 	},
+	{
+		type: 'notice',
+		title: 'Do you look funny?',
+		body: 'World-class Doppelgänger needs challenging faces to train skills. Meet me outside the main gate at noon every day.',
+	},
 
 	// ── Adverts ─────────────────────────────────────────────────
 	{
@@ -348,7 +353,7 @@ export const BLOCKS: Template[] = [
 		type: 'ad',
 		title: "Granny's Loving Childcare",
 		body: 'Gentle old lady offers babysitting. Warm hearth, gingerbread, and plenty of food provided. Children of all sizes welcome.',
-		footer: 'The old hut in the bog. Please do not litter in the woods.',
+		footer: 'The old hut in the bog. Please do not litter on the way.',
 	},
 	{
 		type: 'ad',
@@ -390,12 +395,12 @@ export const BLOCKS: Template[] = [
 		type: 'ad',
 		title: "Dr. Fennick's Miracle Tonic",
 		body: 'Cures gout, lycanthropy, heartbreak and baldness! Side effects may include glowing.',
-		footer: '2 gp a bottle',
+		footer: '2 gp a bottle, available in all good taverns',
 	},
 	{
 		type: 'ad',
 		title: 'Ironjaw Smithy',
-		body: 'We fix what the dragon broke. Armour dented? Sword melted? Bring it in!',
+		body: 'We fix what dragons break. Armour dented? Sword melted? Bring it in!',
 		footer: 'Forge Street, next to the well',
 	},
 	{
@@ -417,10 +422,10 @@ export const BLOCKS: Template[] = [
 		type: 'horoscope',
 		title: 'The Stars Foretell',
 		items: [
-			{ label: 'The Wyvern', text: 'A stranger offers you a job. The pay is good. The job is not.' },
-			{ label: 'The Lantern', text: 'Something you lost long ago is closer than you think. Check the cellar.' },
-			{ label: 'The Twin Moons', text: 'Trust your instincts, but also trust the rope. Check the rope.' },
-			{ label: 'The Broken Sword', text: 'An old enemy remembers you fondly. Too fondly. Lock your doors.' },
+			{ label: 'The Wyvern', text: 'A stranger offers you a job. While the pay might be good, the job is not.' },
+			{ label: 'The Lantern', text: 'Something you lost long ago is closer than you think.' },
+			{ label: 'The Twin Moons', text: 'Trust your instincts, but also trust the rope.' },
+			{ label: 'The Broken Sword', text: 'An old enemy remembers you fondly. Lock your doors.' },
 			{ label: 'The Owlbear', text: 'A hug solves everything this week, except the thing that matters.' },
 			{ label: 'The Tower', text: 'Do not open the third door. You will know which one.' },
 		],
@@ -429,11 +434,11 @@ export const BLOCKS: Template[] = [
 		type: 'horoscope',
 		title: 'Omens & Portents',
 		items: [
-			{ label: 'The Serpent', text: 'Your luck changes on Thursday. It does not say in which direction.' },
+			{ label: 'The Serpent', text: 'Your luck changes today. For better or worse.' },
 			{ label: 'The Chalice', text: 'Drink deeply, but not from the silver cup.' },
 			{ label: 'The Raven', text: 'A message arrives by unusual means. A swift reply is needed.' },
-			{ label: 'The Anvil', text: 'Hard work pays off. Soft work pays better. Choose wisely.' },
-			{ label: 'The Crown', text: 'Someone close to you is not who they seem. They might be two halflings in a coat.' },
+			{ label: 'The Anvil', text: 'Hard work pays off. Eventually. Probably.' },
+			{ label: 'The Crown', text: 'Someone close to you is not who they seem.' },
 			{ label: 'The Mimic', text: 'Avoid chests, doors and suspiciously convenient furniture.' },
 		],
 	},
@@ -444,7 +449,8 @@ export const BLOCKS: Template[] = [
 			{ label: 'The Wyvern', text: 'Gold glitters in your future. So do teeth.' },
 			{ label: 'The Lantern', text: 'Walk the eastern road and you will find what you seek. Also bandits.' },
 			{ label: 'The Raven', text: 'A dream will tell you a name. Write it down before breakfast.' },
-			{ label: 'The Tower', text: 'Climb higher than you dare. Then come down; it is cold up there.' },
+			{ label: 'The Tower', text: "Climb higher than you dare. Surely you won't fall." },
+			{ label: 'The Queen', text: "Go visit the healer before the thing gets worse." },
 		],
 	},
 
@@ -455,7 +461,7 @@ export const BLOCKS: Template[] = [
 		items: [
 			{ label: 'Today', text: 'Light drizzle, clearing by noon.' },
 			{ label: 'Tonight', text: 'Fog from the marshes. Do not follow the lights.' },
-			{ label: 'Tomorrow', text: 'Sunny and mild.' },
+			{ label: 'Tomorrow', text: 'Sunny and pleasant.' },
 			{ label: 'Ley lines', text: 'Moderate activity. 40% chance of wild magic surges.' },
 			{ label: 'Moon', text: 'Waxing. Werewolves advised to plan ahead.' },
 		],
@@ -468,6 +474,7 @@ export const BLOCKS: Template[] = [
 			{ label: 'Elemental planes', text: 'Fire plane unusually close. Keep a bucket handy.' },
 			{ label: 'Feywild', text: 'Veil thin near standing stones. Do not eat the berries.' },
 			{ label: 'Shadowfell', text: 'Calm. Suspiciously calm.' },
+			{ label: 'Void', text: 'Mostly empty.' },
 		],
 	},
 	{
@@ -475,8 +482,9 @@ export const BLOCKS: Template[] = [
 		title: 'Mountain Pass Report',
 		items: [
 			{ label: 'Snow', text: 'Heavy above the treeline.' },
-			{ label: 'Avalanche risk', text: 'High. Avoid shouting, singing and dwarven drinking songs.' },
+			{ label: 'Avalanche risk', text: 'High. Avoid shouting and singing, especially dwarven drinking songs.' },
 			{ label: 'Yeti activity', text: 'Increased. Travel in groups of four or more.' },
+			{ label: 'Bandits', text: 'Mostly frozen solid, but be alert for survivors.' },
 		],
 	},
 
@@ -485,21 +493,21 @@ export const BLOCKS: Template[] = [
 		type: 'wanted',
 		kicker: 'WANTED',
 		title: '"Slippery" Sal Varrow',
-		body: 'For smuggling, arson and impersonating a duke (twice). Last seen heading toward the docks. Approach with caution; carries a wand of uncertain function.',
+		body: 'For smuggling, arson and impersonating a duke, twice. Last seen near the docks. Approach with caution; carries a wand of uncertain function.',
 		footer: 'Reward: 500 Gold Crowns',
 	},
 	{
 		type: 'wanted',
 		kicker: 'WANTED',
-		title: 'The Grey Hand Gang',
+		title: 'The Grey Hands',
 		body: "For highway robbery on the King's Road. Members wear grey gloves and never speak. Their leader is said to have no shadow.",
 		footer: 'Reward: 50 gp per gang member',
 	},
 	{
 		type: 'wanted',
 		kicker: 'ESCAPED',
-		title: 'Mr. Snuggles, a Large Owlbear',
-		body: "Escaped from the Duke's Menagerie. Answers to his name. Do not attempt to hug Mr. Snuggles, no matter how much he seems to want it.",
+		title: '"Mr. Snuggles", a Large Owlbear',
+		body: "Escaped from the Duke's Menagerie. Answers to his name. Do not attempt to hug, no matter how much he seems to want it.",
 		footer: 'Reward: 200 gp - Alive & Unharmed',
 	},
 	{
@@ -515,5 +523,12 @@ export const BLOCKS: Template[] = [
 		title: 'Brother Aldous, Defrocked Priest',
 		body: 'For theft of holy relics from the Temple of the Dawn. Bald, scarred, smells faintly of incense and grave-dirt.',
 		footer: 'Reward: 300 gp - Alive',
+	},
+	{
+		type: 'wanted',
+		kicker: 'HELP NEEDED',
+		title: 'Housekeeper wanted, pays well',
+		body: 'Older bachelor in remote castle needs healthy housekeeper for shopping, cleaning and other work. Cannot leave house due to light sensitivity and garlic allergies.',
+		footer: 'Please apply after dusk, freshly bathed.',
 	},
 ];
