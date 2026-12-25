@@ -37,7 +37,7 @@ export function BlockForm({ block, onInsertName }: { block: Block; onInsertName:
 						what={TYPE_LABELS[block.type]}
 						pickerTitle={`Choose ${TYPE_NOUNS[block.type]}`}
 						pickerHint="Replaces the selected block. You can still edit it afterwards, no worries."
-						items={() => blockItems(paper.theme, block.type, block.title)}
+						items={() => blockItems(paper.theme, block)}
 						onReplace={replaceContent}
 					/>
 				)}

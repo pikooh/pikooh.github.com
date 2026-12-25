@@ -184,6 +184,12 @@ export function defaultPaper(): Paper {
 	};
 }
 
+/**
+ * Whether a block shows this ready-made content: same type and same title. Marks what's "In use" in
+ * the Library and the Picker. (A block whose title was changed no longer counts.)
+ */
+export const isFromTemplate = (block: Block, tpl: Template) => block.type === tpl.type && block.title === tpl.title;
+
 export function materialize(tpl: Template): Block {
 	const block: Block = {
 		id: uid(),

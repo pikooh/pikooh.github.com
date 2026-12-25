@@ -83,7 +83,7 @@ export function Picker({ title, hint, items, onPick, onClose }: PickerProps) {
 					<PaperView paper={paper}>
 						{shown.map((item) => (
 							<button key={item.key} type="button" className={item.badge ? 'picker-card has-badge' : 'picker-card'} onClick={() => onPick(item.key)}>
-								{item.badge && <span className="picker-badge">{item.badge}</span>}
+								{item.badge && <span className="badge picker-badge">{item.badge}</span>}
 								{item.content}
 							</button>
 						))}

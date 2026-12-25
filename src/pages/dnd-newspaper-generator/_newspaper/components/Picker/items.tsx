@@ -1,6 +1,6 @@
 // Turns pre-made content (templates.ts) into Picker cards.
 
-import { BLOCKS, LEADS, materialize, type BlockType, type LeadContent, type Template } from '../../state/model';
+import { BLOCKS, LEADS, isFromTemplate, materialize, type Block, type LeadContent, type Template } from '../../state/model';
 import { BlockView } from '../Block/Block';
 import { NamedText } from '../NamedText/NamedText';
 import type { PickerItem } from './Picker';
@@ -11,16 +11,16 @@ const textOf = (content: Template | LeadContent) =>
 		.flatMap((v) => (typeof v === 'string' ? [v] : Array.isArray(v) ? v.flatMap((i) => [i.label, i.text]) : []))
 		.join(' ');
 
-/** Pre-made blocks of one type, with `current` marked. Keys are indexes into BLOCKS. */
-export function blockItems(theme: string, type: BlockType, current: string): PickerItem[] {
+/** Pre-made blocks of the same type as `block`, with the one it shows marked. Keys are indexes into BLOCKS. */
+export function blockItems(theme: string, block: Block): PickerItem[] {
 	return BLOCKS.flatMap((tpl, i) =>
-		tpl.type !== type
+		tpl.type !== block.type
 			? []
 			: [
 					{
 						key: String(i),
 						text: textOf(tpl),
-						badge: tpl.title === current ? 'In use' : undefined,
+						badge: isFromTemplate(block, tpl) ? 'In use' : undefined,
 						content: (
 							<div className="paper picker-preview" data-theme={theme}>
 								<BlockView block={materialize(tpl)} />

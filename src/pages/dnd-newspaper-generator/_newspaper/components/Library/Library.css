@@ -49,9 +49,13 @@
 	line-height: 1.2;
 }
 .card-type {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
 	font-size: 13px;
 	color: #6d5f4b;
 }
+
 .card-snippet {
 	font-family: var(--font-body), Georgia, serif;
 	font-size: 13.5px;

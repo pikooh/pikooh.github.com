@@ -1,6 +1,7 @@
 import { useDraggable } from '@dnd-kit/core';
-import { useState, type ReactNode } from 'react';
-import { BLANKS, BLOCKS, BLOCK_TYPES, TYPE_LABELS, TYPE_PLURALS, type BlockType, type Template } from '../../state/model';
+import { useDeferredValue, useMemo, useState, type ReactNode } from 'react';
+import { usePaper } from '../../state/EditorContext';
+import { BLANKS, BLOCKS, BLOCK_TYPES, TYPE_LABELS, TYPE_PLURALS, isFromTemplate, type BlockType, type Template } from '../../state/model';
 import { useBlockActions } from '../../state/useBlockActions';
 import './Library.css';
 
@@ -52,6 +53,10 @@ export function Library({ onAdded }: { onAdded?: () => void }) {
 		addBlock(template);
 		onAdded?.();
 	};
+	// The blocks on the paper, to mark ready-made ones that are already in use. From a deferred copy,
+	// so typing stays quick.
+	const paper = useDeferredValue(usePaper());
+	const onPaper = useMemo(() => paper.columns.flat(), [paper.columns]);
 
 	return (
 		<section className="panel library" aria-label="Library">
@@ -78,7 +83,10 @@ export function Library({ onAdded }: { onAdded?: () => void }) {
 				{BLOCKS.map((tpl, i) =>
 					filter === 'all' || filter === tpl.type ? (
 						<DraggableTemplate key={i} id={`tpl:${i}`} template={tpl} onAdd={add} className="card">
-							<span className="card-type">{TYPE_LABELS[tpl.type]}</span>
+							<span className="card-type">
+								{TYPE_LABELS[tpl.type]}
+								{onPaper.some((block) => isFromTemplate(block, tpl)) && <span className="badge">In use</span>}
+							</span>
 							<strong>{tpl.title}</strong>
 							<span className="card-snippet">{snippet(tpl.body ?? tpl.items?.map((it) => it.label).join(' / '))}</span>
 						</DraggableTemplate>

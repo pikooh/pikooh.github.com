@@ -188,3 +188,16 @@
 .ui .emoji {
 	line-height: 1;
 }
+
+/* A small red label, e.g. "In use" on ready-made blocks already on the paper (Library, Picker). */
+.ui .badge {
+	padding: 1px 7px;
+	font-family: var(--ui-font-display);
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: #f6e9e0;
+	background: var(--ui-seal);
+	border-radius: 2px;
+}

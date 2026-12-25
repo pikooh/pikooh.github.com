@@ -104,20 +104,12 @@
 .ui .picker-card.has-badge {
 	padding-top: 20px;
 }
+/* Its look comes from .badge (ui.css). */
 .picker-badge {
 	position: absolute;
 	top: 5px;
 	right: 6px;
 	z-index: 1;
-	padding: 1px 7px;
-	font-family: var(--ui-font-display);
-	font-size: 10px;
-	font-weight: 700;
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
-	color: #f6e9e0;
-	background: var(--ui-seal);
-	border-radius: 2px;
 }
 
 /* A block, rendered exactly as on the paper. */
