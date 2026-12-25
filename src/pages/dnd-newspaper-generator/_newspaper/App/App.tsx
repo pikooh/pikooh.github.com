@@ -20,7 +20,7 @@ import { Topbar } from '../components/Topbar/Topbar';
 import { ToastProvider, useToast } from '../components/Toast/Toast';
 import { EditorProvider, useEditor, usePaper } from '../state/EditorContext';
 import { PAGES, PAGE_MARGIN_MM, findBlock, materialize, type Block } from '../state/model';
-import { saveEdition, setCurrentEdition } from '../state/storage';
+import { fileBaseName, saveEdition, setCurrentEdition } from '../state/storage';
 import { PaperView } from '../state/PaperView';
 import { useBlockActions } from '../state/useBlockActions';
 import { collisionDetection, dropTargetFor, sameTarget, type DragData, type SegmentData } from './dnd';
@@ -123,6 +123,7 @@ function Editor() {
 		>
 			<Autosave />
 			<PrintPageSize />
+			<PrintFileName />
 			<div className="app">
 				<Topbar libraryOpen={libraryOpen} onToggleLibrary={toggleLibrary} />
 				<Sidebar open={libraryOpen} onClose={closeLibrary} />
@@ -151,6 +152,32 @@ function DragPreview({ block, width }: { block: Block; width: number }) {
 function PrintPageSize() {
 	const { pageSize } = usePaper();
 	return <style>{`@page { size: ${PAGES[pageSize].css}; margin: ${PAGE_MARGIN_MM}mm; }`}</style>;
+}
+
+/**
+ * "Print / PDF": the browser suggests the page's title as the PDF's file name. While printing, the
+ * title is the paper's name (like the other downloads: "the-daily-grimoire-no-17"), then back again.
+ * Also when printing with Cmd/Ctrl+P.
+ */
+function PrintFileName() {
+	const { getPaper } = useEditor();
+	useEffect(() => {
+		let pageTitle = '';
+		const before = () => {
+			pageTitle = document.title;
+			document.title = fileBaseName(getPaper());
+		};
+		const after = () => {
+			if (pageTitle) document.title = pageTitle;
+		};
+		window.addEventListener('beforeprint', before);
+		window.addEventListener('afterprint', after);
+		return () => {
+			window.removeEventListener('beforeprint', before);
+			window.removeEventListener('afterprint', after);
+		};
+	}, [getPaper]);
+	return null;
 }
 
 /**

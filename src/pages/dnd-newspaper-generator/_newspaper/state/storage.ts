@@ -161,10 +161,13 @@ export async function readPaperFile(file: File): Promise<Paper> {
 	return normalizePaper(JSON.parse(await file.text()));
 }
 
-/** "the-daily-grimoire-no-17": for downloaded files. */
+/**
+ * "the-daily-grimoire-no-17": the name of the paper and the first number in its issue ("No. 17",
+ * "Number 17, Probably"), for downloaded files and PDFs.
+ */
 export function fileBaseName(paper: Paper) {
 	const slug = (s: string) => s.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-	const number = paper.masthead.issue.match(/no\.?\s*(\d+)/i)?.[1];
+	const number = paper.masthead.issue.match(/\d+/)?.[0];
 	return [slug(paper.masthead.name) || 'newspaper', number && `no-${number}`].filter(Boolean).join('-');
 }
 
