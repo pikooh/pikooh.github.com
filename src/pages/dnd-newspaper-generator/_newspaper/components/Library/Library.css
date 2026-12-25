@@ -17,7 +17,8 @@
 .library-cards {
 	display: flex;
 	flex-direction: column;
-	gap: 7px;
+	gap: 16px; /* between the groups (the cards inside a group: .library-group) */
+	margin-top: 4px; /* 16px below the filter chips, room for the heading's shadow (see below) */
 }
 .ui .card {
 	display: flex;
@@ -48,12 +49,41 @@
 	font-size: 15.5px;
 	line-height: 1.2;
 }
-.card-type {
+/* The title, with "In use" in the top-right corner when it's already on the paper. */
+.card-head {
 	display: flex;
 	justify-content: space-between;
-	align-items: center;
-	font-size: 13px;
-	color: #6d5f4b;
+	align-items: flex-start;
+	gap: 8px;
+}
+.card-head .badge {
+	flex-shrink: 0;
+	margin-top: 2px;
+}
+
+/* "Articles", "Adverts"...: a group of cards under "All". */
+.library-group {
+	display: flex;
+	flex-direction: column;
+	gap: 7px;
+}
+/* Its heading: plain, like the other labels in this panel. It stays at the top while you scroll
+   through its group, with the panel's background so the cards slide underneath. The sidebar has
+   16px of padding at the top, so a stuck heading sits 16px below the edge: the shadow fills that
+   strip, so no cards show above it. (When not stuck, the shadow fits into the gap between groups.) */
+.ui .library-group-heading {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	margin: 0;
+	padding: 4px 0;
+	background: var(--ui-panel);
+	box-shadow: 0 -16px 0 var(--ui-panel);
+	font-family: var(--ui-font);
+	font-size: 14px;
+	font-weight: 400;
+	letter-spacing: 0;
+	color: var(--ui-muted);
 }
 
 .card-snippet {

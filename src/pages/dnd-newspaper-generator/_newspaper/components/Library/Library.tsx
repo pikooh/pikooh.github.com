@@ -79,19 +79,26 @@ export function Library({ onAdded }: { onAdded?: () => void }) {
 					</button>
 				))}
 			</div>
+			{/* Grouped by type, with a heading per group under "All". With a type selected, only that
+			    group, without a heading: the selected chip already says what it is. */}
 			<div className="library-cards">
-				{BLOCKS.map((tpl, i) =>
-					filter === 'all' || filter === tpl.type ? (
-						<DraggableTemplate key={i} id={`tpl:${i}`} template={tpl} onAdd={add} className="card">
-							<span className="card-type">
-								{TYPE_LABELS[tpl.type]}
-								{onPaper.some((block) => isFromTemplate(block, tpl)) && <span className="badge">In use</span>}
-							</span>
-							<strong>{tpl.title}</strong>
-							<span className="card-snippet">{snippet(tpl.body ?? tpl.items?.map((it) => it.label).join(' / '))}</span>
-						</DraggableTemplate>
-					) : null,
-				)}
+				{(filter === 'all' ? TEMPLATE_TYPES : [filter]).map((type) => (
+					// A wrapper per group, so its sticky heading scrolls away with the group's last card.
+					<div key={type} className="library-group">
+						{filter === 'all' && <h3 className="library-group-heading">{TYPE_PLURALS[type]}</h3>}
+						{BLOCKS.map((tpl, i) =>
+							tpl.type === type ? (
+								<DraggableTemplate key={i} id={`tpl:${i}`} template={tpl} onAdd={add} className="card">
+									<span className="card-head">
+										<strong>{tpl.title}</strong>
+										{onPaper.some((block) => isFromTemplate(block, tpl)) && <span className="badge">In use</span>}
+									</span>
+									<span className="card-snippet">{snippet(tpl.body ?? tpl.items?.map((it) => it.label).join(' / '))}</span>
+								</DraggableTemplate>
+							) : null,
+						)}
+					</div>
+				))}
 			</div>
 		</section>
 	);
