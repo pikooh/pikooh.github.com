@@ -90,3 +90,21 @@ body {
 .context {
     grid-area: context;
 }
+
+@media print {
+    .library,
+    .header,
+    .context {
+        display: none;
+    }
+    .fng {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr;
+        gap: 8px;
+        grid-template-areas: "newspaper";
+    }
+    .newspaper {
+        /* TODO: fix size */
+        overflow-y: initial;
+    }
+}
