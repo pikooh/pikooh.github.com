@@ -35,8 +35,8 @@ body {
     min-height: 0;
     overflow-y: auto;
     scrollbar-gutter: stable;
-    /* page stuff is relative to this (cqw/cqh) */
-    container-type: size;
+    /* page width is relative to this (cqw) */
+    container-type: inline-size;
 }
 
 .newspaper__header {
