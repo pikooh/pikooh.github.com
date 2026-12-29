@@ -32,20 +32,39 @@ body {
     grid-area: newspaper;
     padding: 16px;
     gap: 16px;
-    /* Stay as tall as the grid row (instead of growing with the pages), and scroll. */
     min-height: 0;
     overflow-y: auto;
     scrollbar-gutter: stable;
-    /* Pages size themselves against this pane (cqw/cqh in Page.css). */
+    /* page stuff is relative to this (cqw/cqh) */
     container-type: size;
+}
+
+.newspaper__header {
+    display: flex;
+    justify-content: space-between;
+}
+
+.newspaper__header p {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: .8em;
 }
 
 .newspaper__title {
     text-align: center;
     font-family: var(--font-blackletter);
     font-weight: 400;
-    font-size: 3em;
-    line-height: 1.05;
+    font-size: 4em;
+    margin: 0;
+}
+
+.newspaper__subtitle {
+    text-align: center;
+    font-family: var(--font-headline);
+    font-weight: 300;
+    font-size: 1em;
+    letter-spacing: .2em;
+    margin: 0;
 }
 
 .newspaper__content {

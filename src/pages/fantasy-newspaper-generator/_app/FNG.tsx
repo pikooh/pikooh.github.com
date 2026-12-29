@@ -81,8 +81,14 @@ export default function FantasyNewspaperGenerator() {
 				<div className="newspaper">
 					<Page size={size}>
 						<Line />
+						<div className="newspaper__header">
+							<p>Volume 32</p>
+							<p>Fireday, 3rd of March</p>
+							<p>3 coppers</p>
+						</div>
 						<Line />
-						<h1 className="newspaper__title">{title}</h1>
+							<h1 className="newspaper__title">{title}</h1>
+							<p className="newspaper__subtitle">The news of today, tomorrow</p>
 						<Line />
 
 						<div className="newspaper__content">

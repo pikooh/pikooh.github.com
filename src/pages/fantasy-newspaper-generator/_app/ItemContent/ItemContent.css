@@ -1,20 +1,37 @@
 .item {
+    cursor: pointer;
 }
 
 .item__article {
 
 }
 
+/* limit article body (and others...) to 2 lines in library mode */
+.item--library .item__article-text {
+    @supports (line-clamp: 2) {
+        line-clamp: 2;
+    }
+
+    @supports not (line-clamp: 2) {
+        -webkit-line-clamp: 2;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+}
+
 .item__article-kicker {
     font-family: var(--font-headline);
     text-align: center;
     font-size: 0.7em;
+    letter-spacing: 0.08em;
 }
 
 .item__article-title {
     font-family: var(--font-headline);
     margin: 0 0 8px;
     font-size: 1.2em;
+    letter-spacing: -0.04em;
 }
 
 .item__article-text {
