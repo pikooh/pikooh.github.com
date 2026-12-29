@@ -3,8 +3,9 @@ import { Feedback } from '@dnd-kit/dom';
 import type { ItemData } from '../content/types.ts';
 import ItemContent from '../ItemContent/ItemContent.tsx';
 
+import './LibraryCard.css';
+
 type LibraryCardProps = {
-	/** Unique among all library cards. */
 	id: string;
 	item: ItemData;
 };
@@ -18,7 +19,7 @@ const LibraryCard = ({ id, item }: LibraryCardProps) => {
 	});
 
 	return (
-		<div ref={ref} className="library__card">
+		<div ref={ref} className="library-card">
 			<ItemContent item={item} mode="library" />
 		</div>
 	);

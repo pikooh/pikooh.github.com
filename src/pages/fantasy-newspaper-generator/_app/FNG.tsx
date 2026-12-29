@@ -13,6 +13,7 @@ import Library from "./Library/Library.tsx";
 
 import './FNG.css';
 import RadioInput from "./Input/RadioInput.tsx";
+import Line from "./Line/Line.tsx";
 
 type ColumnProps = {
 	id: string;
@@ -21,9 +22,7 @@ type ColumnProps = {
 
 type SortableItemProps = {
 	item: Item;
-	/** Id of the column the item is in (its sortable group). */
 	column: string;
-	/** Position of the item within its column. */
 	index: number;
 };
 
@@ -81,7 +80,10 @@ export default function FantasyNewspaperGenerator() {
 
 				<div className="newspaper">
 					<Page size={size}>
+						<Line />
+						<Line />
 						<h1 className="newspaper__title">{title}</h1>
+						<Line />
 
 						<div className="newspaper__content">
 							{Object.entries(layout).slice(0, columns).map(([column, items]) => (

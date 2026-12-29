@@ -10,6 +10,9 @@ import { Font } from 'astro:assets';
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>Fantasy Newspaper Generator</title>
 		<Font cssVariable="--font-blackletter" preload />
+		<Font cssVariable="--font-headline" preload />
+		<Font cssVariable="--font-body" preload />
+		<Font cssVariable="--font-ui" preload />
 	</head>
 	<body>
 		<FantasyNewspaperGenerator client:only="react" />
