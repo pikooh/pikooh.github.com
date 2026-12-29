@@ -16,9 +16,9 @@ const ItemContent = ({ item, mode = 'page' }: ItemContentProps) => {
 				<div className={classNames('item', 'item--article', {
 					'item--library': mode === 'library',
 				})}>
-					<div className="item__article-kicker">{item.content.kicker}</div>
-					<h2 className="item__article-title">{item.content.title}</h2>
-					<p className="item__article-text">{item.content.text}</p>
+					<div className="item__kicker">{item.content.kicker}</div>
+					<h2 className="item__title">{item.content.title}</h2>
+					<p className="item__text">{item.content.text}</p>
 				</div>
 			);
 		case 'ad':
@@ -26,9 +26,9 @@ const ItemContent = ({ item, mode = 'page' }: ItemContentProps) => {
 				<div className={classNames('item', 'item--ad', {
 					'item--library': mode === 'library',
 				})}>
-					<h2>{item.content.title}</h2>
-					<p>{item.content.text}</p>
-					<div>{item.content.footer}</div>
+					<h2 className="item__title">{item.content.title}</h2>
+					<p className="item__text">{item.content.text}</p>
+					<div className="item__footer">{item.content.footer}</div>
 				</div>
 			);
 	}

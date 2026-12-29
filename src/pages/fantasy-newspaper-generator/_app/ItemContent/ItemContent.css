@@ -6,8 +6,12 @@
 
 }
 
+.item--library .item__title {
+    font-size: 1em;
+}
+
 /* limit article body (and others...) to 2 lines in library mode */
-.item--library .item__article-text {
+.item--library .item__text {
     @supports (line-clamp: 2) {
         line-clamp: 2;
     }
@@ -20,22 +24,28 @@
     }
 }
 
-.item__article-kicker {
+.item__kicker {
     font-family: var(--font-headline);
     text-align: center;
     font-size: 0.7em;
     letter-spacing: 0.08em;
 }
 
-.item__article-title {
+.item__title {
     font-family: var(--font-headline);
     margin: 0 0 8px;
     font-size: 1.2em;
     letter-spacing: -0.04em;
 }
 
-.item__article-text {
+.item__text {
     font-family: var(--font-body);
     margin: 0;
     font-size: .8em;
+}
+
+.item__footer {
+    font-family: var(--font-body);
+    margin: .6em 0 0;
+    font-size: .6em;
 }
