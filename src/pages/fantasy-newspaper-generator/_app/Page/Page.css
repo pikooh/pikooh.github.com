@@ -1,0 +1,17 @@
+.page {
+    flex-shrink: 0;
+    aspect-ratio: var(--page-ratio, 210 / 297);
+    /* cqw/cqh: percent of the pane's width/height (the pane is the container, see .newspaper) */
+    width: min(100cqw, 100cqh * var(--page-ratio, 210 / 297), 800px);
+    container-type: inline-size;
+    overflow: hidden;
+    background-color: rgb(230, 200, 161);
+}
+
+/* scaled, should look the same at any size */
+.page__content {
+    box-sizing: border-box;
+    height: 100%;
+    padding: 4cqw;
+    font-size: 2cqw;
+}

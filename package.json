@@ -13,12 +13,19 @@
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",
+    "@dnd-kit/abstract": "^0.5.4",
     "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/dom": "^0.5.4",
+    "@dnd-kit/helpers": "^0.5.4",
+    "@dnd-kit/react": "^0.5.4",
     "astro": "^7.5.2",
+    "classnames": "^2.5.1",
     "html-to-image": "^2.0.1",
     "immer": "^11.2.15",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "use-immer": "^0.11.0",
+    "usehooks-ts": "^3.1.1"
   },
   "devDependencies": {
     "@types/react": "^19.3.4",

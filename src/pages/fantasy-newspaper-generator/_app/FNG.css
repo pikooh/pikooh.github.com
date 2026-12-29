@@ -1,0 +1,73 @@
+body {
+    margin: 0;
+}
+
+.fng {
+    display: grid;
+    height: 100dvh;
+    width: 100dvw;
+    grid-template-columns: minmax(80px, 300px) 1fr minmax(80px, 300px);
+    grid-template-rows: min-content 1fr;
+    gap: 8px;
+    grid-template-areas:
+        "header header header"
+        "library newspaper context";
+}
+
+.header {
+    grid-area: header;
+    min-height: 20px;
+    background: grey;
+}
+
+.header h1 {
+    margin: 8px;
+    font-size: 18px;
+}
+
+.newspaper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    grid-area: newspaper;
+    padding: 16px;
+    gap: 16px;
+    /* Stay as tall as the grid row (instead of growing with the pages), and scroll. */
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+    /* Pages size themselves against this pane (cqw/cqh in Page.css). */
+    container-type: size;
+}
+
+.newspaper__title {
+    text-align: center;
+    font-family: var(--font-blackletter);
+    font-weight: 400;
+    font-size: 3em;
+    line-height: 1.05;
+}
+
+.newspaper__content {
+    display: inline-flex;
+    flex-direction: row;
+    gap: 1.25em;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625em;
+    padding: 1.25em;
+    min-width: 6.25em;
+    background-color: rgba(0,0,0,0.1);
+    border-radius: 0.625em;
+}
+
+.library {
+    grid-area: library;
+}
+
+.context {
+    grid-area: context;
+}

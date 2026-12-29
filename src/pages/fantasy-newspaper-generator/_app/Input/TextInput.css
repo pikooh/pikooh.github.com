@@ -1,0 +1,13 @@
+.text-input {
+    border: 1px solid #ddd;
+    display: flex;
+    flex-direction: column;
+}
+
+.text-input__input {
+
+}
+
+.text-input__random {
+
+}

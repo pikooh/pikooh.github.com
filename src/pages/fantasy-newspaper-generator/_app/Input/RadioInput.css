@@ -1,0 +1,13 @@
+.radio-input {
+    border: 1px solid #ddd;
+    display: flex;
+    flex-direction: column;
+}
+
+.radio-input__input {
+
+}
+
+.radio-input__random {
+
+}

@@ -1,0 +1,18 @@
+---
+import FantasyNewspaperGenerator from './_app/FNG';
+import { Font } from 'astro:assets';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Fantasy Newspaper Generator</title>
+		<Font cssVariable="--font-blackletter" preload />
+	</head>
+	<body>
+		<FantasyNewspaperGenerator client:only="react" />
+		<noscript>So sorry, this thing needs JavaScript. But good job blocking it! Very secure, much safety</noscript>
+	</body>
+</html>
