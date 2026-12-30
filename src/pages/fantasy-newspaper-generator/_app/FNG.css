@@ -106,5 +106,6 @@ body {
     .newspaper {
         /* TODO: fix size */
         overflow-y: initial;
+        gap: 0;
     }
 }

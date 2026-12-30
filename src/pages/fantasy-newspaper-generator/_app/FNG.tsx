@@ -8,6 +8,7 @@ import {useLayout, usePaperConfig} from './state';
 import {getRandomPageTitle} from "./content/content.ts";
 import {COLUMN_COUNT_OPTIONS, type Item, PAPER_SIZE_OPTIONS} from "./content/types.ts";
 import Page from "./Page/Page.tsx";
+import { PlaceholdersProvider } from "./Placeholders/PlaceholdersContext.tsx";
 import ItemContent from "./ItemContent/ItemContent.tsx";
 import Library from "./Library/Library.tsx";
 
@@ -65,76 +66,78 @@ export default function FantasyNewspaperGenerator() {
 
 
 	return (
-		<DragDropProvider
-			onDragOver={moveItem}
-			onDragEnd={addFromLibrary}
-		>
-			<div className="fng">
-				<div className="header">
-					<h1>Fantasy Newspaper Generator</h1>
-				</div>
+		<PlaceholdersProvider>
+			<DragDropProvider
+				onDragOver={moveItem}
+				onDragEnd={addFromLibrary}
+			>
+				<div className="fng">
+					<div className="header">
+						<h1>Fantasy Newspaper Generator</h1>
+					</div>
 
-				<div className="library">
-					<Library />
-				</div>
+					<div className="library">
+						<Library />
+					</div>
 
-				<div className="newspaper">
-					<Page size={size}>
-						<Line />
-						<div className="newspaper__header">
-							<p>Volume 32</p>
-							<p>Fireday, 3rd of March</p>
-							<p>3 coppers</p>
+					<div className="newspaper">
+						<Page size={size}>
+							<Line />
+							<div className="newspaper__header">
+								<p>Volume 32</p>
+								<p>Fireday, 3rd of March</p>
+								<p>3 coppers</p>
+							</div>
+							<Line />
+								<h1 className="newspaper__title">{title}</h1>
+								<p className="newspaper__subtitle">The news of today, tomorrow</p>
+							<Line />
+
+							<div className="newspaper__content">
+								{Object.entries(layout).slice(0, columns).map(([column, items]) => (
+									<Column key={column} id={column}>
+										{items.map((item, index) => (
+											<SortableItem key={item.id} item={item} index={index} column={column} />
+										))}
+									</Column>
+								))}
+							</div>
+						</Page>
+
+						<Page size={size}>
+							page 2
+						</Page>
+					</div>
+
+
+					<div className="context">
+						<div className="context__row">
+							<TextInput
+								label="Paper's title"
+								value={title}
+								onChange={(newTitle) => updatePaperConfig((draft) => {draft.title = newTitle;})}
+								onRandom={() => updatePaperConfig((draft) => {draft.title = getRandomPageTitle();})}
+							/>
+
+							<RadioInput
+								label="Page size"
+								name="pagesize"
+								options={PAPER_SIZE_OPTIONS}
+								value={size}
+								onChange={(newSize) => updatePaperConfig((draft) => { draft.size = newSize; })}
+							/>
+
+							<RadioInput
+								label="Columns"
+								name="columns"
+								options={COLUMN_COUNT_OPTIONS}
+								value={columns}
+								onChange={(newColumns) => updatePaperConfig((draft) => { draft.columns = newColumns; })}
+							/>
 						</div>
-						<Line />
-							<h1 className="newspaper__title">{title}</h1>
-							<p className="newspaper__subtitle">The news of today, tomorrow</p>
-						<Line />
-
-						<div className="newspaper__content">
-							{Object.entries(layout).slice(0, columns).map(([column, items]) => (
-								<Column key={column} id={column}>
-									{items.map((item, index) => (
-										<SortableItem key={item.id} item={item} index={index} column={column} />
-									))}
-								</Column>
-							))}
-						</div>
-					</Page>
-
-					<Page size={size}>
-						page 2
-					</Page>
-				</div>
-
-
-				<div className="context">
-					<div className="context__row">
-						<TextInput
-							label="Paper's title"
-							value={title}
-							onChange={(newTitle) => updatePaperConfig((draft) => {draft.title = newTitle;})}
-							onRandom={() => updatePaperConfig((draft) => {draft.title = getRandomPageTitle();})}
-						/>
-
-						<RadioInput
-							label="Page size"
-							name="pagesize"
-							options={PAPER_SIZE_OPTIONS}
-							value={size}
-							onChange={(newSize) => updatePaperConfig((draft) => { draft.size = newSize; })}
-						/>
-
-						<RadioInput
-							label="Columns"
-							name="columns"
-							options={COLUMN_COUNT_OPTIONS}
-							value={columns}
-							onChange={(newColumns) => updatePaperConfig((draft) => { draft.columns = newColumns; })}
-						/>
 					</div>
 				</div>
-			</div>
-		</DragDropProvider>
+			</DragDropProvider>
+		</PlaceholdersProvider>
 	);
 }
