@@ -1,20 +1,32 @@
-import { createContext, useCallback, useContext, type ReactNode } from 'react';
+import {createContext, useCallback, useContext, type ReactNode, useMemo} from 'react';
 import { produce } from 'immer';
 import { useLocalStorage } from 'usehooks-ts';
-import { fillPlaceholders, type Placeholders } from './placeholders.ts';
+import {fillPlaceholders, findPlaceholders, type Placeholders} from './placeholders.ts';
+import type {Layout} from "../state.ts";
 
 type PlaceholdersContextValue = {
 	placeholders: Placeholders;
 	setPlaceholder: (name: string, value: string) => void;
 	removePlaceholder: (name: string) => void;
-	addMissingPlaceholders: (names: string[]) => void;
+	missingPlaceholders: string[];
 	fill: (text: string) => string;
 };
 
 const PlaceholdersContext = createContext<PlaceholdersContextValue | null>(null);
+type PlaceholdersProviderProps = {
+	layout: Layout;
+	children: ReactNode;
+};
+export const PlaceholdersProvider = ({ layout, children }: PlaceholdersProviderProps) => {
+	// these are the manually added placeholders by the user (with a default value, of course). let's remember them.
+	// {"TOWN": "Waterdeep"} --> [TOWN] in rendered content will be replaced by "Waterdeep"
+	const [placeholders, setPlaceholders] = useLocalStorage<Placeholders>('fng:placeholders', { "TOWN": "Waterdeep" });
 
-export const PlaceholdersProvider = ({ children }: { children: ReactNode }) => {
-	const [placeholders, setPlaceholders] = useLocalStorage<Placeholders>('fng:placeholders', {});
+	// to figure out if we're missing some placeholders in our list, we have to get all used placeholder-like strings from the layout and check which ones are not in our list yet
+	const missingPlaceholders = useMemo(() => {
+		const allText = Object.values(layout).flat().flatMap(item => Object.values(item.content)).join('\n');
+		return findPlaceholders(allText).filter(name => !(name in placeholders));
+	}, [layout, placeholders]);
 
 	const updatePlaceholders = useCallback((recipe: (draft: Placeholders) => void) => {
 		setPlaceholders((placeholders) => produce(placeholders, recipe));
@@ -28,22 +40,10 @@ export const PlaceholdersProvider = ({ children }: { children: ReactNode }) => {
 		updatePlaceholders((draft) => { delete draft[name]; });
 	}, [updatePlaceholders]);
 
-	const addMissingPlaceholders = useCallback((names: string[]) => {
-		// Skip the write when nothing is missing: this runs every time an item on the page renders new text.
-		if (names.every((name) => name in placeholders)) {
-			return;
-		}
-		updatePlaceholders((draft) => {
-			for (const name of names) {
-				if (!(name in draft)) draft[name] = '';
-			}
-		});
-	}, [placeholders, updatePlaceholders]);
-
 	const fill = useCallback((text: string) => fillPlaceholders(text, placeholders), [placeholders]);
 
 	return (
-		<PlaceholdersContext.Provider value={{ placeholders, setPlaceholder, removePlaceholder, addMissingPlaceholders, fill }}>
+		<PlaceholdersContext.Provider value={{ placeholders, setPlaceholder, removePlaceholder, missingPlaceholders, fill }}>
 			{children}
 		</PlaceholdersContext.Provider>
 	);

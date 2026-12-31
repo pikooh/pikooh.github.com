@@ -15,6 +15,7 @@ import Library from "./Library/Library.tsx";
 import './FNG.css';
 import RadioInput from "./Input/RadioInput.tsx";
 import Line from "./Line/Line.tsx";
+import PlaceholderManager from "./Placeholders/PlaceholderManager.tsx";
 
 type ColumnProps = {
 	id: string;
@@ -66,7 +67,7 @@ export default function FantasyNewspaperGenerator() {
 
 
 	return (
-		<PlaceholdersProvider>
+		<PlaceholdersProvider layout={layout}>
 			<DragDropProvider
 				onDragOver={moveItem}
 				onDragEnd={addFromLibrary}
@@ -77,6 +78,7 @@ export default function FantasyNewspaperGenerator() {
 					</div>
 
 					<div className="library">
+						<PlaceholderManager />
 						<Library />
 					</div>
 
