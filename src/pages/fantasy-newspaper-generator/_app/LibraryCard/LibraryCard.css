@@ -3,3 +3,16 @@
     border-radius: 4px;
     padding: 8px;
 }
+
+.library-card[data-dnd-dragging] {
+    background-color: rgb(245, 232, 210);
+    box-shadow: 0 0.75em 1.5em rgba(0, 0, 0, 0.35);
+    animation: item-wiggle 0.4s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .library-card[data-dnd-dragging] {
+        animation: none;
+        rotate: -1.5deg;
+    }
+}

@@ -49,3 +49,27 @@
     margin: .6em 0 0;
     font-size: .6em;
 }
+
+.item--dragging,
+.item--dropping {
+    background-color: rgb(245, 232, 210);
+    box-shadow:
+        0 0 0 0.5em rgb(245, 232, 210),
+        0 0.75em 1.5em rgba(0, 0, 0, 0.35);
+}
+
+.item--dragging:not(.item--dropping) {
+    animation: item-wiggle 0.4s ease-in-out infinite alternate;
+}
+
+@keyframes item-wiggle {
+    from { rotate: -1.5deg; }
+    to   { rotate: 1.5deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .item--dragging:not(.item--dropping) {
+        animation: none;
+        rotate: -1.5deg;
+    }
+}

@@ -7,10 +7,12 @@ import './ItemContent.css';
 type ItemContentProps = {
 	item: ItemData;
 	mode?: 'library' | 'page';
+	isDragging?: boolean;
+	isDropping?: boolean;
 }
 
 // Renders an item according to its type. Used in the library and on the page.
-const ItemContent = ({ item, mode = 'page' }: ItemContentProps) => {
+const ItemContent = ({ item, mode = 'page', isDragging = false, isDropping = false }: ItemContentProps) => {
 	const { fill } = usePlaceholders();
 
 	// only replace variables in page, not in library
@@ -22,6 +24,8 @@ const ItemContent = ({ item, mode = 'page' }: ItemContentProps) => {
 			return (
 				<div className={classNames('item', 'item--article', {
 					'item--library': mode === 'library',
+					'item--dragging': isDragging,
+					'item--dropping': isDropping,
 				})}>
 					<div className="item__kicker">{replacePlaceholders(item.content.kicker)}</div>
 					<h2 className="item__title">{replacePlaceholders(item.content.title)}</h2>
@@ -32,6 +36,8 @@ const ItemContent = ({ item, mode = 'page' }: ItemContentProps) => {
 			return (
 				<div className={classNames('item', 'item--ad', {
 					'item--library': mode === 'library',
+					'item--dragging': isDragging,
+					'item--dropping': isDropping,
 				})}>
 					<h2 className="item__title">{replacePlaceholders(item.content.title)}</h2>
 					<p className="item__text">{replacePlaceholders(item.content.text)}</p>

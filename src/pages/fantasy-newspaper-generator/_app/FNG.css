@@ -81,6 +81,13 @@ body {
     min-width: 6.25em;
     background-color: rgba(0,0,0,0.1);
     border-radius: 0.625em;
+    transition: background-color 0.15s, box-shadow 0.15s;
+}
+
+.sortable-item--preview {
+    opacity: 0.4;
+    outline: 0.125em dashed rgba(0, 0, 0, 0.6);
+    outline-offset: 0.25em;
 }
 
 .library {

@@ -2,9 +2,10 @@ import type { ReactNode } from 'react';
 
 import {DragDropProvider, useDroppable} from '@dnd-kit/react';
 import {useSortable} from '@dnd-kit/react/sortable';
+import classNames from 'classnames';
 import {CollisionPriority} from '@dnd-kit/abstract';
 import TextInput from "./Input/TextInput.tsx";
-import {useLayout, usePaperConfig} from './state';
+import {PREVIEW_ID, useLayout, usePaperConfig} from './state';
 import {getRandomPageTitle} from "./content/content.ts";
 import {COLUMN_COUNT_OPTIONS, type Item, PAPER_SIZE_OPTIONS} from "./content/types.ts";
 import Page from "./Page/Page.tsx";
@@ -45,7 +46,7 @@ const Column = ({children, id}: ColumnProps) => {
 
 
 const SortableItem = ({item, column, index}: SortableItemProps) => {
-	const {ref} = useSortable({
+	const {ref, isDragging, isDropping} = useSortable({
 		id: item.id,
 		index,
 		group: column,
@@ -54,14 +55,14 @@ const SortableItem = ({item, column, index}: SortableItemProps) => {
 	});
 
 	return (
-		<div ref={ref}>
-			<ItemContent item={item} />
+		<div ref={ref} className={classNames('sortable-item', { 'sortable-item--preview': item.id === PREVIEW_ID })}>
+			<ItemContent item={item} isDragging={isDragging} isDropping={isDropping} />
 		</div>
 	);
 }
 
 export default function FantasyNewspaperGenerator() {
-	const { layout, moveItem, addFromLibrary } = useLayout();
+	const { layout, moveItem, previewFromLibrary, addFromLibrary } = useLayout();
 	const { paperConfig, updatePaperConfig } = usePaperConfig();
 	const { size, columns, title } = paperConfig;
 
@@ -70,6 +71,7 @@ export default function FantasyNewspaperGenerator() {
 		<PlaceholdersProvider layout={layout}>
 			<DragDropProvider
 				onDragOver={moveItem}
+				onDragMove={previewFromLibrary}
 				onDragEnd={addFromLibrary}
 			>
 				<div className="fng">
