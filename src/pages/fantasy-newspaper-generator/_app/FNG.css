@@ -108,4 +108,8 @@ body {
         overflow-y: initial;
         gap: 0;
     }
+
+    .page {
+        background-image: none;
+    }
 }

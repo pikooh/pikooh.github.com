@@ -1,11 +1,28 @@
 .page {
+    position: relative;
     flex-shrink: 0;
     aspect-ratio: var(--page-ratio, 210 / 297);
     /* as wide as the pane (cqw: percent of its width, see .newspaper) */
     width: min(100cqw, 800px);
     container-type: inline-size;
     overflow: hidden;
-    background-color: rgb(230, 200, 161);
+    /* "Aged Grimoire Parchment" from https://codepen.io/ol-ivier/pen/raWowqp */
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-color: #caae84;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f9'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.01' numOctaves='5' result='n'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.25 0 0 0 0 0.15 0 0 0 0 0.05 1 1 1 0 -1.1' result='m'/%3E%3CfeBlend mode='multiply' in='SourceGraphic' in2='m'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' fill='%23d0b892' filter='url(%23f9)' opacity='0.6'/%3E%3C/svg%3E");
+}
+
+.page:after {
+    /* from https://css-tricks.com/vignetting-woes/ */
+    -webkit-box-shadow: inset 0px 0px 85px rgba(0,0,0,0.4);
+    -moz-box-shadow:    inset 0px 0px 85px rgba(0,0,0,0.4);
+    box-shadow:         inset 0px 0px 85px rgba(0,0,0,0.4);
+
+    position: absolute;
+    top: 0; left: 0; bottom: 0; right: 0;
+    content: "";
+    pointer-events: none;
 }
 
 /* scaled, should look the same at any size */
