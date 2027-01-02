@@ -19,14 +19,17 @@ const ItemContent = ({ item, mode = 'page', isDragging = false, isDropping = fal
 	// TODO: maybe replace all item.content's properties in one go if mode === page so we don't have to write replacePlaceholders a 100 times
 	const replacePlaceholders = mode === 'page' ? fill : (x : string) => x;
 
+	const generalClasses = classNames({
+		'item--library': mode === 'library',
+		'item--page': mode === 'page',
+		'item--dragging': isDragging,
+		'item--dropping': isDropping,
+	})
+
 	switch (item.type) {
 		case 'article':
 			return (
-				<div className={classNames('item', 'item--article', {
-					'item--library': mode === 'library',
-					'item--dragging': isDragging,
-					'item--dropping': isDropping,
-				})}>
+				<div className={classNames('item', 'item--article', generalClasses)}>
 					<div className="item__kicker">{replacePlaceholders(item.content.kicker)}</div>
 					<h2 className="item__title">{replacePlaceholders(item.content.title)}</h2>
 					<p className="item__text">{replacePlaceholders(item.content.text)}</p>
@@ -34,11 +37,7 @@ const ItemContent = ({ item, mode = 'page', isDragging = false, isDropping = fal
 			);
 		case 'ad':
 			return (
-				<div className={classNames('item', 'item--ad', {
-					'item--library': mode === 'library',
-					'item--dragging': isDragging,
-					'item--dropping': isDropping,
-				})}>
+				<div className={classNames('item', 'item--ad', generalClasses)}>
 					<h2 className="item__title">{replacePlaceholders(item.content.title)}</h2>
 					<p className="item__text">{replacePlaceholders(item.content.text)}</p>
 					<div className="item__footer">{replacePlaceholders(item.content.footer)}</div>
